@@ -1,24 +1,21 @@
-const PositionCard = ({
+const PositionSummaryCard = ({
   title,
   titleEn,
   photo,
   name,
   details,
-  variant = 'default',
   isLocked = false,
+  onClick,
 }) => {
-  const bgColors = {
-    default: 'bg-amber-50',
-    president: 'bg-amber-100',
-    blue: 'bg-blue-100',
-  };
-
   return (
     <div
-      className={`${bgColors[variant]} border-4 border-amber-900 p-3 flex flex-col min-h-[140px] ${isLocked ? 'opacity-100' : 'opacity-100'}`}
+      onClick={isLocked ? undefined : onClick}
+      className={`p-3 border-hand-drawn flex flex-col min-h-[140px] ${isLocked ? 'opacity-0' : 'opacity-100'} ${!isLocked ? 'cursor-pointer hover:shadow-lg transition-shadow' : 'cursor-default'}`}
     >
       <div className="mb-2">
-        <div className="text-black font-bold text-sm mb-0.5">{title}</div>
+        <div className="text-black font-bold text-sm mb-0.5 font-chinese">
+          {title}
+        </div>
         <div className="text-black text-xs opacity-70">{titleEn}</div>
       </div>
 
@@ -34,9 +31,9 @@ const PositionCard = ({
         )}
 
         <div className="flex-1 text-xs text-black">
-          {name && <div className="font-semibold mb-1">{name}</div>}
+          {name && <div className="font-chinese mb-1">{name}</div>}
           {details && (
-            <div className="space-y-0.5 opacity-80">
+            <div className="space-y-0.5 opacity-80 font-chinese">
               {details.map((detail, idx) => (
                 <div key={idx}>{detail}</div>
               ))}
@@ -48,4 +45,4 @@ const PositionCard = ({
   );
 };
 
-export default PositionCard;
+export default PositionSummaryCard;

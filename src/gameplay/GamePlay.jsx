@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import PositionCard from './PositionCard';
+import PositionSummaryCard from './PositionSummaryCard';
 import usePersonStore from '../store/usePersonStore';
 import Modal from '../components/Modal';
+import PositionBook from './PositionBook';
 
 const GamePlay = () => {
   const persons = usePersonStore(state => state.persons);
-  const [isModalOpen, setIsModalOpen] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedPerson, setSelectedPerson] = useState(null);
 
   const president = persons.find(p => p.id === 'president-001');
   const vicePresidents = persons.filter(p => p.id.startsWith('vp-'));
@@ -17,21 +19,21 @@ const GamePlay = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-800 via-red-700 to-red-900 p-4">
+    <div className="min-h-screen bg-amber-100 p-4 font-newspaper">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
-        <div className="sticky top-0 z-10 text-center mb-2 py-4">
-          <h1 className="text-yellow-100 text-3xl font-serif mb-2 tracking-wider">
+        <div className="bg-amber-100 text-center mb-2 py-4">
+          <h1 className="text-black text-3xl mb-2 tracking-wider font-chinese">
             北 京 永 兴 家 庭 教 会
           </h1>
-          <h2 className="text-yellow-100 text-2xl font-serif tracking-widest">
-            BEIJING ETERNAL HOPE HOME CHURCH
+          <h2 className="text-black text-2xl tracking-widest">
+            BEIJING ETERNAL JOY HOME CHURCH
           </h2>
         </div>
 
         {/* President Section */}
         <div className="w-64 mb-6 mx-auto">
-          <PositionCard
+          <PositionSummaryCard
             key={president.id}
             title={president.title}
             titleEn={president.titleEn}
@@ -39,13 +41,17 @@ const GamePlay = () => {
             details={[president.details]}
             variant="default"
             isLocked={president.isLocked}
+            onClick={() => {
+              setSelectedPerson(president);
+              setIsModalOpen(true);
+            }}
           />
         </div>
 
         {/* Vice Presidents Row */}
         <div className="grid grid-cols-4 gap-4 mb-4">
           {vicePresidents.map(vp => (
-            <PositionCard
+            <PositionSummaryCard
               key={vp.id}
               title={vp.title}
               titleEn={vp.titleEn}
@@ -53,6 +59,10 @@ const GamePlay = () => {
               details={[vp.details]}
               variant="default"
               isLocked={vp.isLocked}
+              onClick={() => {
+                setSelectedPerson(vp);
+                setIsModalOpen(true);
+              }}
             />
           ))}
         </div>
@@ -65,7 +75,7 @@ const GamePlay = () => {
         {/* Administrative Positions Row 1 */}
         <div className="grid grid-cols-10 gap-2 mb-4">
           {positionsRow1.map(pos => (
-            <PositionCard
+            <PositionSummaryCard
               key={pos.id}
               title={pos.title}
               titleEn={pos.titleEn}
@@ -73,6 +83,10 @@ const GamePlay = () => {
               details={[pos.details]}
               variant="default"
               isLocked={pos.isLocked}
+              onClick={() => {
+                setSelectedPerson(pos);
+                setIsModalOpen(true);
+              }}
             />
           ))}
         </div>
@@ -80,7 +94,7 @@ const GamePlay = () => {
         {/* Administrative Positions Row 2 */}
         <div className="grid grid-cols-10 gap-2 mb-4">
           {positionsRow2.map(pos => (
-            <PositionCard
+            <PositionSummaryCard
               key={pos.id}
               title={pos.title}
               titleEn={pos.titleEn}
@@ -88,12 +102,16 @@ const GamePlay = () => {
               details={[pos.details]}
               variant="default"
               isLocked={pos.isLocked}
+              onClick={() => {
+                setSelectedPerson(pos);
+                setIsModalOpen(true);
+              }}
             />
           ))}
         </div>
 
         {/* Notice Board */}
-        <div className="fixed top-8 right-8 w-64">
+        {/* <div className="fixed top-8 right-8 w-64 z-[60]">
           <div className="bg-blue-100 border-4 border-blue-900 p-4 shadow-2xl">
             <div className="flex items-center justify-center mb-3">
               <div className="w-12 h-12 rounded-full bg-blue-800 flex items-center justify-center">
@@ -113,14 +131,15 @@ const GamePlay = () => {
               <div className="ml-3">3. 工具室：查看物品、备注</div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
 
-      {/* Modal Test */}
+      {/* Position Layout Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <div className="text-center">
-          <p className="text-2xl">test</p>
-        </div>
+        <PositionBook
+          person={selectedPerson}
+          onClose={() => setIsModalOpen(false)}
+        />
       </Modal>
     </div>
   );

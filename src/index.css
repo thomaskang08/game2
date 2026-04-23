@@ -1,3 +1,70 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: 'Old Newspaper Types';
+  src: url('/fonts/OldNewspaperTypes.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'CHN Types';
+  src: url('/fonts/chnTypes.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Ma Shan Zheng';
+  src: url('/fonts/MaShanZheng-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Zhi Mang Xing';
+  src: url('/fonts/ZhiMangXing-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@layer utilities {
+  .border-hand-drawn {
+    border: 4px solid;
+    border-image-source: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,2 L98,3 M97,1 L96,98 M99,97 L2,96 M3,99 L4,2" vector-effect="non-scaling-stroke" fill="none" stroke="black" stroke-width="2" /></svg>');
+    border-image-slice: 10;
+    border-image-repeat: stretch;
+  }
+
+  .border-hand-drawn-1 {
+    border-width: 10px;
+    /* Black stroke, 2px wide, subtle line jitter */
+    border-image-source: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2,4 L99,2 M98,1 L96,99 M99,97 L1,96 M3,99 L4,2" vector-effect="non-scaling-stroke" fill="none" stroke="black" stroke-width="2" /></svg>');
+    border-image-slice: 10;
+    border-image-repeat: stretch;
+  }
+
+  .border-hand-drawn-2 {
+    border-width: 8px;
+    /* Red stroke, 3px wide, more pronounced line jitter */
+    border-image-source: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2,4 L99,2 M98,1 L96,99 M99,97 L1,96 M3,99 L4,2" vector-effect="non-scaling-stroke" fill="none" stroke="red" stroke-width="3" /></svg>');
+    border-image-slice: 10;
+    border-image-repeat: stretch;
+  }
+}
+
+/* react-pageflip styles */
+.demo-book {
+  margin: 0 auto;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
