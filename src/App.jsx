@@ -1,16 +1,16 @@
-import { AnimatePresence } from 'framer-motion'
-import { useSceneStore } from './store/useSceneStore'
-import CutscenePlayer from './cutscene/CutscenePlayer'
-import GamePlay from './gameplay/GamePlay'
+import { AnimatePresence } from 'framer-motion';
+import { useSceneStore } from './store/useSceneStore';
+import CutscenePlayer from './cutscene/CutscenePlayer';
+import GameOrchestrator from './gameplay/GameOrchestrator';
 export default function App() {
-  const stage = useSceneStore(s => s.stage)
+  const stage = useSceneStore(s => s.stage);
 
   return (
-    <div className="min-h-screen bg-[#333]">
+    <div className="min-h-screen bg-red-900">
       <AnimatePresence mode="wait">
         {stage === 'cutscene' && <CutscenePlayer key="cutscene" />}
-        {stage === 'game'     && <GamePlay    key="game"     />}
+        {stage === 'game' && <GameOrchestrator key="game" />}
       </AnimatePresence>
     </div>
-  )
+  );
 }
