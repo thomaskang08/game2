@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import HTMLFlipBook from 'react-pageflip';
 import brownPaper from '../assets/brown-paper-text-space.jpg';
-import crossInk from '../assets/cross-ink.jpg';
+import crossInk from '../assets/plus-symbol-brush-stroke-typography-vector.png';
 import PositionCoverCard from './PositionCoverCard';
 import { X } from 'lucide-react';
 
@@ -71,16 +71,20 @@ export default function PositionBook({ person, onClose }) {
             {/* Table header */}
           </div>
 
-          {/* Cross ink image - shown only when person is not followed */}
-          {!person.followed && (
-            <div className="absolute bottom-4 right-4 z-10">
-              <img
-                src={crossInk}
-                alt=""
-                className="w-32 h-32 object-contain opacity-90"
-              />
-            </div>
-          )}
+          {/* Cross ink image */}
+          <div className="absolute bottom-4 right-4 z-10">
+            <img
+              src={crossInk}
+              alt=""
+              className="w-32 h-32 object-contain opacity-90"
+              style={{
+                transform: person.followed ? 'rotate(0deg)' : 'rotate(45deg)',
+                filter: person.followed
+                  ? 'brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(1000%) hue-rotate(357deg) brightness(100%) contrast(120%)'
+                  : 'none',
+              }}
+            />
+          </div>
         </div>
 
         {/* Page 1 */}
