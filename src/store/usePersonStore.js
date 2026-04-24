@@ -1,9 +1,8 @@
 import { create } from 'zustand';
-
 const usePersonStore = create(set => ({
-  persons: [
+  persons: {
     // President
-    {
+    'president-001': {
       id: 'president-001',
       title: '校长',
       titleEn: 'President',
@@ -28,7 +27,7 @@ const usePersonStore = create(set => ({
     },
 
     // Leadership Team
-    {
+    'vp-001': {
       id: 'vp-001',
       title: '常务副校长',
       titleEn: 'Executive Vice President',
@@ -42,7 +41,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-002': {
       id: 'vp-002',
       title: '副校长',
       titleEn: 'Vice President',
@@ -56,7 +55,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-003': {
       id: 'vp-003',
       title: '副校长',
       titleEn: 'Vice President',
@@ -69,7 +68,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-004': {
       id: 'vp-004',
       title: '副校长',
       titleEn: 'Vice President',
@@ -82,7 +81,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-005': {
       id: 'vp-005',
       title: '副校长',
       titleEn: 'Vice President',
@@ -95,7 +94,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-006': {
       id: 'vp-006',
       title: '副校长',
       titleEn: 'Vice President',
@@ -108,7 +107,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-007': {
       id: 'vp-007',
       title: '副校长',
       titleEn: 'Vice President',
@@ -121,7 +120,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-008': {
       id: 'vp-008',
       title: '校长助理',
       titleEn: 'Presidential Assistant',
@@ -134,7 +133,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-009': {
       id: 'vp-009',
       title: '校长助理',
       titleEn: 'Presidential Assistant',
@@ -147,7 +146,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-010': {
       id: 'vp-010',
       title: '常务副校长',
       titleEn: 'Executive Vice President',
@@ -161,7 +160,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-011': {
       id: 'vp-011',
       title: '副校长',
       titleEn: 'Vice President',
@@ -175,7 +174,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'vp-012': {
       id: 'vp-012',
       title: '副校长',
       titleEn: 'Vice President',
@@ -190,7 +189,7 @@ const usePersonStore = create(set => ({
     },
 
     // Administrative Positions Row 1
-    {
+    'admin-001': {
       id: 'admin-001',
       title: '科学技术研究院',
       titleEn: 'Head, Science Office',
@@ -203,7 +202,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-002': {
       id: 'admin-002',
       title: '教务处处长',
       titleEn: 'Head, Academic Office',
@@ -216,7 +215,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-003': {
       id: 'admin-003',
       title: '人事处处长',
       titleEn: 'Head, Personnel Office',
@@ -229,7 +228,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-004': {
       id: 'admin-004',
       title: '国际合作处处长',
       titleEn: 'Head, International Office',
@@ -242,7 +241,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-005': {
       id: 'admin-005',
       title: '财务发展处',
       titleEn: 'Head, Finance Office',
@@ -255,7 +254,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-006': {
       id: 'admin-006',
       title: '学生工作部部长',
       titleEn: 'Head, Student Affairs Dept',
@@ -268,7 +267,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-007': {
       id: 'admin-007',
       title: '科研管理部部长',
       titleEn: 'Head, Research Dept',
@@ -281,7 +280,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-008': {
       id: 'admin-008',
       title: '招生就业处处长',
       titleEn: 'Head, Enrollment and Career Office',
@@ -294,7 +293,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-009': {
       id: 'admin-009',
       title: '团委书记',
       titleEn: 'Youth League Secretary',
@@ -307,7 +306,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-010': {
       id: 'admin-010',
       title: '保卫处处长',
       titleEn: 'Head, Security Office',
@@ -322,7 +321,7 @@ const usePersonStore = create(set => ({
     },
 
     // Administrative Positions Row 2
-    {
+    'admin-011': {
       id: 'admin-011',
       title: '研究生院院长',
       titleEn: 'President, Graduate School',
@@ -335,7 +334,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-012': {
       id: 'admin-012',
       title: '发展教育学院院长',
       titleEn: 'President, Education School',
@@ -348,7 +347,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-013': {
       id: 'admin-013',
       title: '高等研究院院长',
       titleEn: 'Director',
@@ -361,7 +360,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-014': {
       id: 'admin-014',
       title: '董事实验室主任',
       titleEn: 'Director, Key Lab',
@@ -374,7 +373,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-015': {
       id: 'admin-015',
       title: '信息中心主任',
       titleEn: 'Director, Info Center',
@@ -387,7 +386,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-016': {
       id: 'admin-016',
       title: '图书馆馆长',
       titleEn: 'Library Director',
@@ -400,7 +399,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-017': {
       id: 'admin-017',
       title: '手机课题副主任',
       titleEn: 'Deputy Dir, Journal Center',
@@ -413,7 +412,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-018': {
       id: 'admin-018',
       title: '网络安全中心主任',
       titleEn: 'Director, Network Security Center',
@@ -426,7 +425,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-019': {
       id: 'admin-019',
       title: '后勤保障事务处',
       titleEn: 'Head, Logistic Support Dept',
@@ -439,7 +438,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-020': {
       id: 'admin-020',
       title: '档案室主任',
       titleEn: 'Archivist',
@@ -454,7 +453,7 @@ const usePersonStore = create(set => ({
     },
 
     // Administrative Positions Row 3
-    {
+    'admin-021': {
       id: 'admin-021',
       title: '宣传部部长',
       titleEn: 'Head, Publicity Dept',
@@ -467,7 +466,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-022': {
       id: 'admin-022',
       title: '资产管理处处长',
       titleEn: 'Head, Asset Management Office',
@@ -480,7 +479,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-023': {
       id: 'admin-023',
       title: '审计处处长',
       titleEn: 'Head, Audit Office',
@@ -493,7 +492,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-024': {
       id: 'admin-024',
       title: '校友工作办公室主任',
       titleEn: 'Director, Alumni Office',
@@ -506,7 +505,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-025': {
       id: 'admin-025',
       title: '基建处处长',
       titleEn: 'Head, Infrastructure Office',
@@ -519,7 +518,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-026': {
       id: 'admin-026',
       title: '医院院长',
       titleEn: 'Hospital Director',
@@ -532,7 +531,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-027': {
       id: 'admin-027',
       title: '体育部主任',
       titleEn: 'Director, Sports Dept',
@@ -545,7 +544,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-028': {
       id: 'admin-028',
       title: '实验室安全办公室主任',
       titleEn: 'Director, Lab Safety Office',
@@ -558,7 +557,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-029': {
       id: 'admin-029',
       title: '校办主任',
       titleEn: 'Director, President Office',
@@ -571,7 +570,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-030': {
       id: 'admin-030',
       title: '科技成果转化处处长',
       titleEn: 'Head, Tech Transfer Office',
@@ -586,7 +585,7 @@ const usePersonStore = create(set => ({
     },
 
     // Administrative Positions Row 4
-    {
+    'admin-031': {
       id: 'admin-031',
       title: '继续教育学院院长',
       titleEn: 'President, Continuing Education',
@@ -599,7 +598,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-032': {
       id: 'admin-032',
       title: '纪检监察处处长',
       titleEn: 'Head, Discipline Inspection Office',
@@ -612,7 +611,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-033': {
       id: 'admin-033',
       title: '学报编辑部主任',
       titleEn: 'Chief Editor, University Journal',
@@ -625,7 +624,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-034': {
       id: 'admin-034',
       title: '房地产管理中心主任',
       titleEn: 'Director, Property Management',
@@ -638,7 +637,7 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-    {
+    'admin-035': {
       id: 'admin-035',
       title: '采购与招标管理中心主任',
       titleEn: 'Director, Procurement Center',
@@ -651,39 +650,16 @@ const usePersonStore = create(set => ({
       starAnimal: '',
       leads: [],
     },
-  ],
+  },
 
   // Actions
   unlockPerson: id =>
     set(state => ({
-      persons: state.persons.map(person =>
-        person.id === id ? { ...person, isLocked: false } : person
-      ),
+      persons: {
+        ...state.persons,
+        [id]: { ...state.persons[id], isLocked: false },
+      },
     })),
-
-  updatePersonDetails: (id, details) =>
-    set(state => ({
-      persons: state.persons.map(person =>
-        person.id === id ? { ...person, details } : person
-      ),
-    })),
-
-  setStarAnimal: (id, starAnimal) =>
-    set(state => ({
-      persons: state.persons.map(person =>
-        person.id === id ? { ...person, starAnimal } : person
-      ),
-    })),
-
-  getPersonById: id => {
-    const state = usePersonStore.getState();
-    return state.persons.find(person => person.id === id);
-  },
-
-  getPersonsByIds: ids => {
-    const state = usePersonStore.getState();
-    return state.persons.filter(person => ids.includes(person.id));
-  },
 }));
 
 export default usePersonStore;

@@ -102,7 +102,7 @@ export default function PositionCoverCard({ person, className = '' }) {
     <>
       <style>{style}</style>
       <div
-        className={`card-bg w-full perforated-right rotate-[-1deg] ${className}`}
+        className={`card-bg w-full perforated-right ${className}`}
         style={{
           maxWidth: 520,
           border: '1.5px solid #c8b890',

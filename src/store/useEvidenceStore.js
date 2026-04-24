@@ -1,56 +1,22 @@
-import { create } from 'zustand';
-
-const useEvidenceStore = create(set => ({
-  // Map of person ID to array of evidence
-  evidences: {},
-
-  // Actions
-  addEvidence: (personId, evidence) =>
-    set(state => ({
-      evidences: {
-        ...state.evidences,
-        [personId]: [
-          ...(state.evidences[personId] || []),
-          {
-            id: `${personId}-${Date.now()}`,
-            name: evidence.name,
-            type: evidence.type, // 'image' or 'text'
-            imageUrl: evidence.imageUrl || null,
-            text: evidence.text || null,
-            source: evidence.source || null,
-            timestamp: Date.now(),
-          },
-        ],
-      },
-    })),
-
-  removeEvidence: (personId, evidenceId) =>
-    set(state => ({
-      evidences: {
-        ...state.evidences,
-        [personId]: (state.evidences[personId] || []).filter(
-          evidence => evidence.id !== evidenceId
-        ),
-      },
-    })),
-
-  getEvidencesByPerson: personId => {
-    const state = useEvidenceStore.getState();
-    return state.evidences[personId] || [];
-  },
-
-  getAllEvidences: () => {
-    const state = useEvidenceStore.getState();
-    return state.evidences;
-  },
-
-  clearEvidencesForPerson: personId =>
-    set(state => ({
-      evidences: {
-        ...state.evidences,
-        [personId]: [],
-      },
-    })),
-}));
-
-export default useEvidenceStore;
+export const ALL_EVIDENCES = {
+  'vp-008': [
+    {
+      id: 'vp-008-1',
+      name: 'Church Gathering Photo',
+      type: 'image',
+      imageUrl: 'src/assets/church_gather.png',
+      text: null,
+      source: 'Investigation',
+      timestamp: Date.now(),
+    },
+    {
+      id: 'vp-008-2',
+      name: 'Note',
+      type: 'text',
+      imageUrl: null,
+      text: 'hi Ming',
+      source: 'Found document',
+      timestamp: Date.now(),
+    },
+  ],
+};

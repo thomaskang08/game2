@@ -1,0 +1,224 @@
+/* Book Container */
+.book-backdrop {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  gap: 1rem;
+}
+
+.book-cover {
+  position: relative;
+  box-shadow: 0 0 100px rgba(0, 0, 0, 0.3);
+}
+
+.book {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  perspective: 1200px;
+}
+
+/* Individual Pages */
+.book__page {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+  background-color: #F5F5F5;
+  box-shadow: inset -7px 0 10px rgba(0, 0, 0, 0.1);
+  left: 0;
+}
+
+.book__page--cover {
+  z-index: 100;
+}
+
+.book__page--last {
+  position: absolute;
+  right: 0;
+  left: auto;
+  width: 50%;
+  height: 100%;
+  background-color: #F5F5F5;
+  transform-origin: right center;
+  pointer-events: none;
+  box-shadow: inset 7px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Flipped state */
+.book__page--flipped {
+  transform: rotateY(-180deg);
+  pointer-events: none;
+}
+
+/* Page Front and Back */
+.book__page-front,
+.book__page-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background-color: #F5F5F5;
+  overflow: hidden;
+}
+
+.book__page-front {
+  transform: rotateY(0deg) translateZ(1px);
+  background-image: linear-gradient(
+    to right,
+    rgba(227, 227, 227, 0.8) 0%,
+    rgba(247, 247, 247, 0) 10%
+  );
+}
+
+.book__page-back {
+  transform: rotateY(180deg) translateZ(1px);
+  background-image: linear-gradient(
+    to left,
+    rgba(227, 227, 227, 0.8) 0%,
+    rgba(247, 247, 247, 0) 10%
+  );
+}
+
+.book__page-content {
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+}
+
+/* Navigation Controls */
+.book-controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.book-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(41, 37, 36, 0.6);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background-color 0.2s;
+  z-index: 201;
+}
+
+.book-control:hover {
+  background-color: rgba(41, 37, 36, 0.8);
+}
+
+.book-control--prev {
+  left: 0.5rem;
+}
+
+.book-control--next {
+  right: 0.5rem;
+}
+
+/* Page Counter */
+.book-page-counter {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(41, 37, 36, 0.6);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  z-index: 201;
+}
+
+/* Page placeholder */
+.page-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 2rem;
+  color: #999;
+}
+
+/* Hover effect for flippable pages */
+.book__page:not(.book__page--flipped):not(.book__page--last):hover {
+  box-shadow:
+    inset -7px 0 10px rgba(0, 0, 0, 0.1),
+    0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Page Curl Effect */
+.page-curl {
+  --curl-amount: 35px;
+  --curl-radius: 60px;
+  --fold-start: 80%;
+  --curl-opacity: 0;
+  position: relative;
+}
+
+/* Inner shadow on the curled edge (visible from front) */
+.page-curl::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--fold-start);
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.08) 40%,
+    transparent 100%
+  );
+  opacity: var(--curl-opacity);
+  z-index: 1;
+  border-top-right-radius: var(--curl-radius);
+  border-bottom-right-radius: var(--curl-radius);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  mix-blend-mode: multiply;
+}
+
+/* Highlight on the curled edge (page lifting effect) */
+.page-curl::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(100% - var(--fold-start));
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 60%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  opacity: var(--curl-opacity);
+  z-index: 2;
+  transform: translateZ(2px);
+  border-top-right-radius: var(--curl-radius);
+  border-bottom-right-radius: var(--curl-radius);
+  backface-visibility: hidden;
+}

@@ -25,7 +25,7 @@ const Modal = ({ isOpen, onClose, children }) => {
           >
             <div
               onClick={e => e.stopPropagation()}
-              className="pointer-events-auto rounded-lg w-full h-full  overflow-y-auto"
+              className="pointer-events-auto rounded-lg w-full h-full overflow-y-auto"
             >
               {children}
             </div>

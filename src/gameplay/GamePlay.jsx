@@ -3,24 +3,30 @@ import PositionSummaryCard from './PositionSummaryCard';
 import usePersonStore from '../store/usePersonStore';
 import Modal from '../components/Modal';
 import PositionBook from './PositionBook';
+import EvidenceViewer from '../components/EvidenceViewer';
+import Archive from './Archive';
 
 const GamePlay = () => {
   const persons = usePersonStore(state => state.persons);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
+  const [isEvidenceViewerOpen, setIsEvidenceViewerOpen] = useState(false);
+  const [isArchiveOpen, setIsArchiveOpen] = useState(false);
 
-  const president = persons.find(p => p.id === 'president-001');
-  const vicePresidents = persons.filter(p => p.id.startsWith('vp-'));
-  const positionsRow1 = persons.filter(
+  const president = persons['president-001'];
+  const vicePresidents = Object.values(persons).filter(p =>
+    p.id.startsWith('vp-')
+  );
+  const positionsRow1 = Object.values(persons).filter(
     p => p.id.startsWith('admin-') && parseInt(p.id.split('-')[1]) <= 10
   );
-  const positionsRow2 = persons.filter(
+  const positionsRow2 = Object.values(persons).filter(
     p => p.id.startsWith('admin-') && parseInt(p.id.split('-')[1]) > 10
   );
 
   return (
-    <div className="min-h-screen bg-amber-100 p-4 font-newspaper">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-screen bg-amber-100 p-4 font-newspaper ">
+      <div className="max-w-[1400px] mx-auto relative">
         {/* Header */}
         <div className="bg-amber-100 text-center mb-2 py-4">
           <h1 className="text-black text-3xl mb-2 tracking-wider font-chinese">
@@ -110,28 +116,31 @@ const GamePlay = () => {
           ))}
         </div>
 
-        {/* Notice Board */}
-        {/* <div className="fixed top-8 right-8 w-64 z-[60]">
-          <div className="bg-blue-100 border-4 border-blue-900 p-4 shadow-2xl">
-            <div className="flex items-center justify-center mb-3">
-              <div className="w-12 h-12 rounded-full bg-blue-800 flex items-center justify-center">
-                <div className="text-white text-xs">LOGO</div>
-              </div>
-            </div>
-            <div className="text-center mb-2">
-              <div className="text-black font-bold text-sm">
-                * 公 告 事 项 *
-              </div>
-            </div>
-            <div className="text-xs text-black space-y-1">
-              <div>● 点击 教职员工姓名，即可调查该人物</div>
-              <div>● 关键线索：</div>
-              <div className="ml-3">1. 调查、职权、背景、作案动机</div>
-              <div className="ml-3">2. 搜寻、收集证据</div>
-              <div className="ml-3">3. 工具室：查看物品、备注</div>
-            </div>
+        {/* Evidence Button - Fixed Bottom Left within container */}
+        <div className="fixed bottom-8 right-[max(7rem,calc(50%-720px+5rem))] group">
+          <button
+            onClick={() => setIsEvidenceViewerOpen(true)}
+            className="text-4xl font-chinese-zhi bg-amber-300 bg-opacity-60 text-red-600 s p-1 border-hand-drawn-2"
+          >
+            侦
+          </button>
+          <div className="absolute font-mono bottom-full mb-2 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            Evidences
           </div>
-        </div> */}
+        </div>
+
+        {/* Second Button - To the right of evidence button */}
+        <div className="fixed bottom-8 right-[max(2rem,calc(50%-720px))] group">
+          <button
+            onClick={() => setIsArchiveOpen(true)}
+            className="text-4xl font-chinese-zhi bg-amber-300 bg-opacity-60 text-red-600 s p-1 border-hand-drawn-2"
+          >
+            档
+          </button>
+          <div className="absolute font-mono bottom-full mb-2 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            Journal
+          </div>
+        </div>
       </div>
 
       {/* Position Layout Modal */}
@@ -140,6 +149,19 @@ const GamePlay = () => {
           person={selectedPerson}
           onClose={() => setIsModalOpen(false)}
         />
+      </Modal>
+
+      {/* Evidence Viewer Modal */}
+      {isEvidenceViewerOpen && (
+        <EvidenceViewer
+          personId={'vp-008'}
+          onClose={() => setIsEvidenceViewerOpen(false)}
+        />
+      )}
+
+      {/* Archive Modal */}
+      <Modal isOpen={isArchiveOpen} onClose={() => setIsArchiveOpen(false)}>
+        <Archive />
       </Modal>
     </div>
   );

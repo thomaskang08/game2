@@ -10,16 +10,16 @@ const PositionSummaryCard = ({
   return (
     <div
       onClick={isLocked ? undefined : onClick}
-      className={`p-3 border-hand-drawn flex flex-col min-h-[140px] ${isLocked ? 'opacity-0' : 'opacity-100'} ${!isLocked ? 'cursor-pointer hover:shadow-lg transition-shadow' : 'cursor-default'}`}
+      className={`p-3  flex flex-col min-h-[140px] ${isLocked ? 'opacity-50 border-2' : 'border-hand-drawn opacity-100'} ${!isLocked ? 'cursor-pointer' : 'cursor-default'}`}
     >
-      <div className="mb-2">
+      <div className={`mb-2 ${isLocked ? 'blur-sm' : ''}`}>
         <div className="text-black font-bold text-sm mb-0.5 font-chinese">
           {title}
         </div>
         <div className="text-black text-xs opacity-70">{titleEn}</div>
       </div>
 
-      <div className="flex gap-3 flex-1">
+      <div className={`flex gap-3 flex-1 ${isLocked ? 'blur-sm' : ''}`}>
         {photo && (
           <div className="flex-shrink-0">
             <img
