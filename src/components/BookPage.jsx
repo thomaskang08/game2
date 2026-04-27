@@ -1,5 +1,4 @@
 import notepaperBg from '../assets/yellow-notepaper.jpg';
-
 import { useBookContext } from './BookContext';
 
 /**
@@ -15,6 +14,14 @@ export default function BookPage({
   bgImage = notepaperBg,
 }) {
   const bookContext = useBookContext();
+
+  const handleClick = direction => {
+    if (direction === 'prev') {
+      bookContext.prevPage();
+    } else {
+      bookContext.nextPage();
+    }
+  };
 
   return (
     <div
@@ -39,14 +46,14 @@ export default function BookPage({
         <>
           {bookContext.currentPage > 0 && (
             <div
-              className="absolute left-0 top-0 bottom-0 w-1/2 z-20"
-              onClick={bookContext.prevPage}
+              className="absolute left-0 top-0 bottom-0 w-1/2 z-20 cursor-left"
+              onClick={() => handleClick('prev')}
             />
           )}
           {bookContext.currentPage < bookContext.totalPages - 1 && (
             <div
-              className="absolute right-0 top-0 bottom-0 w-1/2 z-20"
-              onClick={bookContext.nextPage}
+              className="absolute right-0 top-0 bottom-0 w-1/2 z-20 cursor-right"
+              onClick={() => handleClick('next')}
             />
           )}
         </>

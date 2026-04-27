@@ -1,14 +1,11 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ALL_EVIDENCES } from '../store/useEvidenceStore';
-import usePersonStore from '../store/usePersonStore';
 
 export default function EvidenceViewer({ personId, onClose }) {
-  const allPersons = usePersonStore(state => state.persons);
   const [currentEvidenceIndex, setCurrentEvidenceIndex] = useState(0);
 
-  const evidences = ALL_EVIDENCES[personId] || [];
-  const currentPerson = allPersons[personId];
+  const evidences = personId ? ALL_EVIDENCES[personId] || [] : [];
   const currentEvidence = evidences[currentEvidenceIndex];
 
   // Navigation handlers
@@ -62,7 +59,7 @@ export default function EvidenceViewer({ personId, onClose }) {
             <button
               onClick={goToPreviousEvidence}
               disabled={currentEvidenceIndex === 0}
-              className="absolute left-0 top-0 bottom-0 w-[15%] z-10"
+              className="absolute left-0 top-0 bottom-0 w-[25%] z-10"
             />
           )}
 
@@ -106,7 +103,7 @@ export default function EvidenceViewer({ personId, onClose }) {
             <button
               onClick={goToNextEvidence}
               disabled={currentEvidenceIndex === evidences.length - 1}
-              className="absolute right-0 top-0 bottom-0 w-[15%] z-10"
+              className="absolute right-0 top-0 bottom-0 w-[25%] z-10"
             />
           )}
 
@@ -137,14 +134,10 @@ export default function EvidenceViewer({ personId, onClose }) {
         {/* Bottom Bar - Evidence Info */}
         <div className="bg-stone-800 text-stone-100 px-6 py-3 rounded-b-lg flex items-center justify-between font-mono">
           <div className="flex items-center gap-4">
-            <div className="text-sm font-semibold">
-              {currentPerson?.name}
-            </div>
             <div className="text-sm text-stone-300">
-              {currentEvidence?.name}
               {currentEvidence?.source && (
                 <span className="text-sm text-stone-300">
-                  {' | '}Source: {currentEvidence.source}
+                  Source: {currentEvidence.source}
                 </span>
               )}
             </div>
