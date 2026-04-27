@@ -10,7 +10,7 @@ const PositionSummaryCard = ({
   return (
     <div
       onClick={isLocked ? undefined : onClick}
-      className={`p-3  flex flex-col min-h-[140px] ${isLocked ? 'opacity-50 border-2' : 'border-hand-drawn opacity-100'} ${!isLocked ? 'cursor-pointer' : 'cursor-default'}`}
+      className={`p-3  flex flex-col min-h-[140px] ${isLocked ? 'opacity-50 border-2' : 'border-hand-drawn opacity-100'} ${!isLocked ? 'cursor-pointer' : ''}`}
     >
       <div className={`mb-2 ${isLocked ? 'blur-sm' : ''}`}>
         <div className="text-black font-bold text-sm mb-0.5 font-chinese">
