@@ -11,8 +11,6 @@ export default function Vp8({ person, onClose }) {
   const evidences = ALL_EVIDENCES[person.id] || [];
   const [zoomedImage, setZoomedImage] = useState(null);
 
-  const canFlip = person.followed;
-
   // Group evidences into pairs (2 per page)
   const evidencePages = [];
   for (let i = 0; i < evidences.length; i += 2) {
@@ -59,10 +57,8 @@ export default function Vp8({ person, onClose }) {
             alt=""
             className="w-32 h-32 object-contain opacity-90"
             style={{
-              transform: person.followed ? 'rotate(0deg)' : 'rotate(45deg)',
-              filter: person.followed
-                ? 'brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(1000%) hue-rotate(357deg) brightness(100%) contrast(120%)'
-                : 'none',
+              filter:
+                'brightness(0) saturate(100%) invert(15%) sepia(95%) saturate(1000%) hue-rotate(357deg) brightness(100%) contrast(120%)',
             }}
           />
         </div>
@@ -119,7 +115,7 @@ export default function Vp8({ person, onClose }) {
     <div className="w-full h-full">
       <Book
         pages={pages}
-        canFlip={canFlip}
+        canFlip={true}
         onBackdropClick={onClose}
         width={800}
         height={800}

@@ -1,25 +1,22 @@
-const PositionSummaryCard = ({
-  title,
-  titleEn,
-  photo,
-  name,
-  details,
-  isLocked = false,
-  onClick,
-}) => {
+import { getTitleFromId } from '../store/usePersonStore';
+
+const PositionSummaryCard = ({ person, onClick }) => {
+  const {
+    photo,
+    name,
+    nameEn,
+    details,
+    joinDate = 'N/A',
+    isLocked = false,
+  } = person || {};
+  const { title, titleEn } = getTitleFromId(person.id);
+
   return (
     <div
       onClick={isLocked ? undefined : onClick}
       className={`p-3  flex flex-col min-h-[140px] ${isLocked ? 'opacity-50 border-2' : 'border-hand-drawn opacity-100'} ${!isLocked ? 'cursor-pointer' : ''}`}
     >
-      <div className={`mb-2 ${isLocked ? 'blur-sm' : ''}`}>
-        <div className="text-black font-bold text-sm mb-0.5 font-chinese">
-          {title}
-        </div>
-        <div className="text-black text-xs opacity-70">{titleEn}</div>
-      </div>
-
-      <div className={`flex gap-3 flex-1 ${isLocked ? 'blur-sm' : ''}`}>
+      <div className={`flex gap-3 flex-1 ${isLocked ? 'blur-xs' : ''}`}>
         {photo && (
           <div className="flex-shrink-0">
             <img
@@ -30,17 +27,17 @@ const PositionSummaryCard = ({
           </div>
         )}
 
-        <div className="flex-1 text-xs text-black">
-          {name && <div className="font-chinese mb-1">{name}</div>}
-          {details && (
-            <div className="space-y-0.5 opacity-80 font-chinese">
-              {details.map((detail, idx) => (
-                <div key={idx}>{detail}</div>
-              ))}
-            </div>
-          )}
+        <div className="flex-1 text-lg text-black">
+          <div className="font-chinese mb-1">
+            {name} | {nameEn}
+          </div>
+          <div className="text-sm text-gray-600">
+            <div>加入日期: {joinDate}</div>
+            <div>Join Date:</div>
+          </div>
         </div>
       </div>
+      {details}
     </div>
   );
 };

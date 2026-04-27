@@ -60,7 +60,7 @@ const style = `
   }
 `;
 
-function FieldRow({ cnLabel, enLabel, children }) {
+export function FieldRow({ cnLabel, enLabel, children }) {
   return (
     <div className="flex items-end gap-2 mb-3">
       <div className="text-right flex-shrink-0" style={{ minWidth: 96 }}>

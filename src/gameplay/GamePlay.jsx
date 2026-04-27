@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
 import PositionSummaryCard from './PositionSummaryCard';
 import usePersonStore from '../store/usePersonStore';
 import Modal from '../components/Modal';
@@ -9,128 +9,218 @@ const GamePlay = () => {
   const persons = usePersonStore(state => state.persons);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const [scale, setScale] = useState(1);
 
-  const president = persons['president-001'];
-  const vicePresidents = Object.values(persons).filter(p =>
-    p.id.startsWith('vp-')
-  );
-  const positionsRow1 = Object.values(persons).filter(
-    p => p.id.startsWith('admin-') && parseInt(p.id.split('-')[1]) <= 10
-  );
-  const positionsRow2 = Object.values(persons).filter(
-    p => p.id.startsWith('admin-') && parseInt(p.id.split('-')[1]) > 10
-  );
+  const president = { id: 'pastor-001', ...persons['pastor-001'] };
+  const elders = Object.entries(persons)
+    .filter(([id]) => id.startsWith('elder-'))
+    .map(([id, person]) => ({ id, ...person }));
+  const deacons = Object.entries(persons)
+    .filter(([id]) => id.startsWith('deacon-'))
+    .map(([id, person]) => ({ id, ...person }));
+  const smallGroupLeaders = Object.entries(persons)
+    .filter(([id]) => id.startsWith('group-leader-'))
+    .map(([id, person]) => ({ id, ...person }));
+  const volunteers = Object.entries(persons)
+    .filter(([id]) => id.startsWith('volunteer-'))
+    .map(([id, person]) => ({ id, ...person }));
 
-  const handleWheel = e => {
-    e.preventDefault();
-    const delta = e.deltaY * -0.001;
-    const newScale = Math.min(Math.max(scale + delta, 0.8), 2);
-    setScale(newScale);
-  };
+  const congregation = Object.entries(persons)
+    .filter(([id]) => id.startsWith('congregation-'))
+    .map(([id, person]) => ({ id, ...person }));
 
   return (
-    <div className="h-screen overflow-hidden bg-amber-100 font-newspaper">
-      <motion.div
-        drag
-        dragConstraints={{ left: -500, right: 500, top: -500, bottom: 500 }}
-        dragElastic={0.1}
-        dragMomentum={false}
-        style={{ scale }}
-        onWheel={handleWheel}
-        className="p-4 cursor-grab active:cursor-grabbing"
+    <div className="h-screen w-screen overflow-hidden bg-amber-100 font-newspaper relative">
+      <TransformWrapper
+        initialScale={0.7}
+        minScale={0.7}
+        maxScale={2}
+        centerOnInit={false}
+        centerZoomedOut={true}
+        limitToBounds={true}
+        alignmentAnimation={{ disabled: true }}
+        panning={{
+          disabled: false,
+          velocityDisabled: true,
+        }}
+        wheel={{
+          step: 0.01,
+        }}
+        doubleClick={{ disabled: true }}
       >
-        <div className="max-w-[1400px] mx-auto relative">
-          {/* Header */}
-          <div className="bg-amber-100 text-center mb-2 py-4">
-            <h1 className="text-black text-3xl mb-2 tracking-wider font-chinese">
-              北 京 永 兴 家 庭 教 会
-            </h1>
-            <h2 className="text-black text-2xl tracking-widest">
-              BEIJING ETERNAL JOY HOME CHURCH
-            </h2>
-          </div>
+        <TransformComponent wrapperClass="!w-full !h-full">
+          <div className="p-8 cursor-grab active:cursor-grabbing w-fit h-fit">
+            <div className="relative w-[3000px] max-w-[3000px]">
+              {/* Header */}
+              <div className="bg-amber-100 text-left mb-10 py-4 ml-20">
+                <h1 className="text-black text-6xl mb-2 tracking-wider font-chinese">
+                  北 京 永 兴 家 庭 教 会
+                </h1>
+                <h2 className="text-black mt-4 text-3xl tracking-widest">
+                  BEIJING ETERNAL JOY HOUSE CHURCH
+                </h2>
+                {/* Divider */}
+                <div className="text-left text-black text-2xl mt-10 opacity-70">
+                  <div className="font-chinese">
+                    同一职位按入会时间排序，由左至右，先入者在左，后入者在右。
+                  </div>
+                  <div className="text-md mt-1">
+                    Within each position, members are ordered by joining date
+                    from left to right, earliest to latest.
+                  </div>
+                </div>
+              </div>
 
-          {/* President Section */}
-          <div className="w-64 mb-6 mx-auto">
-            <PositionSummaryCard
-              key={president.id}
-              title={president.title}
-              titleEn={president.titleEn}
-              name={president.name}
-              details={[president.details]}
-              variant="default"
-              isLocked={president.isLocked}
-              onClick={() => {
-                setSelectedPerson(president);
-                setIsModalOpen(true);
-              }}
-            />
-          </div>
+              {/* Pastor Row */}
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-32 flex-shrink-0 text-right">
+                  <div className="text-lg font-bold text-black">牧师</div>
+                  <div className="text-sm text-black opacity-75">Pastor</div>
+                </div>
+                <div className="flex-1 flex justify-center">
+                  <PositionSummaryCard
+                    key={president.id}
+                    person={president}
+                    onClick={() => {
+                      setSelectedPerson(president);
+                      setIsModalOpen(true);
+                    }}
+                  />
+                </div>
+              </div>
 
-          {/* Vice Presidents Row */}
-          <div className="grid grid-cols-4 gap-4 mb-4">
-            {vicePresidents.map(vp => (
-              <PositionSummaryCard
-                key={vp.id}
-                title={vp.title}
-                titleEn={vp.titleEn}
-                name={vp.name}
-                details={[vp.details]}
-                variant="default"
-                isLocked={vp.isLocked}
-                onClick={() => {
-                  setSelectedPerson(vp);
-                  setIsModalOpen(true);
-                }}
-              />
-            ))}
-          </div>
+              {/* Elders Row */}
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-32 flex-shrink-0 text-right">
+                  <div className="text-lg font-bold text-black">长老</div>
+                  <div className="text-sm text-black opacity-75">Elder</div>
+                </div>
+                <div className="flex-1 flex justify-center">
+                  <div className="grid grid-cols-4 gap-8">
+                    {elders.map(elder => {
+                      return (
+                        <PositionSummaryCard
+                          key={elder.id}
+                          person={elder}
+                          onClick={() => {
+                            setSelectedPerson(elder);
+                            setIsModalOpen(true);
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
 
-          {/* Divider */}
-          <div className="text-center text-amber-100 text-sm mb-4 opacity-75">
-            各司其职 统筹协调 ——— 各·管、学·展 ——— 使命：精湛
-          </div>
+              {/* Deacons Row */}
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-32 flex-shrink-0 text-right">
+                  <div className="text-lg font-bold text-black">执事</div>
+                  <div className="text-sm text-black opacity-75">Deacon</div>
+                </div>
+                <div className="flex-1 flex justify-center">
+                  <div className="grid grid-cols-5 gap-12">
+                    {deacons.map(deacon => {
+                      return (
+                        <PositionSummaryCard
+                          key={deacon.id}
+                          person={deacon}
+                          onClick={() => {
+                            setSelectedPerson(deacon);
+                            setIsModalOpen(true);
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
 
-          {/* Administrative Positions Row 1 */}
-          <div className="grid grid-cols-10 gap-2 mb-4">
-            {positionsRow1.map(pos => (
-              <PositionSummaryCard
-                key={pos.id}
-                title={pos.title}
-                titleEn={pos.titleEn}
-                name={pos.name}
-                details={[pos.details]}
-                variant="default"
-                isLocked={pos.isLocked}
-                onClick={() => {
-                  setSelectedPerson(pos);
-                  setIsModalOpen(true);
-                }}
-              />
-            ))}
-          </div>
+              {/* Small Group Leaders Row */}
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-32 flex-shrink-0 text-right">
+                  <div className="text-lg font-bold text-black">组长</div>
+                  <div className="text-sm text-black opacity-75">
+                    Group Leader
+                  </div>
+                </div>
+                <div className="flex-1 flex justify-center ml-4">
+                  <div className="grid grid-cols-10 gap-12">
+                    {smallGroupLeaders.map(leader => {
+                      return (
+                        <PositionSummaryCard
+                          key={leader.id}
+                          person={leader}
+                          onClick={() => {
+                            setSelectedPerson(leader);
+                            setIsModalOpen(true);
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
 
-          {/* Administrative Positions Row 2 */}
-          <div className="grid grid-cols-10 gap-2 mb-4">
-            {positionsRow2.map(pos => (
-              <PositionSummaryCard
-                key={pos.id}
-                title={pos.title}
-                titleEn={pos.titleEn}
-                name={pos.name}
-                details={[pos.details]}
-                variant="default"
-                isLocked={pos.isLocked}
-                onClick={() => {
-                  setSelectedPerson(pos);
-                  setIsModalOpen(true);
-                }}
-              />
-            ))}
+              {/* Volunteers Section */}
+              <div className="flex gap-4 mb-4">
+                <div className="w-32 flex-shrink-0 text-right flex items-center">
+                  <div className="w-full">
+                    <div className="text-lg font-bold text-black">义工</div>
+                    <div className="text-sm text-black opacity-75">
+                      Volunteer
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-1 flex justify-center p-4">
+                  <div className="grid grid-cols-12 gap-12">
+                    {volunteers.map(volunteer => {
+                      return (
+                        <PositionSummaryCard
+                          key={volunteer.id}
+                          person={volunteer}
+                          onClick={() => {
+                            setSelectedPerson(volunteer);
+                            setIsModalOpen(true);
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Congregation Section */}
+              <div className="flex gap-4 mb-4">
+                <div className="w-32 flex-shrink-0 text-right flex items-center">
+                  <div className="w-full">
+                    <div className="text-lg font-bold text-black">会众</div>
+                    <div className="text-sm text-black opacity-75">
+                      Congregation
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-1 flex justify-center p-4">
+                  <div className="flex gap-10">
+                    {congregation.map(member => {
+                      return (
+                        <PositionSummaryCard
+                          key={member.id}
+                          person={member}
+                          onClick={() => {
+                            setSelectedPerson(member);
+                            setIsModalOpen(true);
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </motion.div>
+        </TransformComponent>
+      </TransformWrapper>
 
       {/* Position Layout Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
