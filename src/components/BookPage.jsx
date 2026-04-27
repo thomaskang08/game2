@@ -1,5 +1,7 @@
 import notepaperBg from '../assets/yellow-notepaper.jpg';
 
+import { useBookContext } from './BookContext';
+
 /**
  * Generic book page component with notepaper background
  * @param {Object} props
@@ -12,13 +14,15 @@ export default function BookPage({
   className = '',
   bgImage = notepaperBg,
 }) {
+  const bookContext = useBookContext();
+
   return (
     <div
       className={`w-full h-full p-8 px-20 border-r border-stone-300 shadow-inner relative overflow-hidden bg-amber-50 ${className}`}
     >
       {bgImage && (
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0"
           style={{
             backgroundImage: `url(${bgImage})`,
             backgroundSize: '100% auto',
@@ -28,7 +32,25 @@ export default function BookPage({
           }}
         />
       )}
-      <div className="relative z-10 h-full">{children}</div>
+
+      <div className="h-full">{children}</div>
+
+      {bookContext?.canFlip && (
+        <>
+          {bookContext.currentPage > 0 && (
+            <div
+              className="absolute left-0 top-0 bottom-0 w-1/2 z-20"
+              onClick={bookContext.prevPage}
+            />
+          )}
+          {bookContext.currentPage < bookContext.totalPages - 1 && (
+            <div
+              className="absolute right-0 top-0 bottom-0 w-1/2 z-20"
+              onClick={bookContext.nextPage}
+            />
+          )}
+        </>
+      )}
     </div>
   );
 }

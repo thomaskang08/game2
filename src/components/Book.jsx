@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import BookContext from './BookContext';
 
 /**
  * Generic Book component with page flipping animation
@@ -36,6 +37,14 @@ export default function Book({
     }
   };
 
+  const bookContextValue = {
+    canFlip,
+    currentPage,
+    totalPages,
+    nextPage,
+    prevPage,
+  };
+
   const handleBackdropClick = e => {
     if (e.target.id === 'book-backdrop') {
       onBackdropClick?.(e);
@@ -43,43 +52,26 @@ export default function Book({
   };
 
   const transition = {
-    duration: 1.8,
+    duration: 1.5,
     ease: [0.43, 0.13, 0.23, 0.96],
   };
 
   return (
-    <div
-      id="book-backdrop"
-      className="h-full flex flex-col items-center justify-center overflow-hidden relative gap-4"
-      onClick={handleBackdropClick}
-    >
+    <BookContext.Provider value={bookContextValue}>
       <div
-        className="relative"
-        style={{
-          width: `${width}px`,
-          height: `${height}px`,
-          perspective: '2000px',
-        }}
+        id="book-backdrop"
+        className="h-full flex flex-col items-center justify-center overflow-hidden relative gap-4"
+        onClick={handleBackdropClick}
       >
-        {/* Click areas for navigation */}
-        {canFlip && (
-          <>
-            {currentPage > 0 && (
-              <div
-                className="absolute left-0 top-0 bottom-0 w-20 z-30 cursor-pointer"
-                onClick={prevPage}
-              />
-            )}
-            {currentPage < totalPages - 1 && (
-              <div
-                className="absolute right-0 top-0 bottom-0 w-20 z-30 cursor-pointer"
-                onClick={nextPage}
-              />
-            )}
-          </>
-        )}
-
-        {pages.map((page, index) => {
+        <div
+          className="relative"
+          style={{
+            width: `${width}px`,
+            height: `${height}px`,
+            perspective: '2000px',
+          }}
+        >
+          {pages.map((page, index) => {
           const isCurrent = index === currentPage;
           // Only current page is flat, all others are flipped
           const shouldBeFlipped = !isCurrent;
@@ -123,5 +115,6 @@ export default function Book({
         })}
       </div>
     </div>
+    </BookContext.Provider>
   );
 }

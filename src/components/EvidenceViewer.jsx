@@ -4,16 +4,11 @@ import { ALL_EVIDENCES } from '../store/useEvidenceStore';
 import usePersonStore from '../store/usePersonStore';
 
 export default function EvidenceViewer({ personId, onClose }) {
-  // Initialize current person and evidence index
   const allPersons = usePersonStore(state => state.persons);
-  const [currentPersonIndex, setCurrentPersonIndex] = useState(personId);
   const [currentEvidenceIndex, setCurrentEvidenceIndex] = useState(0);
-  const [isPersonDropdownOpen, setIsPersonDropdownOpen] = useState(false);
 
-  const evidences = currentPersonIndex
-    ? ALL_EVIDENCES[currentPersonIndex] || []
-    : Object.values(ALL_EVIDENCES).flat();
-  const currentPerson = currentPersonIndex && allPersons[currentPersonIndex];
+  const evidences = ALL_EVIDENCES[personId] || [];
+  const currentPerson = allPersons[personId];
   const currentEvidence = evidences[currentEvidenceIndex];
 
   // Navigation handlers
@@ -27,12 +22,6 @@ export default function EvidenceViewer({ personId, onClose }) {
     if (currentEvidenceIndex < evidences.length - 1) {
       setCurrentEvidenceIndex(currentEvidenceIndex + 1);
     }
-  };
-
-  const selectPerson = index => {
-    setCurrentPersonIndex(index);
-    setCurrentEvidenceIndex(0);
-    setIsPersonDropdownOpen(false);
   };
 
   // Format timestamp
@@ -145,45 +134,12 @@ export default function EvidenceViewer({ personId, onClose }) {
           )}
         </div>
 
-        {/* Bottom Bar - Evidence Info and Person Filter */}
+        {/* Bottom Bar - Evidence Info */}
         <div className="bg-stone-800 text-stone-100 px-6 py-3 rounded-b-lg flex items-center justify-between font-mono">
           <div className="flex items-center gap-4">
-            <div className="relative">
-              <button
-                onClick={() => setIsPersonDropdownOpen(!isPersonDropdownOpen)}
-                className="text-sm hover:bg-stone-700 px-3 py-1 rounded transition inline-flex items-center gap-2"
-              >
-                {currentPerson ? currentPerson.name : 'All Evidence'}
-                <span className="text-xs">▼</span>
-              </button>
-
-              {isPersonDropdownOpen && (
-                <div className="absolute bottom-full left-0 mb-2 bg-stone-700 rounded-lg shadow-xl overflow-hidden z-10 min-w-[200px] max-h-[400px] overflow-y-auto">
-                  <button
-                    onClick={() => selectPerson(undefined)}
-                    className={`w-full text-left px-4 py-2 hover:bg-stone-600 transition font-mono border-b border-stone-600 ${
-                      currentPersonIndex === undefined ? 'bg-stone-600' : ''
-                    }`}
-                  >
-                    All Evidence
-                  </button>
-                  {Object.values(allPersons)
-                    .filter(person => !person.isLocked)
-                    .map(person => (
-                      <button
-                        key={person.id}
-                        onClick={() => selectPerson(person.id)}
-                        className={`w-full text-left px-4 py-2 hover:bg-stone-600 transition font-mono ${
-                          person.id === currentPersonIndex ? 'bg-stone-600' : ''
-                        }`}
-                      >
-                        {person.name}
-                      </button>
-                    ))}
-                </div>
-              )}
+            <div className="text-sm font-semibold">
+              {currentPerson?.name}
             </div>
-
             <div className="text-sm text-stone-300">
               {currentEvidence?.name}
               {currentEvidence?.source && (

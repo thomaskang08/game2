@@ -2,16 +2,12 @@ import { useState } from 'react';
 import PositionSummaryCard from './PositionSummaryCard';
 import usePersonStore from '../store/usePersonStore';
 import Modal from '../components/Modal';
-import PositionBook from './PositionBook';
-import EvidenceViewer from '../components/EvidenceViewer';
-import Archive from './Archive';
+import PersonEvidence from './personEvidence/PersonEvidence';
 
 const GamePlay = () => {
   const persons = usePersonStore(state => state.persons);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const [isEvidenceViewerOpen, setIsEvidenceViewerOpen] = useState(false);
-  const [isArchiveOpen, setIsArchiveOpen] = useState(false);
 
   const president = persons['president-001'];
   const vicePresidents = Object.values(persons).filter(p =>
@@ -115,53 +111,14 @@ const GamePlay = () => {
             />
           ))}
         </div>
-
-        {/* Evidence Button - Fixed Bottom Left within container */}
-        <div className="fixed bottom-8 right-[max(7rem,calc(50%-720px+5rem))] group">
-          <button
-            onClick={() => setIsEvidenceViewerOpen(true)}
-            className="text-4xl font-chinese-zhi bg-amber-300 bg-opacity-60 text-red-600 s p-1 border-hand-drawn-2"
-          >
-            侦
-          </button>
-          <div className="absolute font-mono bottom-full mb-2 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-            Evidences
-          </div>
-        </div>
-
-        {/* Second Button - To the right of evidence button */}
-        <div className="fixed bottom-8 right-[max(2rem,calc(50%-720px))] group">
-          <button
-            onClick={() => setIsArchiveOpen(true)}
-            className="text-4xl font-chinese-zhi bg-amber-300 bg-opacity-60 text-red-600 s p-1 border-hand-drawn-2"
-          >
-            档
-          </button>
-          <div className="absolute font-mono bottom-full mb-2 left-1/2 -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-            Journal
-          </div>
-        </div>
       </div>
 
       {/* Position Layout Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <PositionBook
+        <PersonEvidence
           person={selectedPerson}
           onClose={() => setIsModalOpen(false)}
         />
-      </Modal>
-
-      {/* Evidence Viewer Modal */}
-      {isEvidenceViewerOpen && (
-        <EvidenceViewer
-          personId={'vp-008'}
-          onClose={() => setIsEvidenceViewerOpen(false)}
-        />
-      )}
-
-      {/* Archive Modal */}
-      <Modal isOpen={isArchiveOpen} onClose={() => setIsArchiveOpen(false)}>
-        <Archive />
       </Modal>
     </div>
   );
