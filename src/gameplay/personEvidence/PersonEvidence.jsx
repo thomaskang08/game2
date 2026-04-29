@@ -1,9 +1,9 @@
 import EvidenceViewer from '../../components/EvidenceViewer';
-import Vp8 from './Vp8';
+import ChnBook from './ChnBook';
 
 export default function PersonEvidence({ person, onClose }) {
-  if (person?.id === 'groupleader-004') {
-    return <Vp8 person={person} onClose={onClose} />;
+  if (person?.id === 'elder-004') {
+    return <ChnBook person={person} onClose={onClose} />;
   } else {
     return <EvidenceViewer personId={person.id} onClose={onClose} />;
   }

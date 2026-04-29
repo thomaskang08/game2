@@ -1,43 +1,30 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import SlickSlider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 import { ALL_EVIDENCES } from '../store/useEvidenceStore';
 
+const Slider = SlickSlider.default || SlickSlider;
+
 export default function EvidenceViewer({ personId, onClose }) {
-  const [currentEvidenceIndex, setCurrentEvidenceIndex] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const evidences = personId ? ALL_EVIDENCES[personId] || [] : [];
-  const currentEvidence = evidences[currentEvidenceIndex];
-
-  // Navigation handlers
-  const goToPreviousEvidence = () => {
-    if (currentEvidenceIndex > 0) {
-      setCurrentEvidenceIndex(currentEvidenceIndex - 1);
-    }
-  };
-
-  const goToNextEvidence = () => {
-    if (currentEvidenceIndex < evidences.length - 1) {
-      setCurrentEvidenceIndex(currentEvidenceIndex + 1);
-    }
-  };
-
-  // Format timestamp
-  const formatTimestamp = timestamp => {
-    if (!timestamp) return '';
-    const date = new Date(timestamp);
-    return date.toLocaleString('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
 
   const handleBackdropClick = e => {
     if (e.target.id === 'evidence-viewer-backdrop') {
       onClose?.();
     }
+  };
+
+  const sliderSettings = {
+    dots: true,
+    infinite: true,
+    speed: 300,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    beforeChange: (current, next) => setCurrentSlide(next),
   };
 
   return (
@@ -52,100 +39,41 @@ export default function EvidenceViewer({ personId, onClose }) {
         exit={{ opacity: 0, scale: 0.95 }}
         className="h-full w-[80%] max-w-[80%] flex flex-col mx-auto"
       >
-        {/* Evidence Content with Clickable Edges */}
         <div className="flex-1 overflow-hidden relative bg-black flex">
-          {/* Left edge - Previous */}
-          {evidences.length > 1 && (
-            <button
-              onClick={goToPreviousEvidence}
-              disabled={currentEvidenceIndex === 0}
-              className="absolute left-0 top-0 bottom-0 w-[25%] z-10"
-            />
-          )}
-
-          {/* Center content */}
-          <AnimatePresence mode="wait">
-            {currentEvidence && (
-              <motion.div
-                key={currentEvidence?.id}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.2 }}
-                className="w-full h-full flex items-center justify-center"
-              >
-                {currentEvidence.type === 'image' &&
-                  currentEvidence.imageUrl && (
-                    <img
-                      src={currentEvidence.imageUrl}
-                      alt={currentEvidence.name}
-                      className="h-full object-contain"
-                    />
-                  )}
-                {currentEvidence.type === 'text' && currentEvidence.text && (
-                  <div className="bg-yellow-50 p-12 shadow-xl rounded-lg max-w-2xl">
-                    <p className="text-2xl text-stone-800 leading-relaxed font-serif italic">
-                      {currentEvidence.text}
-                    </p>
+          {evidences.length > 0 ? (
+            <div className="w-full h-full">
+              <Slider {...sliderSettings}>
+                {evidences.map(evidence => (
+                  <div key={evidence.id} className="outline-none">
+                    <div className="w-full h-screen flex items-center justify-center">
+                      {evidence.type === 'image' && evidence.imageUrl && (
+                        <img
+                          src={evidence.imageUrl}
+                          alt={evidence.name}
+                          className="w-full object-contain mx-auto"
+                        />
+                      )}
+                      {evidence.type === 'text' && (
+                        <div className="bg-yellow-50 p-12 max-w-4xl max-h-full overflow-y-auto mx-auto">
+                          <div className="text-2xl text-stone-800 leading-relaxed font-serif italic whitespace-pre-line">
+                            {evidence.text}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
-              </motion.div>
-            )}
-            {evidences.length === 0 && (
-              <div className="w-full h-full font-mono flex items-center justify-center text-white">
-                404
-              </div>
-            )}
-          </AnimatePresence>
-
-          {/* Right edge - Next */}
-          {evidences.length > 1 && (
-            <button
-              onClick={goToNextEvidence}
-              disabled={currentEvidenceIndex === evidences.length - 1}
-              className="absolute right-0 top-0 bottom-0 w-[25%] z-10"
-            />
-          )}
-
-          {/* Evidence counter - bottom center */}
-          {evidences.length > 0 && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black bg-opacity-50 text-white rounded-full text-sm font-mono flex items-center gap-2 px-2 py-2">
-              <button
-                onClick={goToPreviousEvidence}
-                disabled={currentEvidenceIndex === 0}
-                className="px-2 disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-70 transition-opacity"
-              >
-                ←
-              </button>
-              <span className="px-2">
-                {currentEvidenceIndex + 1} / {evidences.length}
-              </span>
-              <button
-                onClick={goToNextEvidence}
-                disabled={currentEvidenceIndex === evidences.length - 1}
-                className="px-2 disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-70 transition-opacity"
-              >
-                →
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Bottom Bar - Evidence Info */}
-        <div className="bg-stone-800 text-stone-100 px-6 py-3 rounded-b-lg flex items-center justify-between font-mono">
-          <div className="flex items-center gap-4">
-            <div className="text-sm text-stone-300">
-              {currentEvidence?.source && (
-                <span className="text-sm text-stone-300">
-                  Source: {currentEvidence.source}
-                </span>
+                ))}
+              </Slider>
+              {/* Evidence Info */}
+              {evidences[currentSlide]?.name && (
+                <div className="absolute top-4 right-20 -translate-x-1/2 z-20 text-red-500 font-newspaper rounded-full text-sm font-mono px-4 py-2 flex gap-2 items-center">
+                  {evidences[currentSlide].name}
+                </div>
               )}
             </div>
-          </div>
-
-          {currentEvidence?.timestamp && (
-            <div className="text-sm text-stone-400">
-              {formatTimestamp(currentEvidence.timestamp)}
+          ) : (
+            <div className="w-full h-full font-mono flex items-center justify-center text-white">
+              404
             </div>
           )}
         </div>

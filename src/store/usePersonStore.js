@@ -131,6 +131,9 @@ const usePersonStore = create(set => ({
       details: '英文角',
       detailsEn: 'English Corner',
       isLocked: false,
+      birthYear: 1961,
+      joinYear: 1994,
+      joinMonth: 10,
     },
     'groupleader-005': {
       name: '保罗',
@@ -414,6 +417,27 @@ const usePersonStore = create(set => ({
         [id]: { id, ...state.persons[id], isLocked: false },
       },
     })),
+
+  guessDate: (id, { birthYear, joinMonth, joinYear }) => {
+    const person = usePersonStore.getState().persons[id];
+    if (!person) return false;
+
+    const isCorrect =
+      person.birthYear === birthYear &&
+      person.joinMonth === joinMonth &&
+      person.joinYear === joinYear;
+
+    if (isCorrect) {
+      set(state => ({
+        persons: {
+          ...state.persons,
+          [id]: { ...state.persons[id], guessedDate: true },
+        },
+      }));
+    }
+
+    return isCorrect;
+  },
 }));
 
 export default usePersonStore;

@@ -1,21 +1,14 @@
 import brownPaper from '../../assets/brown-paper-text-space.jpg';
 import crossInk from '../../assets/plus-symbol-brush-stroke-typography-vector.png';
 import tape from '../../assets/tape.png';
-import { ALL_EVIDENCES } from '../../store/useEvidenceStore';
+import missingPoster from '../../assets/missing_poster.png';
 import Book from '../../components/Book';
 import BookPage from '../../components/BookPage';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 
-export default function Vp8({ person, onClose }) {
-  const evidences = ALL_EVIDENCES[person.id] || [];
+export default function Bryan({ person, onClose }) {
   const [zoomedImage, setZoomedImage] = useState(null);
-
-  // Group evidences into pairs (2 per page)
-  const evidencePages = [];
-  for (let i = 0; i < evidences.length; i += 2) {
-    evidencePages.push(evidences.slice(i, i + 2));
-  }
 
   // Build all pages as an array
   const pages = [
@@ -65,45 +58,30 @@ export default function Vp8({ person, onClose }) {
       </div>
     </BookPage>,
 
-    // Evidence Pages - 2 evidence items per page
-    ...evidencePages.map((pagePair, pageIndex) => (
-      <BookPage key={`evidence-page-${pageIndex}`}>
-        <div className="h-full flex flex-col gap-20">
-          {pagePair.map(evidence => (
-            <div
-              key={evidence.id}
-              className={`${evidence.type === 'text' ? 'z-10' : 'z-30'}`}
-            >
-              {evidence.type === 'image' && evidence.imageUrl && (
-                <div
-                  onClick={() => setZoomedImage(evidence.imageUrl)}
-                  className="cursor-pointer relative"
-                >
-                  <img
-                    src={evidence.imageUrl}
-                    alt={evidence.name}
-                    className="w-full h-auto object-contain rotate-[1deg]"
-                  />
-                  <img
-                    src={tape}
-                    alt=""
-                    className="absolute rotate-[-5deg] top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-auto object-contain"
-                    style={{
-                      filter: 'sepia(0.4) saturate(0.2) brightness(0.5)',
-                    }}
-                  />
-                </div>
-              )}
-              {evidence.type === 'text' && evidence.text && (
-                <div className="h-full text-stone-600 text-3xl italic rotate-[-2deg] border-stone-300 p-8">
-                  {evidence.text}
-                </div>
-              )}
-            </div>
-          ))}
+    <BookPage key="page-1" bgImage={brownPaper}>
+      <div className="h-full flex flex-col gap-20">
+        <div className="z-30">
+          <div
+            onClick={() => setZoomedImage(missingPoster)}
+            className="cursor-pointer relative"
+          >
+            <img
+              src={missingPoster}
+              alt="Missing Poster"
+              className="w-full h-auto object-contain rotate-[1deg]"
+            />
+            <img
+              src={tape}
+              alt=""
+              className="absolute rotate-[-5deg] top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-auto object-contain"
+              style={{
+                filter: 'sepia(0.4) saturate(0.2) brightness(0.5)',
+              }}
+            />
+          </div>
         </div>
-      </BookPage>
-    )),
+      </div>
+    </BookPage>,
 
     // Back Cover
     <BookPage key="back-cover" bgImage={brownPaper} className="bg-amber-900">

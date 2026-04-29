@@ -62,6 +62,66 @@
   }
 }
 
+/* react-slick carousel styles */
+.slick-slider {
+  position: relative;
+  height: 100%;
+}
+
+.slick-list,
+.slick-track {
+  height: 100%;
+}
+
+.slick-slide > div {
+  height: 100%;
+}
+
+/* Dots styling */
+.slick-dots {
+  bottom: 20px !important;
+  z-index: 30;
+}
+
+.slick-dots li button:before {
+  color: white !important;
+  font-size: 10px !important;
+  opacity: 0.5 !important;
+}
+
+.slick-dots li.slick-active button:before {
+  color: white !important;
+  opacity: 1 !important;
+}
+
+/* Arrow styling */
+.slick-prev,
+.slick-next {
+  z-index: 30;
+  width: 30px;
+  height: 30px;
+}
+
+.slick-prev {
+  left: 20px !important;
+}
+
+.slick-next {
+  right: 20px !important;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  font-size: 20px !important;
+  color: white !important;
+  opacity: 0.7 !important;
+}
+
+.slick-prev:hover:before,
+.slick-next:hover:before {
+  opacity: 1 !important;
+}
+
 /* react-pageflip styles */
 .demo-book {
   margin: 0 auto;

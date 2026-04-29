@@ -5,12 +5,16 @@ import usePersonStore from '../store/usePersonStore';
 import Modal from '../components/Modal';
 import PersonEvidence from './personEvidence/PersonEvidence';
 import { useGameStore } from '../store/useGameStore';
+import inkIcon from '../assets/ink.png';
+import americanFlagIcon from '../assets/american-flag.png';
 
 const GamePlay = () => {
   const gameStage = useGameStore(state => state.gameStage);
   const persons = usePersonStore(state => state.persons);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
+  const [isInteractionBlocked, setIsInteractionBlocked] = useState(true);
+  const [showBlockingOverlay, setShowBlockingOverlay] = useState(true);
   const transformRef = useRef(null);
 
   const president = { id: 'pastor-001', ...persons['pastor-001'] };
@@ -31,43 +35,61 @@ const GamePlay = () => {
     .filter(([id]) => id.startsWith('congregation-'))
     .map(([id, person]) => ({ id, ...person }));
 
+  const handlePersonClick = person => {
+    if (isInteractionBlocked) return;
+    setSelectedPerson(person);
+    setIsModalOpen(true);
+  };
+
   useEffect(() => {
     const timer = setTimeout(() => {
       if (transformRef.current) {
         const element = document.getElementById('groupleader-004');
         if (element) {
           const { zoomToElement } = transformRef.current;
-          zoomToElement('groupleader-004', 1.2, 500);
+          zoomToElement('groupleader-004', 0, 5000);
+
+          // Unblock interactions and remove overlay after zoom completes
+          setTimeout(() => {
+            setIsInteractionBlocked(false);
+            setShowBlockingOverlay(false);
+          }, 5000);
         }
       }
-    }, 1000);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <div className="h-screen w-screen overflow-hidden bg-amber-100 font-newspaper relative">
+      {/* Blocking overlay during zoom */}
+      {showBlockingOverlay && (
+        <div className="absolute inset-0 z-50 pointer-events-auto cursor-none" />
+      )}
+
       <TransformWrapper
         ref={transformRef}
         initialScale={0.7}
-        minScale={0.5}
+        minScale={0.3}
         maxScale={2}
         centerOnInit={false}
         centerZoomedOut={true}
         limitToBounds={true}
         alignmentAnimation={{ disabled: true }}
         panning={{
-          disabled: false,
+          disabled: isInteractionBlocked,
           velocityDisabled: true,
         }}
         wheel={{
           step: 0.01,
+          disabled: isInteractionBlocked,
         }}
         doubleClick={{ disabled: true }}
       >
         <TransformComponent wrapperClass="!w-full !h-full">
           <div className="p-8 cursor-grab active:cursor-grabbing w-fit h-fit">
-            <div className="relative w-[5000px] max-w-[5000px]">
+            <div className="relative w-[7500px] max-w-[7500px]">
               {/* Header */}
               <div className="bg-amber-100 text-left mb-10 py-4 ml-20">
                 <h1 className="text-black text-6xl mb-2 tracking-wider font-chinese">
@@ -89,40 +111,34 @@ const GamePlay = () => {
               </div>
 
               {/* Pastor Row */}
-              <div className="flex items-center gap-4 mb-4">
+              <div className="flex items-center gap-4 mb-[150px]">
                 <div className="w-32 flex-shrink-0 text-right">
-                  <div className="text-lg font-bold text-black">牧师</div>
-                  <div className="text-sm text-black opacity-75">Pastor</div>
+                  <div className="text-4xl font-bold text-black">牧师</div>
+                  <div className="text-3xl text-black opacity-75">Pastor</div>
                 </div>
                 <div className="flex-1 flex justify-center">
                   <PositionSummaryCard
                     key={president.id}
                     person={president}
-                    onClick={() => {
-                      setSelectedPerson(president);
-                      setIsModalOpen(true);
-                    }}
+                    onClick={() => handlePersonClick(president)}
                   />
                 </div>
               </div>
 
               {/* Elders Row */}
-              <div className="flex items-center gap-4 mb-4">
+              <div className="flex items-center gap-4 mb-[150px]">
                 <div className="w-32 flex-shrink-0 text-right">
-                  <div className="text-lg font-bold text-black">长老</div>
-                  <div className="text-sm text-black opacity-75">Elder</div>
+                  <div className="text-4xl font-bold text-black">长老</div>
+                  <div className="text-3xl text-black opacity-75">Elder</div>
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="grid grid-cols-4 gap-8">
+                  <div className="grid grid-cols-4 gap-[300px]">
                     {elders.map(elder => {
                       return (
                         <PositionSummaryCard
                           key={elder.id}
                           person={elder}
-                          onClick={() => {
-                            setSelectedPerson(elder);
-                            setIsModalOpen(true);
-                          }}
+                          onClick={() => handlePersonClick(elder)}
                         />
                       );
                     })}
@@ -131,22 +147,19 @@ const GamePlay = () => {
               </div>
 
               {/* Deacons Row */}
-              <div className="flex items-center gap-4 mb-4">
+              <div className="flex items-center gap-4 mb-[150px]">
                 <div className="w-32 flex-shrink-0 text-right">
-                  <div className="text-lg font-bold text-black">执事</div>
-                  <div className="text-sm text-black opacity-75">Deacon</div>
+                  <div className="text-4xl font-bold text-black">执事</div>
+                  <div className="text-3xl text-black opacity-75">Deacon</div>
                 </div>
                 <div className="flex-1 flex justify-center">
-                  <div className="grid grid-cols-5 gap-12">
+                  <div className="grid grid-cols-5 gap-[300px]">
                     {deacons.map(deacon => {
                       return (
                         <PositionSummaryCard
                           key={deacon.id}
                           person={deacon}
-                          onClick={() => {
-                            setSelectedPerson(deacon);
-                            setIsModalOpen(true);
-                          }}
+                          onClick={() => handlePersonClick(deacon)}
                         />
                       );
                     })}
@@ -155,26 +168,54 @@ const GamePlay = () => {
               </div>
 
               {/* Small Group Leaders Row */}
-              <div className="flex items-center gap-4 mb-4">
+              <div className="flex items-center gap-4 mb-[150px]">
                 <div className="w-32 flex-shrink-0 text-right">
-                  <div className="text-lg font-bold text-black">组长</div>
-                  <div className="text-sm text-black opacity-75">
+                  <div className="text-4xl font-bold text-black">组长</div>
+                  <div className="text-3xl text-black opacity-75">
                     Group Leader
                   </div>
                 </div>
-                <div className="flex-1 flex justify-center ml-4">
-                  <div className="grid grid-cols-10 gap-12">
+                <div className="flex-1 flex justify-center ml-[50px]">
+                  <div className="grid grid-cols-10 gap-[250px]">
                     {smallGroupLeaders.map(leader => {
                       return (
-                        <PositionSummaryCard
-                          id={leader.id}
-                          key={leader.id}
-                          person={leader}
-                          onClick={() => {
-                            setSelectedPerson(leader);
-                            setIsModalOpen(true);
-                          }}
-                        />
+                        <div key={leader.id} className="relative">
+                          <PositionSummaryCard
+                            id={leader.id}
+                            person={leader}
+                            onClick={() => handlePersonClick(leader)}
+                          />
+                          {leader.id === 'groupleader-004' && (
+                            <div className="absolute top-0 left-full ml-4 z-50 w-20">
+                              <div>
+                                <button
+                                  className="overflow-hidden"
+                                  onClick={() =>
+                                    handlePersonClick({ id: 'start' })
+                                  }
+                                >
+                                  <img
+                                    src={inkIcon}
+                                    alt="Evidence"
+                                    className="w-20 object-cover"
+                                  />
+                                </button>
+                              </div>
+                              <button
+                                className="mt-2"
+                                onClick={() =>
+                                  handlePersonClick({ id: 'america' })
+                                }
+                              >
+                                <img
+                                  src={americanFlagIcon}
+                                  alt="Flag"
+                                  className="w-20 object-cover"
+                                />
+                              </button>
+                            </div>
+                          )}
+                        </div>
                       );
                     })}
                   </div>
@@ -199,10 +240,7 @@ const GamePlay = () => {
                           <PositionSummaryCard
                             key={volunteer.id}
                             person={volunteer}
-                            onClick={() => {
-                              setSelectedPerson(volunteer);
-                              setIsModalOpen(true);
-                            }}
+                            onClick={() => handlePersonClick(volunteer)}
                           />
                         );
                       })}
@@ -229,10 +267,7 @@ const GamePlay = () => {
                           <PositionSummaryCard
                             key={member.id}
                             person={member}
-                            onClick={() => {
-                              setSelectedPerson(member);
-                              setIsModalOpen(true);
-                            }}
+                            onClick={() => handlePersonClick(member)}
                           />
                         );
                       })}

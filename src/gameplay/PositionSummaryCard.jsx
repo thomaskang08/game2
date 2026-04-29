@@ -1,15 +1,20 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { getTitleFromId } from '../store/usePersonStore';
+import usePersonStore from '../store/usePersonStore';
+import { CheckIcon } from 'lucide-react';
 
-const PositionSummaryCard = ({ person, onClick }) => {
+const PositionSummaryCard = ({ person, onClick, id }) => {
   const {
     photo,
     name,
     nameEn,
     details,
     detailsEn,
-    joinDate = 'N/A',
-    // birthDate = 'N/A',
+    birthYear: personBirthYear,
+    joinYear: personJoinYear,
+    joinMonth: personJoinMonth,
+    guessedDate = false,
     isLocked = false,
     title,
     titleEn,
@@ -18,14 +23,35 @@ const PositionSummaryCard = ({ person, onClick }) => {
     person.id
   );
 
+  const { guessDate } = usePersonStore();
   const dragStartPos = useRef(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [birthYear, setBirthYear] = useState('');
+  const [joinYear, setJoinYear] = useState('');
+  const [joinMonth, setJoinMonth] = useState('');
+
+  const years = Array.from({ length: 100 }, (_, i) => 2024 - i);
+  const months = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ];
 
   const handleMouseDown = e => {
     dragStartPos.current = { x: e.clientX, y: e.clientY };
   };
 
   const handleClick = e => {
-    if (isLocked) return;
+    if (isLocked || !guessedDate) return;
 
     if (dragStartPos.current) {
       const deltaX = Math.abs(e.clientX - dragStartPos.current.x);
@@ -40,45 +66,175 @@ const PositionSummaryCard = ({ person, onClick }) => {
     }
   };
 
+  const handleBottomClick = e => {
+    if (isLocked || guessedDate) return;
+    e.stopPropagation();
+
+    if (dragStartPos.current) {
+      const deltaX = Math.abs(e.clientX - dragStartPos.current.x);
+      const deltaY = Math.abs(e.clientY - dragStartPos.current.y);
+
+      // If movement is less than 5 pixels, consider it a click not a drag
+      if (deltaX < 5 && deltaY < 5) {
+        setIsDialogOpen(true);
+      }
+
+      dragStartPos.current = null;
+    }
+  };
+
+  const handleDialogClose = () => {
+    setIsDialogOpen(false);
+  };
+
+  const handleSubmit = () => {
+    const isCorrect = guessDate(person.id, {
+      birthYear: parseInt(birthYear),
+      joinMonth: parseInt(joinMonth),
+      joinYear: parseInt(joinYear),
+    });
+
+    if (isCorrect) {
+      console.log('Correct dates!');
+    } else {
+      console.log('Incorrect dates');
+    }
+
+    setIsDialogOpen(false);
+  };
+
   return (
     <div
-      onMouseDown={handleMouseDown}
-      onClick={handleClick}
-      className={`p-3 w-[400px] min-w-[400px] flex flex-col min-h-[140px] ${isLocked ? 'opacity-50 border-hand-drawn' : 'border-hand-drawn opacity-100'} ${!isLocked ? 'cursor-pointer' : ''}`}
+      id={id}
+      className={`w-[450px] min-w-[450px] flex flex-col h-[400px] min-h-[440px] ${isLocked ? 'opacity-50 border-hand-drawn' : 'border-hand-drawn opacity-100'}`}
     >
       <div
-        className={`flex items-center gap-3 flex-1 ${isLocked ? 'blur-xs' : ''}`}
+        onMouseDown={handleMouseDown}
+        onClick={handleClick}
+        className={
+          !isLocked && guessedDate
+            ? 'cursor-pointer hover:bg-white/40 p-3 transition-colors'
+            : 'blur-xs p-3'
+        }
       >
         {photo && (
-          <div className="flex-shrink-0">
+          <div className={`w-full`}>
             <img
               src={photo}
               alt={name}
-              className="w-24 h-32 object-cover border border-gray-400"
+              className="w-full h-[250px] object-cover border border-gray-400"
             />
           </div>
         )}
 
-        <div className="flex-1 text-xl text-black">
-          <div className="font-chinese mb-1">
-            {name} | {nameEn}
-          </div>
-          <div className="mt-2 text-lg text-gray-600 font-chinese">
-            {title || defaultTitle}。 {details && `${details}`}
-          </div>
-          <div className="text-sm text-gray-600">
-            {titleEn || defaultTitleEn}. {detailsEn && `${detailsEn}`}
+        <div className={`flex-1 flex flex-col justify-end`}>
+          <div className="text-3xl text-black">
+            <div className="font-chinese mt-4">
+              {name} | {nameEn}
+            </div>
+            <div className="mt-2 text-lg text-gray-600 font-chinese">
+              {title || defaultTitle} {details && `。${details}`}
+            </div>
+            <div className="text-sm text-gray-600">
+              {titleEn || defaultTitleEn} {detailsEn && `. ${detailsEn}`}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="flex gap-4 text-gray-500 items-center mt-2 blur-sm">
-        <div className="text-lg">
-          <div className="font-chinese">加入日期</div>
-          <div>Join Date</div>
+      <div
+        onMouseDown={handleMouseDown}
+        onClick={handleBottomClick}
+        className={`flex justify-between p-2 border-t border-gray-300 ${isLocked ? 'blur-sm' : ''} ${!isLocked && !guessedDate ? 'cursor-pointer hover:bg-gray-50 transition-colors' : ''}`}
+      >
+        <div className="flex gap-6 text-gray-500 items-center">
+          <div className="text-sm leading-tight">
+            <p className="font-chinese">加入日期</p>
+            <p>Join Date</p>
+          </div>
+          <div className="text-2xl">
+            {guessedDate && personJoinYear && personJoinMonth
+              ? `${personJoinYear}-${personJoinMonth.toString().padStart(2, '0')}`
+              : '?'}
+          </div>
         </div>
-        <div className="text-2xl">{joinDate}</div>
+        <div className="flex gap-6 text-gray-500 items-center">
+          <div className="text-sm leading-tight">
+            <p className="font-chinese">生于</p>
+            <p>Birth Date</p>
+          </div>
+          <div className="text-2xl">
+            {guessedDate && personBirthYear ? personBirthYear : '?'}
+          </div>
+        </div>
       </div>
+
+      {isDialogOpen &&
+        createPortal(
+          <div
+            className="fixed font-newspaper inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+            onClick={handleDialogClose}
+          >
+            <div
+              className="bg-white p-6 rounded-lg"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="mb-6 text-lg flex flex-wrap items-center gap-2">
+                <span>{nameEn}</span>
+                <span>was born on</span>
+                <select
+                  value={birthYear}
+                  onChange={e => setBirthYear(e.target.value)}
+                  className="p-2 border border-gray-300 rounded"
+                  required
+                >
+                  <option value="">Year</option>
+                  {years.map(year => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
+                <span>, and became a member on</span>
+                <select
+                  value={joinYear}
+                  onChange={e => setJoinYear(e.target.value)}
+                  className="p-2 border border-gray-300 rounded"
+                  required
+                >
+                  <option value="">Year</option>
+                  {years.map(year => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
+                <span>-</span>
+                <select
+                  value={joinMonth}
+                  onChange={e => setJoinMonth(e.target.value)}
+                  className="p-2 border border-gray-300 rounded"
+                  required
+                >
+                  <option value="">Month</option>
+                  {months.map((month, index) => (
+                    <option key={month} value={index + 1}>
+                      {month}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              {birthYear && joinYear && joinMonth && (
+                <div className="flex gap-2 justify-end">
+                  <button type="submit" onClick={handleSubmit}>
+                    <CheckIcon />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
