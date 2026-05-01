@@ -51,7 +51,7 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
   };
 
   const handleClick = e => {
-    if (isLocked || !guessedDate) return;
+    if (isLocked || (!guessedDate && person.id === 'groupleader-004')) return;
 
     if (dragStartPos.current) {
       const deltaX = Math.abs(e.clientX - dragStartPos.current.x);
@@ -88,41 +88,34 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
   };
 
   const handleSubmit = () => {
-    const isCorrect = guessDate(person.id, {
+    guessDate(person.id, {
       birthYear: parseInt(birthYear),
       joinMonth: parseInt(joinMonth),
       joinYear: parseInt(joinYear),
     });
-
-    if (isCorrect) {
-      console.log('Correct dates!');
-    } else {
-      console.log('Incorrect dates');
-    }
-
     setIsDialogOpen(false);
   };
 
   return (
     <div
       id={id}
-      className={`w-[450px] min-w-[450px] flex flex-col h-[400px] min-h-[440px] ${isLocked ? 'opacity-50 border-hand-drawn' : 'border-hand-drawn opacity-100'}`}
+      className={`w-[450px] min-w-[450px] h-[540px] min-h-[540px] ${isLocked ? 'opacity-70 border-hand-drawn' : 'border-hand-drawn opacity-100'}`}
     >
       <div
         onMouseDown={handleMouseDown}
         onClick={handleClick}
         className={
-          !isLocked && guessedDate
-            ? 'cursor-pointer hover:bg-white/40 p-3 transition-colors'
-            : 'blur-xs p-3'
+          !isLocked && (guessedDate || person.id !== 'groupleader-004')
+            ? 'cursor-pointer hover:bg-white/40 p-3 transition-colors flex flex-col h-full'
+            : 'blur-xs flex flex-col h-full'
         }
       >
         {photo && (
-          <div className={`w-full`}>
+          <div className={`w-full bg-amber-200`}>
             <img
               src={photo}
               alt={name}
-              className="w-full h-[250px] object-cover border border-gray-400"
+              className="h-[350px] mx-auto object-cover "
             />
           </div>
         )}
@@ -140,31 +133,31 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
             </div>
           </div>
         </div>
-      </div>
 
-      <div
-        onMouseDown={handleMouseDown}
-        onClick={handleBottomClick}
-        className={`flex justify-between p-2 border-t border-gray-300 ${isLocked ? 'blur-sm' : ''} ${!isLocked && !guessedDate ? 'cursor-pointer hover:bg-gray-50 transition-colors' : ''}`}
-      >
-        <div className="flex gap-6 text-gray-500 items-center">
-          <div className="text-sm leading-tight">
-            <p className="font-chinese">加入日期</p>
-            <p>Join Date</p>
+        <div
+          onMouseDown={handleMouseDown}
+          onClick={handleBottomClick}
+          className={`flex justify-between p-5 ${isLocked ? 'blur-xs' : ''} ${!isLocked && !guessedDate ? 'cursor-pointer hover:bg-gray-50 transition-colors' : ''}`}
+        >
+          <div className="flex gap-6 text-gray-500 items-center">
+            <div className="text-sm leading-tight">
+              <p className="font-chinese">加入日期</p>
+              <p>Join Date</p>
+            </div>
+            <div className="text-2xl">
+              {guessedDate && personJoinYear && personJoinMonth
+                ? `${personJoinYear}-${personJoinMonth.toString().padStart(2, '0')}`
+                : '?'}
+            </div>
           </div>
-          <div className="text-2xl">
-            {guessedDate && personJoinYear && personJoinMonth
-              ? `${personJoinYear}-${personJoinMonth.toString().padStart(2, '0')}`
-              : '?'}
-          </div>
-        </div>
-        <div className="flex gap-6 text-gray-500 items-center">
-          <div className="text-sm leading-tight">
-            <p className="font-chinese">生于</p>
-            <p>Birth Date</p>
-          </div>
-          <div className="text-2xl">
-            {guessedDate && personBirthYear ? personBirthYear : '?'}
+          <div className="flex gap-6 text-gray-500 items-center">
+            <div className="text-sm leading-tight">
+              <p className="font-chinese">生于</p>
+              <p>Birth Date</p>
+            </div>
+            <div className="text-2xl">
+              {guessedDate && personBirthYear ? personBirthYear : '?'}
+            </div>
           </div>
         </div>
       </div>

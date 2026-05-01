@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-
+import pastorImage from '../assets/people/pastor.png';
 // Role mapping based on ID prefix
 const ROLE_MAP = {
   pastor: { title: '牧师', titleEn: 'Pastor' },
@@ -21,7 +21,7 @@ const usePersonStore = create(set => ({
     'pastor-001': {
       name: '王怡',
       nameEn: 'Wang Yi',
-      photo: '/placeholder-president.jpg',
+      photo: pastorImage,
       isLocked: true,
     },
 
@@ -51,21 +51,27 @@ const usePersonStore = create(set => ({
       isLocked: true,
     },
     'elder-004': {
-      name: '孙海波',
+      name: '徐海波',
       nameEn: 'Sun Haibo',
       photo: '/placeholder-vp-vp-004.jpg',
       details: '文书工作',
       detailsEn: 'Secretary',
       isLocked: true,
+      birthYear: 1944,
+      joinYear: 1983,
+      joinMonth: 1,
     },
 
     'deacon-001': {
-      name: '陈永红',
-      nameEn: 'Chen Yonghong',
+      name: '周哲',
+      nameEn: 'Zhou Zhe',
       photo: '/placeholder-vp-vp-005.jpg',
       details: '主日学事工',
       detailsEn: 'Sunday School',
       isLocked: true,
+      birthYear: 1970,
+      joinYear: 1995,
+      joinMonth: 1,
     },
     'deacon-002': {
       name: '刘颖',
@@ -74,6 +80,9 @@ const usePersonStore = create(set => ({
       details: '团契事工',
       detailsEn: 'Fellowship',
       isLocked: true,
+      birthYear: 1965,
+      joinYear: 1993,
+      joinMonth: 11,
     },
     'deacon-003': {
       name: '王建',
@@ -117,12 +126,15 @@ const usePersonStore = create(set => ({
       isLocked: true,
     },
     'groupleader-003': {
-      name: '约翰',
-      nameEn: 'Yue Han',
+      name: '王舒雅',
+      nameEn: 'Wang Shuya',
       photo: '/placeholder-admin-003.jpg',
-      details: '周五晚上查经聚会',
-      detailsEn: 'Friday Bible Study',
+      details: '二单元查经聚会',
+      detailsEn: 'Unit 2 Bible Study',
       isLocked: true,
+      birthYear: 1970,
+      joinYear: 1995,
+      joinMonth: 11,
     },
     'groupleader-004': {
       name: '包老外',
@@ -132,8 +144,8 @@ const usePersonStore = create(set => ({
       detailsEn: 'English Corner',
       isLocked: false,
       birthYear: 1961,
-      joinYear: 1994,
-      joinMonth: 10,
+      joinYear: 1995,
+      joinMonth: 11,
     },
     'groupleader-005': {
       name: '保罗',
@@ -428,12 +440,26 @@ const usePersonStore = create(set => ({
       person.joinYear === joinYear;
 
     if (isCorrect) {
-      set(state => ({
-        persons: {
+      set(state => {
+        const updates = {
           ...state.persons,
           [id]: { ...state.persons[id], guessedDate: true },
-        },
-      }));
+        };
+
+        // Unlock specific persons when groupleader-004 guesses correctly
+        if (id === 'groupleader-004') {
+          ['deacon-001', 'deacon-002', 'groupleader-003', 'elder-004'].forEach(
+            personId => {
+              updates[personId] = {
+                ...updates[personId],
+                isLocked: false,
+              };
+            }
+          );
+        }
+
+        return { persons: updates };
+      });
     }
 
     return isCorrect;
