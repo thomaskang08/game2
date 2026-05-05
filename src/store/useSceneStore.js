@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 export const useSceneStore = create(set => ({
-  stage: 'game',
+  stage: 'cutscene',
   cutscene: 'intro',
   setStage: stage => set({ stage }),
 

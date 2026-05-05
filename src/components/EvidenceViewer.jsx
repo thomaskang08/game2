@@ -54,8 +54,8 @@ export default function EvidenceViewer({ personId, onClose }) {
                         />
                       )}
                       {evidence.type === 'text' && (
-                        <div className="bg-yellow-50 p-12 max-w-4xl max-h-full overflow-y-auto mx-auto">
-                          <div className="text-2xl text-stone-800 leading-relaxed font-serif italic whitespace-pre-line">
+                        <div className="bg-gray-100 p-12 max-w-4xl max-h-full overflow-y-auto mx-auto">
+                          <div className="text-md whitespace-pre-line font-newspaper">
                             {evidence.text}
                           </div>
                         </div>

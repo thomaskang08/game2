@@ -4,9 +4,9 @@ import CutscenePlayer from './cutscene/CutscenePlayer';
 import GameOrchestrator from './gameplay/GameOrchestrator';
 export default function App() {
   const stage = useSceneStore(s => s.stage);
-
+  // return <MissingPoster />;
   return (
-    <div className="min-h-screen bg-red-900">
+    <div className="min-h-screen bg-red-600">
       <AnimatePresence mode="wait">
         {stage === 'cutscene' && <CutscenePlayer key="cutscene" />}
         {stage === 'game' && <GameOrchestrator key="game" />}

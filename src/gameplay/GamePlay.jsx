@@ -7,8 +7,8 @@ import usePersonStore from '../store/usePersonStore';
 import Modal from '../components/Modal';
 import PersonEvidence from './personEvidence/PersonEvidence';
 import { useGameStore } from '../store/useGameStore';
-import inkIcon from '../assets/ink.png';
 import americanFlagIcon from '../assets/american-flag.png';
+import NewTip from './NewTip';
 
 const GamePlay = () => {
   const gameStage = useGameStore(state => state.gameStage);
@@ -16,8 +16,9 @@ const GamePlay = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
   const [isInteractionBlocked, setIsInteractionBlocked] = useState(true);
-  const [showUnblockButton, setShowUnblockButton] = useState(false);
   const [showBlockingOverlay, setShowBlockingOverlay] = useState(true);
+  const [isPaperExpanded, setIsPaperExpanded] = useState(false);
+  const [isPaperVisible, setIsPaperVisible] = useState(false);
   const transformRef = useRef(null);
 
   const president = { id: 'pastor-001', ...persons['pastor-001'] };
@@ -52,9 +53,9 @@ const GamePlay = () => {
           const { zoomToElement } = transformRef.current;
           zoomToElement('header', 0, 5000);
 
-          // Show button after zoom completes
+          // Slide paper in after zoom completes
           setTimeout(() => {
-            setShowUnblockButton(true);
+            setIsPaperVisible(true);
           }, 5000);
         }
       }
@@ -63,45 +64,40 @@ const GamePlay = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleUnblockClick = () => {
+  const handlePaperClick = () => {
+    setIsPaperExpanded(true);
+  };
+
+  const handlePaperClose = () => {
+    setIsPaperExpanded(false);
+  };
+
+  const handleTipButtonClick = () => {
+    setIsPaperExpanded(false);
+
     if (transformRef.current) {
       const { zoomToElement } = transformRef.current;
       zoomToElement('groupleader-004', 1, 2000);
     }
 
-    setShowUnblockButton(false);
-    setShowBlockingOverlay(false);
-
-    // Unblock interaction after zoom completes
     setTimeout(() => {
       setIsInteractionBlocked(false);
+      setShowBlockingOverlay(false);
     }, 2000);
   };
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-amber-100 font-newspaper relative">
+    <motion.div
+      className="h-screen w-screen overflow-hidden bg-amber-100 font-newspaper relative"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 5, ease: 'easeInOut' }}
+    >
       {/* Blocking overlay during zoom - positioned below button */}
       {showBlockingOverlay && (
         <div
-          className={`absolute inset-0 z-40 pointer-events-auto ${showUnblockButton ? 'cursor-default' : 'cursor-none'}`}
+          className={`absolute inset-0 z-40 pointer-events-auto ${isPaperVisible ? 'cursor-default' : 'cursor-none'}`}
         />
-      )}
-
-      {/* Unblock Button - positioned above overlay */}
-      {showUnblockButton && (
-        <motion.div
-          className="absolute inset-0 z-50 flex items-end justify-center pb-2 pointer-events-none"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-        >
-          <button
-            onClick={handleUnblockClick}
-            className="p-2 bg-red-500 text-black text-md tracking-wider hover:bg-red-300 transition-colors font-chinese pointer-events-auto"
-          >
-            开始调查 / Begin Investigation
-          </button>
-        </motion.div>
       )}
 
       <TransformWrapper
@@ -127,7 +123,59 @@ const GamePlay = () => {
           <div className="p-8 cursor-grab active:cursor-grabbing w-fit h-fit">
             <div className="relative w-[7500px] max-w-[7500px] text-center">
               {/* Header */}
-              <div id="header" className="w-fit mx-auto px-20 py-2">
+              <div id="header" className="w-fit mx-auto px-20 py-2 relative">
+                {/* Left side - Chinese */}
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16">
+                  <div
+                    className="text-black text-xl font-chinese"
+                    style={{
+                      writingMode: 'vertical-rl',
+                      textOrientation: 'upright',
+                    }}
+                  >
+                    始于一九八二年六月
+                  </div>
+                </div>
+
+                {/* Left side - English */}
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4">
+                  <div
+                    className="text-black text-md tracking-widest uppercase"
+                    style={{
+                      writingMode: 'vertical-rl',
+                      textOrientation: 'mixed',
+                    }}
+                  >
+                    ESTABLISHED ON 1982 JUNE
+                  </div>
+                </div>
+
+                {/* Right side - English */}
+                <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4">
+                  <div
+                    className="text-black text-md tracking-widest uppercase"
+                    style={{
+                      writingMode: 'vertical-rl',
+                      textOrientation: 'mixed',
+                    }}
+                  >
+                    HUMBLE PRAY OBEY
+                  </div>
+                </div>
+
+                {/* Right side - Chinese */}
+                <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16">
+                  <div
+                    className="text-black text-xl font-chinese"
+                    style={{
+                      writingMode: 'vertical-rl',
+                      textOrientation: 'upright',
+                    }}
+                  >
+                    谦卑 祷告 顺服
+                  </div>
+                </div>
+
                 <div className="bg-amber-100 mb-10 py-4">
                   <h1 className="text-black text-4xl mb-2 tracking-wider font-chinese">
                     北 京 永 兴 家 庭 教 会
@@ -199,20 +247,6 @@ const GamePlay = () => {
                         />
                         {leader.id === 'groupleader-004' && (
                           <div className="absolute top-0 left-full ml-4 z-50 w-20">
-                            <div>
-                              <button
-                                className="overflow-hidden"
-                                onClick={() =>
-                                  handlePersonClick({ id: 'start' })
-                                }
-                              >
-                                <img
-                                  src={inkIcon}
-                                  alt="Evidence"
-                                  className="w-20 object-cover"
-                                />
-                              </button>
-                            </div>
                             <button
                               className="mt-2"
                               onClick={() =>
@@ -271,6 +305,14 @@ const GamePlay = () => {
         </TransformComponent>
       </TransformWrapper>
 
+      <NewTip
+        isVisible={isPaperVisible}
+        isExpanded={isPaperExpanded}
+        onExpand={handlePaperClick}
+        onClose={handlePaperClose}
+        onButtonClick={handleTipButtonClick}
+      />
+
       {/* Position Layout Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
         <PersonEvidence
@@ -278,7 +320,7 @@ const GamePlay = () => {
           onClose={() => setIsModalOpen(false)}
         />
       </Modal>
-    </div>
+    </motion.div>
   );
 };
 

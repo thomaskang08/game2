@@ -1,10 +1,6 @@
-import { NEWSPAPER_AD } from '../constants/newspaper-ad';
 import { REJECTION_LETTER } from '../constants/rejection-letter';
 import { ACCEPTANCE_LETTER } from '../constants/acceptance-letter';
 import { ASK_MONEY_LETTER } from '../constants/detective-ask-money';
-import { ANONYMOUS_LETTER } from '../constants/anonymous-letter';
-import { ENGLISH_CORNER_MEETING } from '../constants/english-corner-meeting';
-import { TRAVEL_CHECKLIST } from '../constants/travel-checklist';
 import {
   ELDER_004_COMPLAINT_LETTER,
   ELDER_004_ENGLISH_CORNER_PAMPHLET,
@@ -15,72 +11,60 @@ import {
 } from '../constants/elder-004';
 
 export const ALL_EVIDENCES = {
-  start: [
+  america: [
     {
       type: `image`,
       imageUrl: `src/assets/missing_poster.png`,
-      name: 'scratched date/no age',
     },
     {
-      type: `text`,
-      text: ASK_MONEY_LETTER,
-    },
-
-    {
-      type: 'text',
-      text: ANONYMOUS_LETTER,
-    },
-    {
-      type: 'text',
-      text: ENGLISH_CORNER_MEETING,
-    },
-  ],
-  america: [
-    {
-      type: 'text',
-      text: NEWSPAPER_AD,
-    },
-    {
-      type: 'text',
-      text: 'letter to ask for recommendation letter from his brother',
+      type: 'image',
+      imageUrl: `src/assets/newspaper_ad.png`,
     },
     {
       type: 'text',
       text: REJECTION_LETTER,
     },
     {
-      type: 'text',
-      text: 'Fake diploma (Professor Li also has the same one)',
+      type: 'image',
+      imageUrl: `src/assets/diploma.png`,
     },
     {
       type: 'text',
       text: ACCEPTANCE_LETTER,
     },
     {
-      type: 'text',
-      text: "Happy thanksgiving, I'm legit now, A leader in English corner. I won't miss home anymore this Christmas.",
+      type: `text`,
+      text: ASK_MONEY_LETTER,
     },
     {
       type: `text`,
-      text: TRAVEL_CHECKLIST,
+      text: `PHOTO 1`,
+    },
+    {
+      type: `text`,
+      text: 'PHOTO 2',
+    },
+    {
+      type: 'text',
+      text: "Happy thanksgiving, I'm legit now, A leader in English corner. I won't miss home anymore this Christmas like last year.",
     },
   ],
   'groupleader-004': [
     {
       type: `text`,
-      text: 'picture English corner',
+      text: 'Xu note to Bryan, no groupleader romance.',
     },
     {
       type: `text`,
-      text: 'photo with brother',
+      text: 'Play game, dont get tradition respect elder.',
     },
     {
       type: `text`,
-      text: 'Landed way too early, met a few colleagues, girl kind of cute',
+      text: 'Peaked at Heaven secret from Xu.',
     },
     {
       type: `text`,
-      text: 'classroom photo',
+      text: 'Yang Qian promted by Xu (li on my side) <PHOTO>',
     },
     {
       type: `text`,
@@ -88,19 +72,7 @@ export const ALL_EVIDENCES = {
     },
     {
       type: 'text',
-      text: 'classroom photo 2',
-    },
-    {
-      type: `text`,
-      text: 'The girl asked if I want to have a good time. It was a church. Met old guy in church,went through a lot if you know anything about Chinese history.',
-    },
-    {
-      type: `text`,
-      text: 'Suan ming tu from Xu says you two are no match.',
-    },
-    {
-      type: `text`,
-      text: 'One year has passed with no time, so much happened.  that old is still on me, that’s one that will never change. Thought becoming a church member would make him on his side, totally got Shuya if not for, but now I need to respect him more because he joined the church more than 10 years earlier than me',
+      text: 'classroom photo 2 with Zhou leader',
     },
   ],
   'groupleader-003': [

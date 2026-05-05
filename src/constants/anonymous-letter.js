@@ -1,8 +1,4 @@
 export const ANONYMOUS_LETTER = `
-Key evidence showed the victim’s last known location was Yong Xing Unit 3-667, 
-where they were present with four other individuals.
-
------
 
 我决定致信于您，只因经上记着说：
 「你们要彼此认罪，互相代求，使你们可以得医治。」
@@ -11,16 +7,21 @@ where they were present with four other individuals.
 杀人与被杀的，均属牛，且皆于蛇年入会。
 你们老外不懂这些。说了，你们便懂了。
 
-牛鬼蛇神！
-2020 March
+这叫，牛鬼蛇神！
 
------
 
-New lead. Reopen the case.
 
-Focus:
 
-First, fill out victim’s true birth & join dates
-Verify four primary suspects’ birth & join dates
-Cross-check with the lead to identify the culprit. <Accept button>
+(Translation)
+
+I have decided to write to you for this reason alone — it is written: 
+
+"Therefore confess your sins to each other and pray for each other 
+so that you may be healed." — James 5:16
+
+Both the killer and the killed are born in the year of the ox, and both joined in the year of the snake.
+
+You foreigners would not understand this. But now that I have said it, you will.
+
+This is called, Ox-demons and snake-spirits!
 `;

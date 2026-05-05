@@ -1,5 +1,20 @@
 import { create } from 'zustand';
 import pastorImage from '../assets/people/pastor.png';
+import xuImage from '../assets/people/xu.png';
+import zhouImage from '../assets/people/zhou.png';
+import bryanImage from '../assets/people/bryan.png';
+import wangshuyaImage from '../assets/people/wangshuya.png';
+import yangqianImage from '../assets/people/yangqian.png';
+import man1 from '../assets/people/man1.png';
+import man2 from '../assets/people/man2.png';
+import man3 from '../assets/people/man3.png';
+import man4 from '../assets/people/man4.png';
+import man5 from '../assets/people/man5.png';
+import man67 from '../assets/people/man6-7.png';
+import woman1 from '../assets/people/woman1.png';
+import woman2 from '../assets/people/woman2.png';
+import woman3 from '../assets/people/woman3.png';
+import group4 from '../assets/people/group4.png';
 // Role mapping based on ID prefix
 const ROLE_MAP = {
   pastor: { title: '牧师', titleEn: 'Pastor' },
@@ -19,7 +34,7 @@ export const getTitleFromId = id => {
 const usePersonStore = create(set => ({
   persons: {
     'pastor-001': {
-      name: '王怡',
+      name: '王义',
       nameEn: 'Wang Yi',
       photo: pastorImage,
       isLocked: true,
@@ -28,7 +43,7 @@ const usePersonStore = create(set => ({
     'elder-001': {
       name: '李英强',
       nameEn: 'Li Yingqiang',
-      photo: '/placeholder-vp-vp-001.jpg',
+      photo: man2,
       details: '行政',
       detailsEn: 'Administration',
       isLocked: true,
@@ -36,7 +51,7 @@ const usePersonStore = create(set => ({
     'elder-002': {
       name: '张灵',
       nameEn: 'Zhang Ling',
-      photo: '/placeholder-vp-vp-002.jpg',
+      photo: woman1,
       details: '门徒培训',
       detailsEn: 'Discipleship',
       isLocked: true,
@@ -44,7 +59,7 @@ const usePersonStore = create(set => ({
     'elder-003': {
       name: '赵德宏',
       nameEn: 'Zhao Dehong',
-      photo: '/placeholder-vp-vp-003.jpg',
+      photo: man3,
       details: '财务管理',
       detailsEn: 'Finance',
 
@@ -53,7 +68,7 @@ const usePersonStore = create(set => ({
     'elder-004': {
       name: '徐海波',
       nameEn: 'Sun Haibo',
-      photo: '/placeholder-vp-vp-004.jpg',
+      photo: xuImage,
       details: '文书工作',
       detailsEn: 'Secretary',
       isLocked: true,
@@ -65,7 +80,7 @@ const usePersonStore = create(set => ({
     'deacon-001': {
       name: '周哲',
       nameEn: 'Zhou Zhe',
-      photo: '/placeholder-vp-vp-005.jpg',
+      photo: zhouImage,
       details: '主日学事工',
       detailsEn: 'Sunday School',
       isLocked: true,
@@ -76,7 +91,7 @@ const usePersonStore = create(set => ({
     'deacon-002': {
       name: '刘颖',
       nameEn: 'Liu Ying',
-      photo: '/placeholder-vp-vp-006.jpg',
+      photo: yangqianImage,
       details: '团契事工',
       detailsEn: 'Fellowship',
       isLocked: true,
@@ -87,7 +102,7 @@ const usePersonStore = create(set => ({
     'deacon-003': {
       name: '王建',
       nameEn: 'Wang Jian',
-      photo: '/placeholder-vp-vp-007.jpg',
+      photo: man4,
       details: '音乐事工',
       detailsEn: 'Music',
       isLocked: true,
@@ -95,7 +110,7 @@ const usePersonStore = create(set => ({
     'deacon-004': {
       name: '张芳',
       nameEn: 'Zhang Fang',
-      photo: '/placeholder-vp-vp-008.jpg',
+      photo: woman2,
       details: '探访事工',
       detailsEn: 'Visitation',
       isLocked: true,
@@ -103,7 +118,7 @@ const usePersonStore = create(set => ({
     'deacon-005': {
       name: '李明',
       nameEn: 'Li Ming',
-      photo: '/placeholder-vp-vp-009.jpg',
+      photo: man5,
       details: '宣教事工',
       detailsEn: 'Missionary',
       isLocked: true,
@@ -112,7 +127,7 @@ const usePersonStore = create(set => ({
     'groupleader-001': {
       name: '马可',
       nameEn: 'Ma Ke',
-      photo: '/placeholder-admin-001.jpg',
+      photo: man67,
       details: '周三晚上查经聚会',
       detailsEn: 'Wednesday Bible Study',
       isLocked: true,
@@ -120,7 +135,7 @@ const usePersonStore = create(set => ({
     'groupleader-002': {
       name: '路加',
       nameEn: 'Lu Jia',
-      photo: '/placeholder-admin-002.jpg',
+      photo: woman3,
       details: '周四晚上查经聚会',
       detailsEn: 'Thursday Bible Study',
       isLocked: true,
@@ -128,7 +143,7 @@ const usePersonStore = create(set => ({
     'groupleader-003': {
       name: '王舒雅',
       nameEn: 'Wang Shuya',
-      photo: '/placeholder-admin-003.jpg',
+      photo: wangshuyaImage,
       details: '二单元查经聚会',
       detailsEn: 'Unit 2 Bible Study',
       isLocked: true,
@@ -139,7 +154,7 @@ const usePersonStore = create(set => ({
     'groupleader-004': {
       name: '包老外',
       nameEn: 'Bryan',
-      photo: '/placeholder-admin-004.jpg',
+      photo: bryanImage,
       details: '英文角',
       detailsEn: 'English Corner',
       isLocked: false,
@@ -150,7 +165,7 @@ const usePersonStore = create(set => ({
     'groupleader-005': {
       name: '保罗',
       nameEn: 'Bao Luo',
-      photo: '/placeholder-admin-005.jpg',
+      photo: man67,
       details: '周二晚上查经聚会',
       detailsEn: 'Tuesday Bible Study',
       isLocked: true,
@@ -158,7 +173,7 @@ const usePersonStore = create(set => ({
     'groupleader-006': {
       name: '提摩太',
       nameEn: 'Ti Mo Tai',
-      photo: '/placeholder-admin-006.jpg',
+      photo: group4,
       details: '周四晚上查经聚会',
       detailsEn: 'Thursday Bible Study',
       isLocked: true,
@@ -166,7 +181,7 @@ const usePersonStore = create(set => ({
     'groupleader-007': {
       name: '雅各',
       nameEn: 'Ya Ge',
-      photo: '/placeholder-admin-007.jpg',
+      photo: group4,
       details: '周五晚上查经聚会',
       detailsEn: 'Friday Bible Study',
       isLocked: true,
@@ -174,7 +189,7 @@ const usePersonStore = create(set => ({
     'groupleader-008': {
       name: '腓力',
       nameEn: 'Fei Li',
-      photo: '/placeholder-admin-008.jpg',
+      photo: group4,
       details: '三单元周中查经聚会',
       detailsEn: 'Third Unit Bible Study',
       isLocked: true,
@@ -182,7 +197,7 @@ const usePersonStore = create(set => ({
     'groupleader-009': {
       name: '巴拿巴',
       nameEn: 'Ba Na Ba',
-      photo: '/placeholder-admin-009.jpg',
+      photo: group4,
       details: '314楼周中查经聚会',
       detailsEn: '314 Lou Bible Study',
       isLocked: true,
@@ -190,7 +205,7 @@ const usePersonStore = create(set => ({
     'groupleader-010': {
       name: '多马',
       nameEn: 'Duo Ma',
-      photo: '/placeholder-admin-010.jpg',
+      photo: man1,
       details: '慕道友查经聚会',
       detailsEn: 'Non-Christian Group',
       isLocked: true,

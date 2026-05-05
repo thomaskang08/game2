@@ -99,7 +99,7 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
   return (
     <div
       id={id}
-      className={`w-[450px] min-w-[450px] h-[540px] min-h-[540px] ${isLocked ? 'opacity-70 border-hand-drawn' : 'border-hand-drawn opacity-100'}`}
+      className={`w-[450px] min-w-[450px] h-[640px] min-h-[640px] bg-amber-200 ${isLocked ? 'opacity-70' : 'opacity-100'}`}
     >
       <div
         onMouseDown={handleMouseDown}
@@ -115,48 +115,48 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
             <img
               src={photo}
               alt={name}
-              className="h-[350px] mx-auto object-cover "
+              className="h-[470px] mx-auto object-cover "
             />
           </div>
         )}
-
-        <div className={`flex-1 flex flex-col justify-end`}>
-          <div className="text-3xl text-black">
-            <div className="font-chinese mt-4">
-              {name} | {nameEn}
-            </div>
-            <div className="mt-2 text-lg text-gray-600 font-chinese">
-              {title || defaultTitle} {details && `。${details}`}
-            </div>
-            <div className="text-sm text-gray-600">
-              {titleEn || defaultTitleEn} {detailsEn && `. ${detailsEn}`}
-            </div>
-          </div>
-        </div>
-
-        <div
-          onMouseDown={handleMouseDown}
-          onClick={handleBottomClick}
-          className={`flex justify-between p-5 ${isLocked ? 'blur-xs' : ''} ${!isLocked && !guessedDate ? 'cursor-pointer hover:bg-gray-50 transition-colors' : ''}`}
-        >
-          <div className="flex gap-6 text-gray-500 items-center">
-            <div className="text-sm leading-tight">
-              <p className="font-chinese">加入日期</p>
-              <p>Join Date</p>
-            </div>
-            <div className="text-2xl">
-              {guessedDate && personJoinYear && personJoinMonth
-                ? `${personJoinYear}-${personJoinMonth.toString().padStart(2, '0')}`
-                : '?'}
+        <div className="flex-1 flex flex-col justify-end">
+          <div>
+            <div className="text-3xl text-black">
+              <div className="font-chinese mt-4">
+                {name} | {nameEn}
+              </div>
+              <div className="mt-2 text-lg text-gray-600 font-chinese">
+                {title || defaultTitle} {details && `。${details}`}
+              </div>
+              <div className="text-sm text-gray-600">
+                {titleEn || defaultTitleEn} {detailsEn && `. ${detailsEn}`}
+              </div>
             </div>
           </div>
-          <div className="flex gap-6 text-gray-500 items-center">
-            <div className="text-sm leading-tight">
-              <p className="font-chinese">生于</p>
-              <p>Birth Date</p>
+          <div
+            onMouseDown={handleMouseDown}
+            onClick={handleBottomClick}
+            className={`flex justify-between m-2 p-1 ${isLocked ? 'blur-xs' : ''} ${!isLocked && !guessedDate ? 'cursor-pointer hover:bg-amber-100' : ''}`}
+          >
+            <div className="flex gap-6 text-gray-500 items-center">
+              <div className="text-sm leading-tight">
+                <p className="font-chinese">加入日期</p>
+                <p>Join Date</p>
+              </div>
+              <div className="text-2xl">
+                {guessedDate && personJoinYear && personJoinMonth
+                  ? `${personJoinYear}-${personJoinMonth.toString().padStart(2, '0')}`
+                  : '?'}
+              </div>
             </div>
-            <div className="text-2xl">
-              {guessedDate && personBirthYear ? personBirthYear : '?'}
+            <div className="flex gap-6 text-gray-500 items-center">
+              <div className="text-sm leading-tight">
+                <p className="font-chinese">生于</p>
+                <p>Birth Date</p>
+              </div>
+              <div className="text-2xl">
+                {guessedDate && personBirthYear ? personBirthYear : '?'}
+              </div>
             </div>
           </div>
         </div>
