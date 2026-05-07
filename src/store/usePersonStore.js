@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import pastorImage from '../assets/people/pastor.png';
 import xuImage from '../assets/people/xu.png';
 import zhouImage from '../assets/people/zhou.png';
@@ -31,8 +32,10 @@ export const getTitleFromId = id => {
   return ROLE_MAP[rolePrefix] || { title: '', titleEn: '' };
 };
 
-const usePersonStore = create(set => ({
-  persons: {
+const usePersonStore = create(
+  persist(
+    set => ({
+      persons: {
     'pastor-001': {
       name: '王义',
       nameEn: 'Wang Yi',
@@ -158,7 +161,7 @@ const usePersonStore = create(set => ({
       details: '英文角',
       detailsEn: 'English Corner',
       isLocked: false,
-      birthYear: 1961,
+      birthYear: 1973,
       joinYear: 1995,
       joinMonth: 11,
     },
@@ -479,6 +482,19 @@ const usePersonStore = create(set => ({
 
     return isCorrect;
   },
-}));
+
+  resetGuess: id =>
+    set(state => ({
+      persons: {
+        ...state.persons,
+        [id]: { ...state.persons[id], guessedDate: false },
+      },
+    })),
+    }),
+    {
+      name: 'person-store',
+    }
+  )
+);
 
 export default usePersonStore;

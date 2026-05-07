@@ -10,8 +10,7 @@ To continue the investigation in a meaningful way, an additional $10,000 will be
 Thank you for your trust and consideration during this difficult time.
 
 Respectfully,
-[Detective’s Name]
-[Agency Name]
+Detetive Zhang Delong (David)
 1997 January
 
 `;

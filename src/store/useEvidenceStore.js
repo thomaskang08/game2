@@ -9,13 +9,10 @@ import {
   ELDER_004_COMPLAIN_LEADER,
   ELDER_004_BIBLE_NOTES,
 } from '../constants/elder-004';
+import { MOM_LETTER } from '../constants/mom-letter';
 
 export const ALL_EVIDENCES = {
   america: [
-    {
-      type: `image`,
-      imageUrl: `src/assets/missing_poster.png`,
-    },
     {
       type: 'image',
       imageUrl: `src/assets/newspaper_ad.png`,
@@ -33,20 +30,20 @@ export const ALL_EVIDENCES = {
       text: ACCEPTANCE_LETTER,
     },
     {
+      type: 'text',
+      text: MOM_LETTER,
+      backgroundUrl: `src/assets/blank-white-notepaper.jpg`,
+      font: 'font-swanky text-2xl',
+    },
+    {
+      type: `image`,
+      imageUrl: `src/assets/missing_poster.png`,
+    },
+    {
       type: `text`,
       text: ASK_MONEY_LETTER,
-    },
-    {
-      type: `text`,
-      text: `PHOTO 1`,
-    },
-    {
-      type: `text`,
-      text: 'PHOTO 2',
-    },
-    {
-      type: 'text',
-      text: "Happy thanksgiving, I'm legit now, A leader in English corner. I won't miss home anymore this Christmas like last year.",
+      backgroundUrl: `src/assets/old-paper-background.jpg`,
+      font: 'font-chinese',
     },
   ],
   'groupleader-004': [

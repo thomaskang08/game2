@@ -54,8 +54,20 @@ export default function EvidenceViewer({ personId, onClose }) {
                         />
                       )}
                       {evidence.type === 'text' && (
-                        <div className="bg-gray-100 p-12 max-w-4xl max-h-full overflow-y-auto mx-auto">
-                          <div className="text-md whitespace-pre-line font-newspaper">
+                        <div
+                          className="p-12 max-w-4xl max-h-full overflow-y-auto mx-auto"
+                          style={{
+                            ...(evidence.backgroundUrl && {
+                              backgroundImage: `url(${evidence.backgroundUrl})`,
+                              backgroundSize: 'cover',
+                              backgroundPosition: 'center',
+                            }),
+                            ...(!evidence.backgroundUrl && { backgroundColor: '#f3f4f6' }),
+                          }}
+                        >
+                          <div
+                            className={`text-md whitespace-pre-line ${evidence.font || 'font-newspaper'}`}
+                          >
                             {evidence.text}
                           </div>
                         </div>

@@ -15,8 +15,8 @@ const GamePlay = () => {
   const persons = usePersonStore(state => state.persons);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const [isInteractionBlocked, setIsInteractionBlocked] = useState(true);
-  const [showBlockingOverlay, setShowBlockingOverlay] = useState(true);
+  const [isInteractionBlocked, setIsInteractionBlocked] = useState(false);
+  const [showBlockingOverlay, setShowBlockingOverlay] = useState(false);
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
   const [isPaperVisible, setIsPaperVisible] = useState(false);
   const transformRef = useRef(null);

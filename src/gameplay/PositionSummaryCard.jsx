@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { getTitleFromId } from '../store/usePersonStore';
 import usePersonStore from '../store/usePersonStore';
 import { CheckIcon } from 'lucide-react';
+import { useNotification } from '../hooks/useNotification';
 
 const PositionSummaryCard = ({ person, onClick, id }) => {
   const {
@@ -24,13 +25,15 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
   );
 
   const { guessDate } = usePersonStore();
+  const { notify } = useNotification();
   const dragStartPos = useRef(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [birthYear, setBirthYear] = useState('');
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
 
-  const years = Array.from({ length: 100 }, (_, i) => 2024 - i);
+  const years = Array.from({ length: 80 }, (_, i) => 1990 - i);
+  const joinYears = Array.from({ length: 30 }, (_, i) => 2000 - i);
   const months = [
     'January',
     'February',
@@ -88,11 +91,16 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
   };
 
   const handleSubmit = () => {
-    guessDate(person.id, {
+    const isCorrect = guessDate(person.id, {
       birthYear: parseInt(birthYear),
       joinMonth: parseInt(joinMonth),
       joinYear: parseInt(joinYear),
     });
+
+    if (isCorrect) {
+      notify(`Click to view ${person.name} for more details.`, 'success', 5000);
+    }
+
     setIsDialogOpen(false);
   };
 
@@ -196,7 +204,7 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
                   required
                 >
                   <option value="">Year</option>
-                  {years.map(year => (
+                  {joinYears.map(year => (
                     <option key={year} value={year}>
                       {year}
                     </option>

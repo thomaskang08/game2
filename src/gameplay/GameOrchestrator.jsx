@@ -3,12 +3,24 @@ import { useGameStore } from '../store/useGameStore';
 import churchGather from '../assets/church_gather.png';
 import { useSceneStore } from '../store/useSceneStore';
 import GamePlay from './GamePlay';
+import NotificationContainer from '../components/Notification';
+import { useNotification } from '../hooks/useNotification';
 
 function GameOrchestrator() {
   const { gameStage, setGameStage } = useGameStore();
   const { setStage } = useSceneStore();
+  const { notifications, removeNotification } = useNotification();
+
   if (gameStage === 'game') {
-    return <GamePlay />;
+    return (
+      <>
+        <GamePlay />
+        <NotificationContainer
+          notifications={notifications}
+          removeNotification={removeNotification}
+        />
+      </>
+    );
   }
 
   if (gameStage === 'menu') {
