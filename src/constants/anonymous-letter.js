@@ -7,12 +7,10 @@ export const ANONYMOUS_LETTER = `
 杀人者入会反比被害者更晚，二者却同属“牛”。
 你们老外不懂这些。说了，你们便懂了。
 
-这叫，牛鬼蛇神!
+这叫，牛鬼蛇神!`;
 
-
-
-
-(Translation)
+export const ANONYMOUS_LETTER_ENGLISH = `
+(Translation with the help of Brother Lu)
 
 I have decided to write to you for this reason alone — it is written: 
 

@@ -32,10 +32,7 @@ export const getTitleFromId = id => {
   return ROLE_MAP[rolePrefix] || { title: '', titleEn: '' };
 };
 
-const usePersonStore = create(
-  persist(
-    set => ({
-      persons: {
+const INITIAL_PERSONS = {
     'pastor-001': {
       name: '王义',
       nameEn: 'Wang Yi',
@@ -437,16 +434,21 @@ const usePersonStore = create(
       details: '研究生，参加顺义小组',
       isLocked: true,
     },
-  },
+};
 
-  // Actions
-  unlockPerson: id =>
-    set(state => ({
-      persons: {
-        ...state.persons,
-        [id]: { id, ...state.persons[id], isLocked: false },
-      },
-    })),
+const usePersonStore = create(
+  persist(
+    set => ({
+      persons: INITIAL_PERSONS,
+
+      // Actions
+      unlockPerson: id =>
+        set(state => ({
+          persons: {
+            ...state.persons,
+            [id]: { id, ...state.persons[id], isLocked: false },
+          },
+        })),
 
   guessDate: (id, { birthYear, joinMonth, joinYear }) => {
     const person = usePersonStore.getState().persons[id];
@@ -490,6 +492,11 @@ const usePersonStore = create(
         [id]: { ...state.persons[id], guessedDate: false },
       },
     })),
+
+      resetStore: () =>
+        set({
+          persons: INITIAL_PERSONS,
+        }),
     }),
     {
       name: 'person-store',

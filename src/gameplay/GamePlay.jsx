@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import PositionSummaryCard from './PositionSummaryCard';
 import PositionRow from './PositionRow';
 import usePersonStore from '../store/usePersonStore';
@@ -9,17 +9,19 @@ import PersonEvidence from './personEvidence/PersonEvidence';
 import { useGameStore } from '../store/useGameStore';
 import americanFlagIcon from '../assets/american-flag.png';
 import NewTip from './NewTip';
+import { useNotification } from '../contexts/NotificationContext';
 
 const GamePlay = () => {
   const gameStage = useGameStore(state => state.gameStage);
   const persons = usePersonStore(state => state.persons);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const [isInteractionBlocked, setIsInteractionBlocked] = useState(false);
-  const [showBlockingOverlay, setShowBlockingOverlay] = useState(false);
+  const [isInteractionBlocked, setIsInteractionBlocked] = useState(true);
+  const [showBlockingOverlay, setShowBlockingOverlay] = useState(true);
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
-  const [isPaperVisible, setIsPaperVisible] = useState(false);
+  const [showPaper, setShowPaper] = useState(false);
   const transformRef = useRef(null);
+  const { notify } = useNotification();
 
   const president = { id: 'pastor-001', ...persons['pastor-001'] };
   const elders = Object.entries(persons)
@@ -55,7 +57,7 @@ const GamePlay = () => {
 
           // Slide paper in after zoom completes
           setTimeout(() => {
-            setIsPaperVisible(true);
+            setShowPaper(true);
           }, 5000);
         }
       }
@@ -73,7 +75,7 @@ const GamePlay = () => {
   };
 
   const handleTipButtonClick = () => {
-    setIsPaperExpanded(false);
+    setShowPaper(false);
 
     if (transformRef.current) {
       const { zoomToElement } = transformRef.current;
@@ -83,6 +85,7 @@ const GamePlay = () => {
     setTimeout(() => {
       setIsInteractionBlocked(false);
       setShowBlockingOverlay(false);
+      notify("Task 1. Verify victim's birth year and joining date.", 5000);
     }, 2000);
   };
 
@@ -96,7 +99,7 @@ const GamePlay = () => {
       {/* Blocking overlay during zoom - positioned below button */}
       {showBlockingOverlay && (
         <div
-          className={`absolute inset-0 z-40 pointer-events-auto ${isPaperVisible ? 'cursor-default' : 'cursor-none'}`}
+          className={`absolute inset-0 z-40 pointer-events-auto ${showPaper ? 'cursor-default' : 'cursor-none'}`}
         />
       )}
 
@@ -305,13 +308,16 @@ const GamePlay = () => {
         </TransformComponent>
       </TransformWrapper>
 
-      <NewTip
-        isVisible={isPaperVisible}
-        isExpanded={isPaperExpanded}
-        onExpand={handlePaperClick}
-        onClose={handlePaperClose}
-        onButtonClick={handleTipButtonClick}
-      />
+      <AnimatePresence>
+        {showPaper && (
+          <NewTip
+            isExpanded={isPaperExpanded}
+            onExpand={handlePaperClick}
+            onClose={handlePaperClose}
+            onButtonClick={handleTipButtonClick}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Position Layout Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
