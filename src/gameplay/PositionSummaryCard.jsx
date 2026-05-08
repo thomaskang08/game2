@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { getTitleFromId } from '../store/usePersonStore';
 import usePersonStore from '../store/usePersonStore';
 import { useNotification } from '../contexts/NotificationContext';
 
-const PositionSummaryCard = ({ person, onClick, id }) => {
+const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
   const {
     photo,
     name,
@@ -111,7 +112,9 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
             />
           </div>
         )}
-        <div className="flex-1 flex flex-col justify-end">
+        <div
+          className={`flex-1 flex flex-col justify-end ${disabled ? 'pb-8' : ''}`}
+        >
           <div className={`${guessedDate ? 'opacity-100' : 'opacity-50'}`}>
             <div className="text-3xl text-black">
               <div className="font-chinese mt-4">
@@ -125,88 +128,100 @@ const PositionSummaryCard = ({ person, onClick, id }) => {
               </div>
             </div>
           </div>
-          <div className="flex justify-between m-2 p-1">
-            <div className="flex gap-6 text-gray-500 items-center">
-              <div className="text-sm leading-tight">
-                <p className="font-chinese">加入日期</p>
-                <p>Join Date</p>
-              </div>
-              {guessedDate ? (
-                <div className="text-2xl">
-                  {personJoinYear && personJoinMonth
-                    ? `${personJoinYear}-${personJoinMonth.toString().padStart(2, '0')}`
-                    : '?'}
+          <AnimatePresence>
+            {!disabled && (
+              <motion.div
+                className="flex justify-between m-2 p-1"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 20 }}
+                transition={{ duration: 0.8, ease: 'easeOut' }}
+              >
+                <div className="flex gap-6 text-gray-500 items-center">
+                  <div className="text-sm leading-tight">
+                    <p className="font-chinese">加入日期</p>
+                    <p>Join Date</p>
+                  </div>
+                  {guessedDate ? (
+                    <div className="text-2xl">
+                      {personJoinYear && personJoinMonth
+                        ? `${personJoinYear}-${personJoinMonth.toString().padStart(2, '0')}`
+                        : '?'}
+                    </div>
+                  ) : (
+                    <div
+                      className="flex gap-1"
+                      onClick={e => e.stopPropagation()}
+                      onMouseDown={e => e.stopPropagation()}
+                    >
+                      <select
+                        value={joinYear}
+                        onChange={e =>
+                          handleFieldChange('joinYear', e.target.value)
+                        }
+                        className="p-1 text-sm bg-gray-100 outline-none w-16"
+                      >
+                        <option value="">?</option>
+                        {joinYears.map(year => (
+                          <option key={year} value={year}>
+                            {year}
+                          </option>
+                        ))}
+                      </select>
+                      /
+                      <select
+                        value={joinMonth}
+                        onChange={e =>
+                          handleFieldChange('joinMonth', e.target.value)
+                        }
+                        className="p-1 text-sm bg-gray-100 outline-none w-16"
+                      >
+                        <option value="">?</option>
+                        {Array.from({ length: 12 }, (_, i) => i + 1).map(
+                          month => (
+                            <option key={month} value={month}>
+                              {month.toString().padStart(2, '0')}
+                            </option>
+                          )
+                        )}
+                      </select>
+                    </div>
+                  )}
                 </div>
-              ) : (
-                <div
-                  className="flex gap-1"
-                  onClick={e => e.stopPropagation()}
-                  onMouseDown={e => e.stopPropagation()}
-                >
-                  <select
-                    value={joinYear}
-                    onChange={e =>
-                      handleFieldChange('joinYear', e.target.value)
-                    }
-                    className="p-1 text-sm bg-gray-100 outline-none w-16"
-                  >
-                    <option value="">?</option>
-                    {joinYears.map(year => (
-                      <option key={year} value={year}>
-                        {year}
-                      </option>
-                    ))}
-                  </select>
-                  /
-                  <select
-                    value={joinMonth}
-                    onChange={e =>
-                      handleFieldChange('joinMonth', e.target.value)
-                    }
-                    className="p-1 text-sm bg-gray-100 outline-none w-16"
-                  >
-                    <option value="">?</option>
-                    {Array.from({ length: 12 }, (_, i) => i + 1).map(month => (
-                      <option key={month} value={month}>
-                        {month.toString().padStart(2, '0')}
-                      </option>
-                    ))}
-                  </select>
+                <div className="flex gap-6 text-gray-500 items-center">
+                  <div className="text-sm leading-tight">
+                    <p className="font-chinese">生于</p>
+                    <p>Birth Year</p>
+                  </div>
+                  {guessedDate ? (
+                    <div className="text-2xl">
+                      {personBirthYear ? personBirthYear : '?'}
+                    </div>
+                  ) : (
+                    <div
+                      onClick={e => e.stopPropagation()}
+                      onMouseDown={e => e.stopPropagation()}
+                    >
+                      <select
+                        value={birthYear}
+                        onChange={e =>
+                          handleFieldChange('birthYear', e.target.value)
+                        }
+                        className="p-1 text-sm bg-gray-100 outline-none"
+                      >
+                        <option value="">?</option>
+                        {years.map(year => (
+                          <option key={year} value={year}>
+                            {year}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-            <div className="flex gap-6 text-gray-500 items-center">
-              <div className="text-sm leading-tight">
-                <p className="font-chinese">生于</p>
-                <p>Birth Year</p>
-              </div>
-              {guessedDate ? (
-                <div className="text-2xl">
-                  {personBirthYear ? personBirthYear : '?'}
-                </div>
-              ) : (
-                <div
-                  onClick={e => e.stopPropagation()}
-                  onMouseDown={e => e.stopPropagation()}
-                >
-                  <select
-                    value={birthYear}
-                    onChange={e =>
-                      handleFieldChange('birthYear', e.target.value)
-                    }
-                    className="p-1 text-sm bg-gray-100 outline-none"
-                  >
-                    <option value="">?</option>
-                    {years.map(year => (
-                      <option key={year} value={year}>
-                        {year}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-            </div>
-          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>

@@ -16,8 +16,7 @@ const GamePlay = () => {
   const persons = usePersonStore(state => state.persons);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPerson, setSelectedPerson] = useState(null);
-  const [isInteractionBlocked, setIsInteractionBlocked] = useState(true);
-  const [showBlockingOverlay, setShowBlockingOverlay] = useState(true);
+  const [disabled, setDisabled] = useState(true);
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
   const [showPaper, setShowPaper] = useState(false);
   const transformRef = useRef(null);
@@ -42,7 +41,7 @@ const GamePlay = () => {
     .map(([id, person]) => ({ id, ...person }));
 
   const handlePersonClick = person => {
-    if (isInteractionBlocked) return;
+    if (disabled) return;
     setSelectedPerson(person);
     setIsModalOpen(true);
   };
@@ -83,10 +82,9 @@ const GamePlay = () => {
     }
 
     setTimeout(() => {
-      setIsInteractionBlocked(false);
-      setShowBlockingOverlay(false);
+      setDisabled(false);
       notify("Task 1. Verify victim's birth year and joining date.", 5000);
-    }, 2000);
+    }, 3000);
   };
 
   return (
@@ -96,13 +94,6 @@ const GamePlay = () => {
       animate={{ opacity: 1 }}
       transition={{ duration: 5, ease: 'easeInOut' }}
     >
-      {/* Blocking overlay during zoom - positioned below button */}
-      {showBlockingOverlay && (
-        <div
-          className={`absolute inset-0 z-40 pointer-events-auto ${showPaper ? 'cursor-default' : 'cursor-none'}`}
-        />
-      )}
-
       <TransformWrapper
         ref={transformRef}
         initialScale={0.3}
@@ -113,14 +104,14 @@ const GamePlay = () => {
         limitToBounds={true}
         alignmentAnimation={{ disabled: true }}
         panning={{
-          disabled: isInteractionBlocked,
           velocityDisabled: true,
         }}
         wheel={{
           step: 0.01,
-          disabled: isInteractionBlocked,
         }}
         doubleClick={{ disabled: true }}
+        disabled={disabled}
+        disablePadding={true}
       >
         <TransformComponent wrapperClass="!w-full !h-full">
           <div className="p-8 cursor-grab active:cursor-grabbing w-fit h-fit">
@@ -194,6 +185,7 @@ const GamePlay = () => {
                     key={president.id}
                     person={president}
                     onClick={() => handlePersonClick(president)}
+                    disabled={disabled}
                   />
                 </PositionRow>
               </div>
@@ -216,6 +208,7 @@ const GamePlay = () => {
                         key={elder.id}
                         person={elder}
                         onClick={() => handlePersonClick(elder)}
+                        disabled={disabled}
                       />
                     );
                   })}
@@ -231,6 +224,7 @@ const GamePlay = () => {
                         key={deacon.id}
                         person={deacon}
                         onClick={() => handlePersonClick(deacon)}
+                        disabled={disabled}
                       />
                     );
                   })}
@@ -247,6 +241,7 @@ const GamePlay = () => {
                           id={leader.id}
                           person={leader}
                           onClick={() => handlePersonClick(leader)}
+                          disabled={disabled}
                         />
                         {leader.id === 'groupleader-004' && (
                           <div className="absolute top-0 left-full ml-4 z-50 w-20">
@@ -280,6 +275,7 @@ const GamePlay = () => {
                           key={volunteer.id}
                           person={volunteer}
                           onClick={() => handlePersonClick(volunteer)}
+                          disabled={disabled}
                         />
                       );
                     })}
@@ -297,6 +293,7 @@ const GamePlay = () => {
                           key={member.id}
                           person={member}
                           onClick={() => handlePersonClick(member)}
+                          disabled={disabled}
                         />
                       );
                     })}

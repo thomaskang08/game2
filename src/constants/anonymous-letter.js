@@ -14,8 +14,7 @@ export const ANONYMOUS_LETTER_ENGLISH = `
 
 I have decided to write to you for this reason alone — it is written: 
 
-"Therefore confess your sins to each other and pray for each other 
-so that you may be healed." — James 5:16
+"Therefore confess your sins to each other and pray for each other so that you may be healed." — James 5:16
 
 The murderer joined later than the victim, yet both were born in the Year of the Ox.
 
