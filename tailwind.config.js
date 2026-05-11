@@ -7,6 +7,7 @@ export default {
         chinese: ['CHN Types', 'serif'],
         'chinese-handwritten': ['Ma Shan Zheng', 'serif'],
         'chinese-zhi': ['Zhi Mang Xing', 'serif'],
+        'chinese-liu': ['Liu Jian Mao Cao', 'serif'],
         newspaper: ['Old Newspaper Types', 'serif'],
         noto: ['Noto Serif SC', 'serif'],
         fell: ['IM Fell English', 'serif'],

@@ -43,7 +43,7 @@ export default function IntroScene() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 flex items-center justify-center p-8 font-newspaper text-xl"
+      className="fixed inset-0 flex items-center justify-center p-8 font-newspaper text-xl bg-red-800"
     >
       <div className="max-w-4xl flex flex-col items-center gap-12">
         <TextReveal lines={lines} />

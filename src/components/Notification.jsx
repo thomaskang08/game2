@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect } from 'react';
+import useNotificationStore from '../store/useNotificationStore';
 
 const Notification = ({ message, duration = 3000, onClose }) => {
   useEffect(() => {
@@ -22,7 +23,9 @@ const Notification = ({ message, duration = 3000, onClose }) => {
   );
 };
 
-const NotificationContainer = ({ notifications, removeNotification }) => {
+const NotificationContainer = () => {
+  const { notifications, removeNotification } = useNotificationStore();
+
   return (
     <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-2">
       <AnimatePresence>

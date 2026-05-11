@@ -4,13 +4,12 @@ import churchGather from '../assets/church_gather.png';
 import { useSceneStore } from '../store/useSceneStore';
 import GamePlay from './GamePlay';
 import NotificationContainer from '../components/Notification';
-import { useNotification } from '../contexts/NotificationContext';
 import usePersonStore from '../store/usePersonStore';
+import Sidebar from '../components/Sidebar';
 
 function GameOrchestrator() {
   const { gameStage, setGameStage } = useGameStore();
   const { setStage } = useSceneStore();
-  const { notifications, removeNotification } = useNotification();
   const resetStore = usePersonStore(state => state.resetStore);
 
   const handleReset = () => {
@@ -19,19 +18,17 @@ function GameOrchestrator() {
 
   if (gameStage === 'game') {
     return (
-      <>
+      <div className="relative w-screen h-screen overflow-hidden">
         <GamePlay />
-        <NotificationContainer
-          notifications={notifications}
-          removeNotification={removeNotification}
-        />
+        <NotificationContainer />
         <button
           onClick={handleReset}
           className="absolute bottom-4 left-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors text-sm font-semibold z-50"
         >
           Reset
         </button>
-      </>
+        <Sidebar />
+      </div>
     );
   }
 

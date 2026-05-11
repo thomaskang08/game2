@@ -9,7 +9,8 @@ import PersonEvidence from './personEvidence/PersonEvidence';
 import { useGameStore } from '../store/useGameStore';
 import americanFlagIcon from '../assets/american-flag.png';
 import NewTip from './NewTip';
-import { useNotification } from '../contexts/NotificationContext';
+import useNotificationStore from '../store/useNotificationStore';
+import useSidebarStore from '../store/useSidebarStore';
 
 const GamePlay = () => {
   const gameStage = useGameStore(state => state.gameStage);
@@ -20,7 +21,8 @@ const GamePlay = () => {
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
   const [showPaper, setShowPaper] = useState(false);
   const transformRef = useRef(null);
-  const { notify } = useNotification();
+  const { notify } = useNotificationStore();
+  const { setIsVisible: setSidebarVisible } = useSidebarStore();
 
   const president = { id: 'pastor-001', ...persons['pastor-001'] };
   const elders = Object.entries(persons)
@@ -82,14 +84,17 @@ const GamePlay = () => {
     }
 
     setTimeout(() => {
-      setDisabled(false);
       notify("Task 1. Verify victim's birth year and joining date.", 5000);
     }, 3000);
+    setTimeout(() => {
+      setSidebarVisible(true);
+      setDisabled(false);
+    }, 5000);
   };
 
   return (
     <motion.div
-      className="h-screen w-screen overflow-hidden bg-amber-100 font-newspaper relative"
+      className="h-screen w-screen bg-amber-200 overflow-hidden font-newspaper relative p-2 pr-[500px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 5, ease: 'easeInOut' }}
@@ -113,7 +118,7 @@ const GamePlay = () => {
         disabled={disabled}
         disablePadding={true}
       >
-        <TransformComponent wrapperClass="!w-full !h-full">
+        <TransformComponent wrapperClass="!w-full !h-full border-hand-drawn bg-amber-100">
           <div className="p-8 cursor-grab active:cursor-grabbing w-fit h-fit">
             <div className="relative w-[7500px] max-w-[7500px] text-center">
               {/* Header */}

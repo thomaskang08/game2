@@ -1,37 +1,47 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useGameStore } from '../store/useGameStore';
+import { motion, AnimatePresence } from 'framer-motion';
+import useSidebarStore from '../store/useSidebarStore';
+import TimelineNotes from './TimelineNotes';
 
 function Sidebar() {
-  const [isExpanded, setIsExpanded] = useState(true);
-  const gameStage = useGameStore(state => state.gameStage);
-
-  if (gameStage === 'game') {
-    return null;
-  }
+  const { isVisible } = useSidebarStore();
 
   return (
     <motion.div
-      initial={false}
-      animate={{ width: isExpanded ? 320 : 10 }}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className={`${isExpanded ? 'bg-white' : 'bg-amber-100'} h-screen border-l border-gray-200 flex flex-col relative flex-shrink-0`}
+      initial={{ x: 320, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 1, ease: [0.4, 0, 0.2, 1] }}
+      className=" absolute top-0 right-0 h-screen w-[500px] flex flex-col flex-shrink-0 z-40"
     >
-      {/* Toggle button */}
-      <button
-        onClick={() => setIsExpanded(!isExpanded)}
-        className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-12 bg-white border border-gray-200 rounded-l flex items-center justify-center hover:bg-gray-50 transition-colors z-10"
-        aria-label={isExpanded ? 'Collapse sidebar' : 'Expand sidebar'}
-      >
-        <span className="text-gray-600 text-sm">{isExpanded ? '›' : '‹'}</span>
-      </button>
-
-      {/* Sidebar content */}
-      {isExpanded && (
-        <div className="flex-1 overflow-y-auto p-4">
-          {/* Content will go here */}
-        </div>
-      )}
+      <AnimatePresence mode="wait">
+        {isVisible ? (
+          <motion.div
+            key="content"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            className="bg-amber-200 flex-1 p-4 overflow-y-auto font-chinese"
+          >
+            <TimelineNotes />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="chinese-text"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: 'easeInOut' }}
+            className="bg-amber-200 flex-1 flex items-center justify-center p-8"
+          >
+            <div
+              className="font-chinese-liu text-5xl leading-loose text-gray-800"
+              style={{ writingMode: 'vertical-rl', textOrientation: 'upright' }}
+            >
+              太初有道，道与神同在，道就是神
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }

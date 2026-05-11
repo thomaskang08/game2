@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTitleFromId } from '../store/usePersonStore';
 import usePersonStore from '../store/usePersonStore';
-import { useNotification } from '../contexts/NotificationContext';
+import useNotificationStore from '../store/useNotificationStore';
 
 const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
   const {
@@ -24,7 +24,7 @@ const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
   );
 
   const { guessDate } = usePersonStore();
-  const { notify } = useNotification();
+  const { notify } = useNotificationStore();
   const dragStartPos = useRef(null);
   const [birthYear, setBirthYear] = useState('');
   const [joinYear, setJoinYear] = useState('');

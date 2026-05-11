@@ -44,6 +44,13 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Liu Jian Mao Cao';
+  src: url('/fonts/LiuJianMaoCao-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
 @layer utilities {
   .border-hand-drawn {
     border: 4px solid;

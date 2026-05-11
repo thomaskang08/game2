@@ -6,7 +6,7 @@ export default function App() {
   const stage = useSceneStore(s => s.stage);
   // return <MissingPoster />;
   return (
-    <div className="min-h-screen bg-red-600">
+    <div className="min-h-screen bg-amber-100">
       <AnimatePresence mode="wait">
         {stage === 'cutscene' && <CutscenePlayer key="cutscene" />}
         {stage === 'game' && <GameOrchestrator key="game" />}
