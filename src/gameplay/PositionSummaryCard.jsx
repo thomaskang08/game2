@@ -125,7 +125,9 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
                         onChange={e =>
                           handleFieldChange('joinYear', e.target.value)
                         }
-                        className="p-1 text-sm bg-gray-100 outline-none w-16"
+                        onMouseDown={e => e.stopPropagation()}
+                        onTouchStart={e => e.stopPropagation()}
+                        className="p-1 text-sm bg-gray-100 outline-none w-16 cursor-pointer"
                       >
                         <option value="">?</option>
                         {joinYears.map(year => (
@@ -140,7 +142,9 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
                         onChange={e =>
                           handleFieldChange('joinMonth', e.target.value)
                         }
-                        className="p-1 text-sm bg-gray-100 outline-none w-16"
+                        onMouseDown={e => e.stopPropagation()}
+                        onTouchStart={e => e.stopPropagation()}
+                        className="p-1 text-sm bg-gray-100 outline-none w-16 cursor-pointer"
                       >
                         <option value="">?</option>
                         {Array.from({ length: 12 }, (_, i) => i + 1).map(
@@ -170,7 +174,9 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
                         onChange={e =>
                           handleFieldChange('birthYear', e.target.value)
                         }
-                        className="p-1 text-sm bg-gray-100 outline-none"
+                        onMouseDown={e => e.stopPropagation()}
+                        onTouchStart={e => e.stopPropagation()}
+                        className="p-1 text-sm bg-gray-100 outline-none cursor-pointer"
                       >
                         <option value="">?</option>
                         {years.map(year => (

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 const useSidebarStore = create(set => ({
-  isVisible: false,
+  isVisible: true,
   setIsVisible: isVisible => set({ isVisible }),
   toggleVisible: () => set(state => ({ isVisible: !state.isVisible })),
 }));

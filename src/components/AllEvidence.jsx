@@ -1,8 +1,19 @@
+import { useEvidenceStore } from '../store/useEvidenceStore';
+import EvidenceList from './EvidenceList';
+
 function AllEvidence() {
+  const getRevealedEvidences = useEvidenceStore(
+    state => state.getRevealedEvidences
+  );
+  const revealedEvidences = getRevealedEvidences();
+
   return (
     <div className="p-4">
-      <h2 className="text-lg font-medium text-gray-800 mb-4">All Evidence</h2>
-      <p className="text-gray-600">Evidence content coming soon...</p>
+      {revealedEvidences.length === 0 ? (
+        <p className="text-gray-600">No evidence revealed yet...</p>
+      ) : (
+        <EvidenceList evidences={revealedEvidences} />
+      )}
     </div>
   );
 }

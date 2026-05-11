@@ -393,7 +393,7 @@ const INITIAL_PERSONS = {
 
 const usePersonStore = create(
   persist(
-    set => ({
+    (set, get) => ({
       persons: INITIAL_PERSONS,
 
       // Actions
@@ -406,7 +406,7 @@ const usePersonStore = create(
         })),
 
       guessDate: (id, { birthYear, joinMonth, joinYear }) => {
-        const person = usePersonStore.getState().persons[id];
+        const person = get().persons[id];
         if (!person) return false;
 
         const isCorrect =

@@ -10,13 +10,11 @@ function TimelineNotes() {
   return (
     <div className="flex flex-col h-full">
       {/* Tabs */}
-      <div className="flex mb-6 border-b border-red-200 justify-between">
+      <div className="flex mb-6 border-b-[0.2px] border-gray-700 justify-between">
         <button
           onClick={() => setActiveTab('evidence')}
           className={`px-4 py-2 w-full font-medium transition-colors flex items-center justify-center ${
-            activeTab === 'evidence'
-              ? 'border-b-2 border-amber-500 text-amber-600'
-              : 'text-gray-600 hover:text-gray-800'
+            activeTab === 'evidence' ? 'border-hand-drawn' : ''
           }`}
         >
           <BookIcon />
@@ -24,9 +22,7 @@ function TimelineNotes() {
         <button
           onClick={() => setActiveTab('search')}
           className={`px-4 py-2 w-full font-medium transition-colors flex items-center justify-center ${
-            activeTab === 'search'
-              ? 'border-b-2 border-amber-500 text-amber-600'
-              : 'text-gray-600 hover:text-gray-800'
+            activeTab === 'search' ? 'border-hand-drawn' : ''
           }`}
         >
           <SearchIcon />
@@ -34,9 +30,7 @@ function TimelineNotes() {
         <button
           onClick={() => setActiveTab('settings')}
           className={`px-4 py-2 font-medium w-full transition-colors flex items-center justify-center ${
-            activeTab === 'settings'
-              ? 'border-b-2 border-amber-500 text-amber-600'
-              : 'text-gray-600 hover:text-gray-800'
+            activeTab === 'settings' ? 'border-hand-drawn' : ''
           }`}
         >
           <SettingsIcon />
