@@ -4,10 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import PositionSummaryCard from './PositionSummaryCard';
 import PositionRow from './PositionRow';
 import usePersonStore from '../store/usePersonStore';
-import Modal from '../components/Modal';
-import PersonEvidence from './personEvidence/PersonEvidence';
 import { useGameStore } from '../store/useGameStore';
-import americanFlagIcon from '../assets/american-flag.png';
 import NewTip from './NewTip';
 import useNotificationStore from '../store/useNotificationStore';
 import useSidebarStore from '../store/useSidebarStore';
@@ -15,8 +12,6 @@ import useSidebarStore from '../store/useSidebarStore';
 const GamePlay = () => {
   const gameStage = useGameStore(state => state.gameStage);
   const persons = usePersonStore(state => state.persons);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPerson, setSelectedPerson] = useState(null);
   const [disabled, setDisabled] = useState(true);
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
   const [showPaper, setShowPaper] = useState(false);
@@ -41,12 +36,6 @@ const GamePlay = () => {
   const congregation = Object.entries(persons)
     .filter(([id]) => id.startsWith('congregation-'))
     .map(([id, person]) => ({ id, ...person }));
-
-  const handlePersonClick = person => {
-    if (disabled) return;
-    setSelectedPerson(person);
-    setIsModalOpen(true);
-  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -189,7 +178,6 @@ const GamePlay = () => {
                   <PositionSummaryCard
                     key={president.id}
                     person={president}
-                    onClick={() => handlePersonClick(president)}
                     disabled={disabled}
                   />
                 </PositionRow>
@@ -212,7 +200,6 @@ const GamePlay = () => {
                       <PositionSummaryCard
                         key={elder.id}
                         person={elder}
-                        onClick={() => handlePersonClick(elder)}
                         disabled={disabled}
                       />
                     );
@@ -228,7 +215,6 @@ const GamePlay = () => {
                       <PositionSummaryCard
                         key={deacon.id}
                         person={deacon}
-                        onClick={() => handlePersonClick(deacon)}
                         disabled={disabled}
                       />
                     );
@@ -245,25 +231,8 @@ const GamePlay = () => {
                         <PositionSummaryCard
                           id={leader.id}
                           person={leader}
-                          onClick={() => handlePersonClick(leader)}
                           disabled={disabled}
                         />
-                        {leader.id === 'groupleader-004' && (
-                          <div className="absolute top-0 left-full ml-4 z-50 w-20">
-                            <button
-                              className="mt-2"
-                              onClick={() =>
-                                handlePersonClick({ id: 'america' })
-                              }
-                            >
-                              <img
-                                src={americanFlagIcon}
-                                alt="Flag"
-                                className="w-20 object-cover"
-                              />
-                            </button>
-                          </div>
-                        )}
                       </div>
                     );
                   })}
@@ -279,7 +248,6 @@ const GamePlay = () => {
                         <PositionSummaryCard
                           key={volunteer.id}
                           person={volunteer}
-                          onClick={() => handlePersonClick(volunteer)}
                           disabled={disabled}
                         />
                       );
@@ -297,7 +265,6 @@ const GamePlay = () => {
                         <PositionSummaryCard
                           key={member.id}
                           person={member}
-                          onClick={() => handlePersonClick(member)}
                           disabled={disabled}
                         />
                       );
@@ -320,14 +287,6 @@ const GamePlay = () => {
           />
         )}
       </AnimatePresence>
-
-      {/* Position Layout Modal */}
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)}>
-        <PersonEvidence
-          person={selectedPerson}
-          onClose={() => setIsModalOpen(false)}
-        />
-      </Modal>
     </motion.div>
   );
 };

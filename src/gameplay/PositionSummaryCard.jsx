@@ -1,10 +1,10 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTitleFromId } from '../store/usePersonStore';
 import usePersonStore from '../store/usePersonStore';
 import useNotificationStore from '../store/useNotificationStore';
 
-const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
+const PositionSummaryCard = ({ person, id, disabled = false }) => {
   const {
     photo,
     name,
@@ -15,7 +15,6 @@ const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
     joinYear: personJoinYear,
     joinMonth: personJoinMonth,
     guessedDate = false,
-    isLocked = false,
     title,
     titleEn,
   } = person || {};
@@ -25,33 +24,12 @@ const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
 
   const { guessDate } = usePersonStore();
   const { notify } = useNotificationStore();
-  const dragStartPos = useRef(null);
   const [birthYear, setBirthYear] = useState('');
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
 
   const years = Array.from({ length: 80 }, (_, i) => 1990 - i);
   const joinYears = Array.from({ length: 30 }, (_, i) => 2000 - i);
-
-  const handleMouseDown = e => {
-    dragStartPos.current = { x: e.clientX, y: e.clientY };
-  };
-
-  const handleClick = e => {
-    if (isLocked || (!guessedDate && person.id === 'groupleader-004')) return;
-
-    if (dragStartPos.current) {
-      const deltaX = Math.abs(e.clientX - dragStartPos.current.x);
-      const deltaY = Math.abs(e.clientY - dragStartPos.current.y);
-
-      // If movement is less than 5 pixels, consider it a click not a drag
-      if (deltaX < 5 && deltaY < 5) {
-        onClick?.(e);
-      }
-
-      dragStartPos.current = null;
-    }
-  };
 
   const handleSubmit = (birth, join, month) => {
     const isCorrect = guessDate(person.id, {
@@ -92,15 +70,7 @@ const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
       id={id}
       className={`w-[450px] min-w-[450px] h-[640px] min-h-[640px] bg-amber-200`}
     >
-      <div
-        onMouseDown={handleMouseDown}
-        onClick={handleClick}
-        className={
-          guessedDate
-            ? 'cursor-pointer hover:bg-white/40 p-3 transition-colors flex flex-col h-full'
-            : 'flex flex-col h-full'
-        }
-      >
+      <div className="flex flex-col h-full">
         {photo && (
           <div
             className={`w-full bg-amber-200 ${guessedDate ? 'opacity-100' : 'opacity-50'}`}
@@ -149,11 +119,7 @@ const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
                         : '?'}
                     </div>
                   ) : (
-                    <div
-                      className="flex gap-1"
-                      onClick={e => e.stopPropagation()}
-                      onMouseDown={e => e.stopPropagation()}
-                    >
+                    <div className="flex gap-1">
                       <select
                         value={joinYear}
                         onChange={e =>
@@ -198,10 +164,7 @@ const PositionSummaryCard = ({ person, onClick, id, disabled = false }) => {
                       {personBirthYear ? personBirthYear : '?'}
                     </div>
                   ) : (
-                    <div
-                      onClick={e => e.stopPropagation()}
-                      onMouseDown={e => e.stopPropagation()}
-                    >
+                    <div>
                       <select
                         value={birthYear}
                         onChange={e =>
