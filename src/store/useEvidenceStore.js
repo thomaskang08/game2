@@ -1,7 +1,11 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import { REJECTION_LETTER } from '../constants/rejection-letter';
-import { ACCEPTANCE_LETTER } from '../constants/acceptance-letter';
-import { ASK_MONEY_LETTER } from '../constants/detective-ask-money';
+import {
+  ASK_MONEY_LETTER,
+  LETTER_FROM_FAMILY,
+  NEW_LEAD,
+} from '../constants/detective-ask-money';
 import { ANONYMOUS_LETTER_ENGLISH } from '../constants/anonymous-letter';
 import {
   ELDER_004_COMPLAINT_LETTER,
@@ -11,20 +15,13 @@ import {
   ELDER_004_COMPLAIN_LEADER,
   ELDER_004_BIBLE_NOTES,
 } from '../constants/elder-004';
-import { MOM_LETTER } from '../constants/mom-letter';
+import { FAMILY_LETTER, MOM_LETTER } from '../constants/mom-letter';
 
 const initialEvidences = [
   {
-    type: 'text',
-    content: ANONYMOUS_LETTER_ENGLISH,
-    code: '00-02-XH',
-    title: 'The new lead',
-    revealed: true,
-  },
-  {
     type: 'image',
     content: `src/assets/newspaper_ad.png`,
-    code: '94-03-BS',
+    code: '94-01-BS',
     title: 'Newspaper Ad',
     revealed: false,
   },
@@ -44,35 +41,54 @@ const initialEvidences = [
   },
   {
     type: 'text',
-    content: ACCEPTANCE_LETTER,
-    code: 'america-004',
-    title: 'Acceptance Letter',
+    content: FAMILY_LETTER,
+    code: '94-11-JS',
     revealed: false,
+    title: 'Letter to Family I',
   },
   {
     type: 'text',
     content: MOM_LETTER,
-    code: 'america-005',
+    code: '95-11-JS',
     revealed: false,
-    title: 'Mom Letter',
-    backgroundUrl: `src/assets/blank-white-notepaper.jpg`,
-    font: 'font-swanky text-2xl',
+    title: 'Letter to Family II',
   },
   {
     type: `image`,
     content: `src/assets/missing_poster.png`,
-    title: 'Missing Poster',
+    title: '96-08-BS',
     code: 'america-006',
     revealed: false,
   },
   {
     type: `text`,
+    content: LETTER_FROM_FAMILY,
+    code: '96-12-ZD',
+    revealed: false,
+    title: "Letter from Bryan's family",
+  },
+  {
+    type: `text`,
     content: ASK_MONEY_LETTER,
-    code: 'america-007',
+    code: '97-01-JS',
     revealed: false,
     title: 'Detective Letter',
     backgroundUrl: `src/assets/old-paper-background.jpg`,
     font: 'font-chinese',
+  },
+  {
+    type: 'text',
+    content: ANONYMOUS_LETTER_ENGLISH,
+    code: '00-02-??',
+    title: 'The new lead',
+    revealed: true,
+  },
+  {
+    type: `text`,
+    content: NEW_LEAD,
+    code: '00-05-ZD',
+    revealed: true,
+    title: 'New lead notice',
   },
   {
     type: `text`,
@@ -303,26 +319,33 @@ const initialEvidences = [
   },
 ];
 
-export const useEvidenceStore = create((set, get) => ({
-  evidences: initialEvidences,
+export const useEvidenceStore = create(
+  persist(
+    (set, get) => ({
+      evidences: initialEvidences,
 
-  revealEvidence: code => {
-    const matchingItems = get().evidences.filter(
-      evidence => evidence.code === code
-    );
+      revealEvidence: code => {
+        const matchingItems = get().evidences.filter(
+          evidence => evidence.code === code
+        );
 
-    set(state => ({
-      evidences: state.evidences.map(evidence =>
-        evidence.code === code ? { ...evidence, revealed: true } : evidence
-      ),
-    }));
+        set(state => ({
+          evidences: state.evidences.map(evidence =>
+            evidence.code === code ? { ...evidence, revealed: true } : evidence
+          ),
+        }));
 
-    return matchingItems.map(item => ({ ...item, revealed: true }));
-  },
+        return matchingItems.map(item => ({ ...item, revealed: true }));
+      },
 
-  getRevealedEvidences: () => {
-    return get().evidences.filter(evidence => evidence.revealed);
-  },
+      getRevealedEvidences: () => {
+        return get().evidences.filter(evidence => evidence.revealed);
+      },
 
-  resetEvidences: () => set({ evidences: initialEvidences }),
-}));
+      resetEvidences: () => set({ evidences: initialEvidences }),
+    }),
+    {
+      name: 'evidence-storage',
+    }
+  )
+);

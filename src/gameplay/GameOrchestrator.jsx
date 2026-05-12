@@ -6,14 +6,17 @@ import GamePlay from './GamePlay';
 import NotificationContainer from '../components/Notification';
 import usePersonStore from '../store/usePersonStore';
 import Sidebar from '../components/Sidebar';
+import { useEvidenceStore } from '../store/useEvidenceStore';
 
 function GameOrchestrator() {
   const { gameStage, setGameStage } = useGameStore();
   const { setStage } = useSceneStore();
-  const resetStore = usePersonStore(state => state.resetStore);
+  const resetPerson = usePersonStore(state => state.resetStore);
+  const resetEvidences = useEvidenceStore(state => state.resetEvidences);
 
   const handleReset = () => {
-    resetStore();
+    resetPerson();
+    resetEvidences();
   };
 
   if (gameStage === 'game') {

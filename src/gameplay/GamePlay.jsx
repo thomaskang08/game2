@@ -46,9 +46,9 @@ const GamePlay = () => {
           zoomToElement('header', 0, 5000);
 
           // Slide paper in after zoom completes
-          setTimeout(() => {
-            setShowPaper(true);
-          }, 5000);
+          // setTimeout(() => {
+          //   setShowPaper(true);
+          // }, 5000);
         }
       }
     }, 200);
@@ -73,7 +73,7 @@ const GamePlay = () => {
     }
 
     setTimeout(() => {
-      notify("Task 1. Verify victim's birth year and joining date.", 5000);
+      notify("Task 1. Verify victim's birth year and joining date.", 0);
     }, 3000);
     setTimeout(() => {
       setSidebarVisible(true);

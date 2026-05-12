@@ -98,8 +98,7 @@ function SearchEvidence() {
   return (
     <div className="mb-6 px-3">
       <div className="text-center">
-        <p className="text-sm text-gray-500">Year - Month - Initials</p>
-
+        <p className="text-sm">Year - Month - Initials</p>
         <p className="mt-3 text-md text-gray-600 flex items-center justify-between ">
           <input
             ref={el => (inputRefs.current[0] = el)}

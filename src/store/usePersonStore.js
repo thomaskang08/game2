@@ -151,7 +151,7 @@ const INITIAL_PERSONS = {
     isLocked: false,
     birthYear: 1973,
     joinYear: 1995,
-    joinMonth: 11,
+    joinMonth: 8,
   },
   'groupleader-005': {
     name: '保罗',
