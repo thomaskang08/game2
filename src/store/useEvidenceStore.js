@@ -1,11 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { REJECTION_LETTER } from '../constants/rejection-letter';
-import {
-  ASK_MONEY_LETTER,
-  LETTER_FROM_FAMILY,
-  NEW_LEAD,
-} from '../constants/detective-ask-money';
+import { ASK_MONEY_LETTER, NEW_LEAD } from '../constants/detective-ask-money';
 import { ANONYMOUS_LETTER_ENGLISH } from '../constants/anonymous-letter';
 import {
   ELDER_004_COMPLAINT_LETTER,
@@ -15,7 +11,7 @@ import {
   ELDER_004_COMPLAIN_LEADER,
   ELDER_004_BIBLE_NOTES,
 } from '../constants/elder-004';
-import { FAMILY_LETTER, MOM_LETTER } from '../constants/mom-letter';
+import { MOM_LETTER } from '../constants/mom-letter';
 
 const initialEvidences = [
   {
@@ -41,13 +37,6 @@ const initialEvidences = [
   },
   {
     type: 'text',
-    content: FAMILY_LETTER,
-    code: '94-11-JS',
-    revealed: false,
-    title: 'Letter to Family I',
-  },
-  {
-    type: 'text',
     content: MOM_LETTER,
     code: '95-11-JS',
     revealed: false,
@@ -56,16 +45,9 @@ const initialEvidences = [
   {
     type: `image`,
     content: `src/assets/missing_poster.png`,
-    title: '96-08-BS',
-    code: 'america-006',
+    title: 'Missing Poster',
+    code: '96-08-BS',
     revealed: false,
-  },
-  {
-    type: `text`,
-    content: LETTER_FROM_FAMILY,
-    code: '96-12-ZD',
-    revealed: false,
-    title: "Letter from Bryan's family",
   },
   {
     type: `text`,
@@ -86,7 +68,7 @@ const initialEvidences = [
   {
     type: `text`,
     content: NEW_LEAD,
-    code: '00-05-ZD',
+    code: '00-05-JS',
     revealed: true,
     title: 'New lead notice',
   },
@@ -104,7 +86,7 @@ const initialEvidences = [
   },
   {
     type: `text`,
-    content: 'Peaked at Heaven secret from Xu.',
+    content: 'Heaven secret from Xu.',
     code: 'groupleader-004-003',
     revealed: false,
   },
