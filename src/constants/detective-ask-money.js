@@ -23,3 +23,12 @@ You can find my previous letter by searching my name. As mentioned there, if you
 Respectfully,
 Detective Zhang Delong (David)
 `;
+
+export const HOUSE_CHURCH_INTRO = `
+Excerpt from Overseas Missonary Fellowship 1995 Newsletter:
+
+Beijing house churches were small, unregistered Christian communities that gathered in private homes, deliberately rejecting government registration to preserve their spiritual independence from state control. 
+The trauma of the 1989 Tiananmen Square crackdown proved a turning point, as disillusionment with the government spread, many Chinese citizens turned to faith for meaning and moral grounding. 
+Through the 1990s, the movement expanded rapidly, driven by waves of urbanization that brought new populations into cities. 
+Students and intellectuals began joining in growing numbers, marking a notable intellectual shift that transformed these once purely grassroots congregations into a broader, more educated spiritual community.
+`;
