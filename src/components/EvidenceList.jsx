@@ -1,13 +1,19 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+  evidenceContentMap,
+  useEvidenceStore,
+} from '../store/useEvidenceStore';
 
 export default function EvidenceList({ evidences }) {
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [fullViewEvidence, setFullViewEvidence] = useState(null);
+  const markAsRead = useEvidenceStore(state => state.markAsRead);
 
-  const toggleItem = index => {
+  const toggleItem = (index, title) => {
     setExpandedIndex(prev => (prev === index ? null : index));
+    markAsRead(title);
   };
 
   const getTextPreview = (text, wordLimit = 50) => {
@@ -25,9 +31,15 @@ export default function EvidenceList({ evidences }) {
     setFullViewEvidence(null);
   };
 
-  const sortedEvidences = [...evidences].sort((a, b) => {
-    return a.date.localeCompare(b.date);
-  });
+  // Merge metadata with content from the in-memory map
+  const sortedEvidences = [...evidences]
+    .map(evidence => ({
+      ...evidence,
+      content: evidenceContentMap[evidence.title],
+    }))
+    .sort((a, b) => {
+      return a.date.localeCompare(b.date);
+    });
 
   return (
     <div className="overflow-auto">
@@ -80,10 +92,19 @@ export default function EvidenceList({ evidences }) {
             <div
               key={`${evidence.code}-${index}`}
               className="evidence-item mb-4 border-hand-drawn cursor-pointer"
-              onClick={() => toggleItem(index)}
+              onClick={() => toggleItem(index, evidence.title)}
             >
               <div className="flex items-center justify-between font-bold px-1">
-                <span>{evidence.title}</span>
+                <div className="flex items-center gap-2">
+                  {!evidence.isRead && (
+                    <img
+                      src="src/assets/ink.png"
+                      alt="unread"
+                      className="w-8"
+                    />
+                  )}
+                  <span>{evidence.title}</span>
+                </div>
                 <span className="text-xl">{isExpanded ? '−' : '+'}</span>
               </div>
               <AnimatePresence>

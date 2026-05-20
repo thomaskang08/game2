@@ -4,7 +4,7 @@ import { useSceneStore } from '../store/useSceneStore';
 import TextReveal from '../components/TextReveal';
 
 const lines = [
-  'In 1996, English teacher Bryan Stenburg was reported missing.',
+  'In 2002, English teacher Bryan Stenburg was reported missing.',
   'His last known location was Beijing Yong Xing Unit 3, 667 Hao.',
   'Four years later, an anonymous lead reopened the cold case.',
   'The location was identified in the lead as,',

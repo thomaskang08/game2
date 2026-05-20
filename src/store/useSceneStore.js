@@ -1,11 +1,24 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
-export const useSceneStore = create(set => ({
-  stage: 'game',
-  cutscene: 'intro',
-  setStage: stage => set({ stage }),
+export const useSceneStore = create(
+  persist(
+    set => ({
+      stage: 'cutscene',
+      cutscene: 'intro',
+      setStage: stage => set({ stage }),
 
-  cutsceneDone: () => {
-    set({ stage: 'game' });
-  },
-}));
+      cutsceneDone: () => {
+        set({ stage: 'game' });
+      },
+      resetStore: () =>
+        set({
+          stage: 'cutscene',
+          cutscene: 'intro',
+        }),
+    }),
+    {
+      name: 'scene-storage',
+    }
+  )
+);

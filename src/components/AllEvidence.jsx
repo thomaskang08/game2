@@ -2,10 +2,8 @@ import { useEvidenceStore } from '../store/useEvidenceStore';
 import EvidenceList from './EvidenceList';
 
 function AllEvidence() {
-  const getRevealedEvidences = useEvidenceStore(
-    state => state.getRevealedEvidences
-  );
-  const revealedEvidences = getRevealedEvidences();
+  const evidences = useEvidenceStore(state => state.evidences);
+  const revealedEvidences = evidences.filter(evidence => evidence.revealed);
 
   return (
     <div className="p-4">

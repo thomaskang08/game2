@@ -10,9 +10,9 @@ import useNotificationStore from '../store/useNotificationStore';
 import useSidebarStore from '../store/useSidebarStore';
 
 const GamePlay = () => {
-  const gameStage = useGameStore(state => state.gameStage);
+  const { gameStage, setGameStage } = useGameStore();
   const persons = usePersonStore(state => state.persons);
-  const [disabled, setDisabled] = useState(true);
+  const [disabled, setDisabled] = useState(gameStage === 'intro');
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
   const [showPaper, setShowPaper] = useState(false);
   const transformRef = useRef(null);
@@ -38,6 +38,9 @@ const GamePlay = () => {
     .map(([id, person]) => ({ id, ...person }));
 
   useEffect(() => {
+    if (gameStage !== 'intro' || !gameStage) {
+      return;
+    }
     const timer = setTimeout(() => {
       if (transformRef.current) {
         const element = document.getElementById('header');
@@ -46,15 +49,15 @@ const GamePlay = () => {
           zoomToElement('header', 0, 5000);
 
           // Slide paper in after zoom completes
-          // setTimeout(() => {
-          //   setShowPaper(true);
-          // }, 5000);
+          setTimeout(() => {
+            setShowPaper(true);
+          }, 5000);
         }
       }
     }, 200);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [gameStage]);
 
   const handlePaperClick = () => {
     setIsPaperExpanded(true);
@@ -72,9 +75,10 @@ const GamePlay = () => {
       zoomToElement('groupleader-004', 1, 2000);
     }
 
+    setGameStage('1');
     setTimeout(() => {
       notify("Task 1. Verify victim's birth year and joining date.", 0);
-    }, 3000);
+    }, 2500);
     setTimeout(() => {
       setSidebarVisible(true);
       setDisabled(false);
@@ -84,14 +88,17 @@ const GamePlay = () => {
   return (
     <motion.div
       className="h-screen w-screen bg-amber-200 overflow-hidden font-newspaper relative p-2 pr-[500px]"
-      initial={{ opacity: 0 }}
+      initial={{ opacity: gameStage === 'intro' ? 0 : 1 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 5, ease: 'easeInOut' }}
+      transition={{
+        duration: gameStage === 'intro' ? 5 : 0,
+        ease: 'easeInOut',
+      }}
     >
       <TransformWrapper
         ref={transformRef}
-        initialScale={0.3}
-        minScale={0.3}
+        initialScale={0.2}
+        minScale={0.2}
         maxScale={2}
         centerOnInit={true}
         centerZoomedOut={true}
@@ -240,7 +247,7 @@ const GamePlay = () => {
               </PositionRow>
 
               {/* Volunteers Section */}
-              {gameStage !== 'game' && (
+              {gameStage === '4' && (
                 <PositionRow title="义工" titleEn="Volunteer" small>
                   <div className="grid grid-cols-12 gap-12 p-4">
                     {volunteers.map(volunteer => {
@@ -257,7 +264,7 @@ const GamePlay = () => {
               )}
 
               {/* Congregation Section */}
-              {gameStage !== 'game' && (
+              {gameStage === '4' && (
                 <PositionRow title="会众" titleEn="Congregation" small>
                   <div className="flex gap-10 p-4">
                     {congregation.map(member => {

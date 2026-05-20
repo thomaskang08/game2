@@ -15,10 +15,16 @@ const Notification = ({ message, duration = 3000, onClose }) => {
       initial={{ opacity: 0, y: 50, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      className={`px-4 py-3 border-hand-drawn font-chinese bg-amber-300 cursor-pointer`}
-      onClick={onClose}
+      className={`px-4 py-3 pr-10 border-hand-drawn font-chinese bg-amber-300 relative`}
     >
       {message}
+      <button
+        onClick={onClose}
+        className="absolute top-1/2 -translate-y-1/2 right-1 w-6 h-6 flex items-center justify-center hover:bg-amber-400 rounded transition-colors"
+        aria-label="Close notification"
+      >
+        ×
+      </button>
     </motion.div>
   );
 };

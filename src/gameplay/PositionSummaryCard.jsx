@@ -4,6 +4,24 @@ import { getTitleFromId } from '../store/usePersonStore';
 import usePersonStore from '../store/usePersonStore';
 import useNotificationStore from '../store/useNotificationStore';
 
+const getChineseZodiac = year => {
+  const animals = [
+    'Rat',
+    'Ox',
+    'Tiger',
+    'Rabbit',
+    'Dragon',
+    'Snake',
+    'Horse',
+    'Goat',
+    'Monkey',
+    'Rooster',
+    'Dog',
+    'Pig',
+  ];
+  return animals[(year - 4) % 12];
+};
+
 const PositionSummaryCard = ({ person, id, disabled = false }) => {
   const {
     photo,
@@ -28,8 +46,8 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
 
-  const years = Array.from({ length: 80 }, (_, i) => 1990 - i);
-  const joinYears = Array.from({ length: 30 }, (_, i) => 2000 - i);
+  const years = Array.from({ length: 80 }, (_, i) => 1995 - i);
+  const joinYears = Array.from({ length: 30 }, (_, i) => 2006 - i);
 
   const handleSubmit = (birth, join, month) => {
     const isCorrect = guessDate(person.id, {
@@ -39,7 +57,7 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
     });
 
     if (isCorrect) {
-      notify(`${person.nameEn} unlocked.`, 5000);
+      notify(`${person.nameEn} dates found.`, 5000);
     }
   };
 
@@ -68,7 +86,7 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
   return (
     <div
       id={id}
-      className={`w-[450px] min-w-[450px] h-[640px] min-h-[640px] bg-amber-200`}
+      className={`w-[570px] min-w-[450px] h-[650px] min-h-[640px] bg-amber-200`}
     >
       <div className="flex flex-col h-full">
         {photo && (
@@ -132,7 +150,7 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
                         <option value="">?</option>
                         {joinYears.map(year => (
                           <option key={year} value={year}>
-                            {year}
+                            {year} ({getChineseZodiac(year)})
                           </option>
                         ))}
                       </select>
@@ -181,7 +199,7 @@ const PositionSummaryCard = ({ person, id, disabled = false }) => {
                         <option value="">?</option>
                         {years.map(year => (
                           <option key={year} value={year}>
-                            {year}
+                            {year} ({getChineseZodiac(year)})
                           </option>
                         ))}
                       </select>

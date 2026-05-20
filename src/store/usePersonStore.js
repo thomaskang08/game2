@@ -144,14 +144,14 @@ const INITIAL_PERSONS = {
   },
   'groupleader-004': {
     name: '包老外',
-    nameEn: 'Bryan',
+    nameEn: 'Bao Laowai',
     photo: bryanImage,
     details: '英文角',
     detailsEn: 'English Corner',
     isLocked: false,
     birthYear: 1973,
-    joinYear: 1995,
-    joinMonth: 8,
+    joinYear: 2001,
+    joinMonth: 11,
   },
   'groupleader-005': {
     name: '保罗',

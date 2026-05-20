@@ -1,9 +1,6 @@
 import { motion } from 'framer-motion';
 import paperTexture from '../assets/white-sheet-folded-paper-texture.jpg';
-import {
-  ANONYMOUS_LETTER,
-  ANONYMOUS_LETTER_ENGLISH,
-} from '../constants/anonymous-letter';
+import { ANONYMOUS_LETTER, ANONYMOUS_LETTER_ENGLISH } from '../constants/intro';
 
 const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
   return (

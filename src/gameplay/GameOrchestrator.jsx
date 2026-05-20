@@ -4,37 +4,11 @@ import churchGather from '../assets/church_gather.png';
 import { useSceneStore } from '../store/useSceneStore';
 import GamePlay from './GamePlay';
 import NotificationContainer from '../components/Notification';
-import usePersonStore from '../store/usePersonStore';
 import Sidebar from '../components/Sidebar';
-import { useEvidenceStore } from '../store/useEvidenceStore';
 
 function GameOrchestrator() {
-  const { gameStage, setGameStage } = useGameStore();
+  const { gameStage } = useGameStore();
   const { setStage } = useSceneStore();
-  const resetPerson = usePersonStore(state => state.resetStore);
-  const resetEvidences = useEvidenceStore(state => state.resetEvidences);
-
-  const handleReset = () => {
-    resetPerson();
-    resetEvidences();
-  };
-
-  if (gameStage === 'game') {
-    return (
-      <div className="relative w-screen h-screen overflow-hidden">
-        <GamePlay />
-        <NotificationContainer />
-        <button
-          onClick={handleReset}
-          className="absolute bottom-4 left-4 px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 transition-colors text-sm font-semibold z-50"
-        >
-          Reset
-        </button>
-        <Sidebar />
-      </div>
-    );
-  }
-
   if (gameStage === 'menu') {
     return (
       <motion.div
@@ -62,8 +36,7 @@ function GameOrchestrator() {
         </div>
         <button
           onClick={() => {
-            setStage('cutscene');
-            setGameStage('game');
+            setStage('game');
           }}
           className="fixed z-10 bottom-8 absolute px-8 py-4 border border-yellow-500 text-yellow-500 text-xl font-bold rounded hover:bg-red-800 transition-colors"
         >
@@ -73,7 +46,14 @@ function GameOrchestrator() {
     );
   }
 
-  return null;
+  return (
+    <div className="relative w-screen h-screen overflow-hidden">
+      <GamePlay />
+      <NotificationContainer />
+
+      <Sidebar />
+    </div>
+  );
 }
 
 export default GameOrchestrator;
