@@ -58,7 +58,12 @@ import {
   DIVORCE_LADY_STATEMENT,
 } from '../constants/side';
 
-// In-memory content map (not persisted)
+// ox-demons and snake spirit: photo with text
+// Yong Xing Community Laboratory Middle School: Affiliation of BTE University. Part of the plan for middle school and elementary, however no elementary due to budget.
+// midwestern: prof li diploma
+// Brother Bao: known as Bao laowai / bryan stenburg
+// Yong Xing Unit 3, 667 hao: now is identified as Eternal joy house church
+
 export const evidenceContentMap = {
   'Newspaper Ad': `src/assets/newspaper_ad.png`,
   'Rejection Letter': REJECTION_LETTER,
@@ -123,6 +128,14 @@ const initialEvidences = [
   },
   {
     type: `text`,
+    keywords: ['delong', 'david'],
+    content: ASK_MONEY_LETTER,
+    date: '2003-01',
+    revealed: false,
+    title: 'Detective Letter',
+  },
+  {
+    type: `text`,
     date: '2006-05',
     revealed: true,
     title: 'New lead notice',
@@ -161,14 +174,6 @@ const initialEvidences = [
     isRead: false,
   },
   {
-    type: 'text',
-    keywords: ['18273969238'],
-    date: '2001-11',
-    revealed: false,
-    title: 'Letter to Family',
-    isRead: false,
-  },
-  {
     type: `image`,
     keywords: ['bryanstenburg'],
     title: 'Missing Poster',
@@ -179,18 +184,10 @@ const initialEvidences = [
   // Church Intro
   {
     type: `text`,
-    date: '2002-12',
+    date: '2001-12',
     keywords: ['housechurch'],
     revealed: false,
     title: 'House church intro',
-    isRead: false,
-  },
-  {
-    type: `text`,
-    date: '2002-12',
-    keywords: ['eternaljoyelementary'],
-    revealed: false,
-    title: 'Eternal Joy church intro',
     isRead: false,
   },
   {
@@ -204,7 +201,7 @@ const initialEvidences = [
   {
     type: `text`,
     date: '2002-12',
-    keywords: ['baolaowai, principallang'],
+    keywords: ['baolaowai', 'principallang'],
     revealed: false,
     title: 'Translation Note',
     isRead: false,
@@ -233,7 +230,7 @@ const initialEvidences = [
   // GCG
   {
     type: `text`,
-    keywords: ['liuyueyun'],
+    keywords: ['liuyueyun', '18273969238'],
     title: 'Stop the rumor',
     date: '2003-02',
     revealed: false,
@@ -361,8 +358,8 @@ const initialEvidences = [
   },
   {
     type: 'text',
-    keywords: ['johnson', 'professorli', 'sanfrancisco'],
-    date: '1996-03',
+    keywords: ['grantavenuechinatown', 'liyingqiang'],
+    date: '2001-01',
     title: 'Letter from Johnson',
     revealed: false,
     isRead: false,
@@ -417,16 +414,16 @@ const initialEvidences = [
   },
   {
     type: 'text',
-    keywords: ['zheyu', 'guitar', 'zhenjiu', 'professorli'],
-    date: '1996-08',
+    keywords: ['zheyu'],
+    date: '2002-09',
     title: 'Interview Notes - Brother Zheyu (Part 1)',
     revealed: false,
     isRead: false,
   },
   {
     type: 'text',
-    keywords: ['zheyu', 'renbing', 'massage'],
-    date: '1996-08',
+    keywords: ['zheyu', 'renbing'],
+    date: '2002-10',
     title: 'Interview Notes - Brother Zheyu (Part 2)',
     revealed: false,
     isRead: false,
@@ -434,7 +431,7 @@ const initialEvidences = [
   {
     type: 'text',
     keywords: ['zheyu', 'wuge', 'pastorsdaughter'],
-    date: '2001-10',
+    date: '2002-11',
     title: 'QQ Message - Zheyu to Wu Ge',
     revealed: false,
     isRead: false,
@@ -449,7 +446,7 @@ const initialEvidences = [
   },
   {
     type: 'text',
-    keywords: ['renbing', 'alibi', 'beijing'],
+    keywords: ['renbing'],
     date: '2001-12',
     title: 'Ren Bing Alibi Evidence',
     revealed: false,

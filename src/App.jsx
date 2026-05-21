@@ -2,6 +2,8 @@ import { AnimatePresence } from 'framer-motion';
 import { useSceneStore } from './store/useSceneStore';
 import CutscenePlayer from './cutscene/CutscenePlayer';
 import GameOrchestrator from './gameplay/GameOrchestrator';
+import PopupContainer from './components/PopupContainer';
+
 export default function App() {
   const stage = useSceneStore(s => s.stage);
   // return <MissingPoster />;
@@ -11,6 +13,7 @@ export default function App() {
         {stage === 'cutscene' && <CutscenePlayer key="cutscene" />}
         {stage === 'game' && <GameOrchestrator key="game" />}
       </AnimatePresence>
+      <PopupContainer />
     </div>
   );
 }

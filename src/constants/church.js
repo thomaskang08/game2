@@ -1,4 +1,4 @@
-export const HOUSE_CHURCH_INTRO = `Excerpt from Overseas Missonary Fellowship 1996 January Newsletter:
+export const HOUSE_CHURCH_INTRO = `Excerpt from Overseas Missonary Fellowship 2002 January Newsletter:
 
 Beijing house churches were unregistered Christian communities that gathered in private homes, deliberately rejecting government registration to preserve their spiritual independence from state control. 
 

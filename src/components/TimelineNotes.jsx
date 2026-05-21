@@ -37,10 +37,16 @@ function TimelineNotes() {
         </button>
       </div>
       {/* Tab Content */}
-      <div className="flex-1 overflow-auto">
-        {activeTab === 'evidence' && <AllEvidence />}
-        {activeTab === 'search' && <SearchEvidence />}
-        {activeTab === 'settings' && <Settings />}
+      <div className="flex-1 overflow-auto relative">
+        <div className={activeTab === 'evidence' ? '' : 'hidden'}>
+          <AllEvidence />
+        </div>
+        <div className={activeTab === 'search' ? '' : 'hidden'}>
+          <SearchEvidence />
+        </div>
+        <div className={activeTab === 'settings' ? '' : 'hidden'}>
+          <Settings />
+        </div>
       </div>
     </div>
   );

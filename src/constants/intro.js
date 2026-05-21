@@ -21,6 +21,8 @@ Both the killer and the killed are born in the year of the ox, and both joined i
 You foreigners would not understand this. But now that I have said it, you will.
 
 This is called, Ox-demons and snake-spirits!
+
+Brother of Eternal Joy House Church
 `;
 
 export const ASK_MONEY_LETTER = `

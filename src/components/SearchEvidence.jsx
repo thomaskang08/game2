@@ -1,23 +1,31 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import EvidenceList from './EvidenceList';
 
 function SearchEvidence() {
   const [keyword, setKeyword] = useState('');
-  const [searchResults, setSearchResults] = useState([]);
+  const [searchResultTitles, setSearchResultTitles] = useState([]);
   const revealEvidence = useEvidenceStore(state => state.revealEvidence);
+  const evidences = useEvidenceStore(state => state.evidences);
 
   const handleSearch = value => {
     setKeyword(value);
 
     if (value.trim()) {
       const results = revealEvidence(value);
-      setSearchResults(results);
+      setSearchResultTitles(results.map(r => r.title));
     } else {
-      setSearchResults([]);
+      setSearchResultTitles([]);
     }
   };
+
+  // Get the latest evidence data from store based on search result titles
+  const searchResults = useMemo(() => {
+    return evidences.filter(evidence =>
+      searchResultTitles.includes(evidence.title)
+    );
+  }, [evidences, searchResultTitles]);
 
   return (
     <div className="mb-6 px-3">
