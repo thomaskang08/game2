@@ -65,7 +65,7 @@ const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
                 </div>
                 <div className="w-1/2 p-8">
                   <div className="whitespace-pre-wrap text-gray-800 text-sm font-newspaper">
-                    {ANONYMOUS_LETTER_ENGLISH}
+                    {ANONYMOUS_LETTER_ENGLISH.content}
                   </div>
                 </div>
               </div>

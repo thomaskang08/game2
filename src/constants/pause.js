@@ -1,4 +1,11 @@
-export const INTERNAL_NOTICE_PAUSE = `Beijing Eternal Joy Fellowship
+export const INTERNAL_NOTICE_PAUSE = {
+  type: 'text',
+  keywords: ['tongzhou', 'servingbrothers', 'shepherdnames'],
+  date: '1989-08',
+  title: 'Internal Notice - Fellowship Pause',
+  revealed: false,
+  isRead: false,
+  content: `Beijing Eternal Joy Fellowship
 Internal Notice – For Trusted Members Only
 
 Dear Brothers and Sisters,
@@ -21,9 +28,17 @@ We ask everyone to remain calm and prayerful. These measures are temporary and i
 
 In Christ,
 The Serving Brothers
-Beijing Everlasting Prosperity Fellowship`;
+Beijing Everlasting Prosperity Fellowship`,
+};
 
-export const FELLOWSHIP_SURVEY = `Beijing Eternal Joy Fellowship
+export const FELLOWSHIP_SURVEY = {
+  type: 'text',
+  keywords: ['lostsheepsurvey', 'fellowship'],
+  date: '1993-09',
+  title: 'Fellowship Survey - Autumn 1993',
+  revealed: false,
+  isRead: false,
+  content: `Beijing Eternal Joy Fellowship
 Autumn 1993
 
 Dear Brother/Sister,
@@ -55,21 +70,37 @@ We continue to pray that the Lord will guide and strengthen you.
 
 In Christ,
 The Serving Brothers
-Beijing Eternal Joy Fellowship`;
+Beijing Eternal Joy Fellowship`,
+};
 
-export const HANDWRITTEN_NOTE = `Handwritten Note Found Attached to Membership Survey
+export const HANDWRITTEN_NOTE = {
+  type: 'text',
+  keywords: ['stephen', 'shepherdnames', 'brotherlang'],
+  date: '1993-09',
+  title: 'Handwritten Note - Shepherd Names',
+  revealed: false,
+  isRead: false,
+  content: `Handwritten Note Found Attached to Membership Survey
 
 Brother Lang,
 
-Do we still need to use the shepherd names?
+Do we still need to use shepherd names?
 
 The situation is not what it was three years ago. Most people are using their real names again, and to newer members it feels strange when we continue referring to one another by code names.
 
 I understand the caution, but perhaps it is time to consider whether these practices are still necessary.
 
-— Stephen`;
+— Stephen`,
+};
 
-export const HONG_KONG_LETTER = `Dear Brother Lang,
+export const HONG_KONG_LETTER = {
+  type: 'text',
+  keywords: ['davidwong', 'hongkong', 'brotherlang'],
+  date: '1993-11',
+  title: 'Letter from Hong Kong',
+  revealed: false,
+  isRead: false,
+  content: `Dear Brother Lang,
 
 Greetings from Hong Kong.
 
@@ -84,22 +115,24 @@ Please convey our greetings to the saints in Beijing. We continue to pray that t
 In Christ,
 David Wong
 Overseas Correspondence Office
-Hong Kong`;
+Hong Kong`,
+};
 
-export const POLICY_MEMO = `Policy Memorandum: Use of Real Names
+export const POLICY_MEMO = {
+  type: 'text',
+  keywords: ['chartofservants'],
+  date: '2001-10',
+  title: 'Policy Memo - Real Names',
+  revealed: false,
+  isRead: false,
+  content: `Policy Memorandum: Use of Real Names
 
-Effective immediately, the serving brothers have agreed that real names may be listed on the internal church organization chart for administrative purposes.
+The serving brothers have agreed that real names may be listed on the internal church organization chart (Chart of Servants) for administrative purposes.
 
 However, all other existing precautions remain in place:
 
-- Correspondence should continue to use shepherd names or initials.
-- Members are asked not to use full names in written letters.
+- All correspondence should use shepherd names when referring to individuals, or be kept anonymous where appropriate.
 - In ordinary conversation, especially in public places, members should avoid referring to one another by real names.
-- Contact lists and prayer records should remain coded where possible.
 
-This adjustment is intended to simplify internal administration while preserving the discretion that has protected the fellowship in previous years.
-
-Please direct any questions to the serving brothers.
-
-Beijing Eternal Joy Fellowship
-1993`;
+Before selecting a name, please confirm that it has not already been assigned to another member.`,
+};

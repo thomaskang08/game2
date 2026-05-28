@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  evidenceContentMap,
-  useEvidenceStore,
-} from '../store/useEvidenceStore';
+import { useEvidenceStore } from '../store/useEvidenceStore';
 
 export default function EvidenceList({ evidences }) {
   const [expandedIndex, setExpandedIndex] = useState(null);
@@ -31,15 +28,10 @@ export default function EvidenceList({ evidences }) {
     setFullViewEvidence(null);
   };
 
-  // Merge metadata with content from the in-memory map
-  const sortedEvidences = [...evidences]
-    .map(evidence => ({
-      ...evidence,
-      content: evidenceContentMap[evidence.title],
-    }))
-    .sort((a, b) => {
-      return a.date.localeCompare(b.date);
-    });
+  // Sort evidences by date
+  const sortedEvidences = [...evidences].sort((a, b) => {
+    return a.date.localeCompare(b.date);
+  });
 
   return (
     <div className="overflow-auto">

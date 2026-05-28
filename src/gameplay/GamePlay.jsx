@@ -77,12 +77,12 @@ const GamePlay = () => {
 
     setGameStage('1');
     setTimeout(() => {
-      notify("Task 1. Verify victim's birth year and joining date.", 0);
+      notify('Task: Uncover all birth years and joining dates.', 0);
     }, 2500);
     setTimeout(() => {
       setSidebarVisible(true);
       setDisabled(false);
-    }, 5000);
+    }, 3000);
   };
 
   return (
