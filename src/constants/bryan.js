@@ -45,27 +45,19 @@ export const MOM_LETTER = {
   title: 'Letter to Family',
   isRead: false,
   content: `
+Jonathan,
+
 Happy Thanksgiving! Or honestly, by the time this reaches you, it might already be Christmas.
 
-I wanted to write because things have truly clicked for me here in China. I'm legit now, man. I got my contract renewed, and I just joined the local church. I'm already the leading the English Corner group now. People here respect me.
+I wanted to write because things have truly clicked for me here in China. I'm legit now, man. I got my contract renewed, and I just joined the local church. I'm also now leading the English Corner group now. People here respect me.
 
-Thinking about it, I might not even miss home this Christmas, I'd think you're crazy if you tell me this last year. But here I am.
+Thinking about it, I might not even miss home this Christmas. If you told me that last year, I would’ve thought you were crazy.
 
 I told you this would work out, everything in the past can be forgotten. I'm doing great here, and I hope you are too.
 
 Love,
 
 Bryan`,
-};
-
-export const NEWSPAPER_AD = {
-  type: 'image',
-  keywords: ['85124491'],
-  date: '2000-01',
-  title: 'Newspaper Ad',
-  revealed: false,
-  isRead: false,
-  content: 'src/assets/newspaper_ad.png',
 };
 
 export const DIPLOMA = {
@@ -86,4 +78,19 @@ export const MISSING_POSTER = {
   revealed: false,
   isRead: false,
   content: 'src/assets/missing_poster.png',
+};
+
+export const UNIT_3667 = {
+  type: 'text',
+  keywords: ['unit3667'],
+  title: 'Feng Shui 3667',
+  date: '2002-02',
+  revealed: false,
+  isRead: false,
+  content: `Praise the Lord! The new meeting place is now ready for gatherings. Going forward, please join us at Unit 3, 667 Hao.
+
+This is a much larger space, and with the number 667, what a blessing!
+
+Our first event in the new location will be a New Member Welcome gathering, where we will warmly welcome two new members into our community.
+`,
 };

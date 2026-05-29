@@ -7,18 +7,13 @@ import {
   OXSNAKE,
 } from '../constants/intro';
 import {
-  NEWSPAPER_AD,
   DIPLOMA,
   MISSING_POSTER,
   MOM_LETTER,
   REJECTION_LETTER,
   MIDDLE_SCHOOL,
 } from '../constants/bryan';
-import {
-  ELEMENTARY_SCHOOL_INTRO,
-  HOUSE_CHURCH_INTRO,
-  CHURCH_TERMINOLOGY,
-} from '../constants/church';
+import { HOUSE_CHURCH_INTRO, CHURCH_TERMINOLOGY } from '../constants/church';
 import {
   ANNONYMOUS_REFLECTION,
   DOCTOR_Z,
@@ -81,13 +76,11 @@ const initialEvidences = [
   OXSNAKE,
   DETECTIVE_LETTER,
   NEW_LEAD,
-  NEWSPAPER_AD,
   REJECTION_LETTER,
   DIPLOMA,
   MOM_LETTER,
   MISSING_POSTER,
   HOUSE_CHURCH_INTRO,
-  ELEMENTARY_SCHOOL_INTRO,
   TRANSLATION_NOTE,
   STOP_RUMOR,
   INTERVIEW_TRANSCRIPT_ESTHER,

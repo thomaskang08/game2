@@ -1,18 +1,3 @@
-export const UNIT_3667 = {
-  type: 'text',
-  keywords: ['unit3667'],
-  title: 'Feng Shui 3667',
-  date: '2002-02',
-  revealed: false,
-  isRead: false,
-  content: `Praise the Lord! The new place is ready for gathering. Moving forward, please join us at Unit 3, 667 Hao.
-
-It is a much bigger space, and the numbers are incredibly good luck. It truly feels like a blessed environment for our community to grow.
-
-For any inquiries on how to finding unit 3, please contact the Deacon of Visitation (Esther).
-`,
-};
-
 export const STOP_RUMOR = {
   type: 'text',
   keywords: ['deaconofvisitation'],
