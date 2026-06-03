@@ -19,15 +19,12 @@ import {
   DOCTOR_Z,
   INTERVIEW_LUKE,
   INTERVIEW_TRANSCRIPT_ESTHER,
-  LUKE_BAO,
   LUKE_TO_DOCTOR,
   PETER_REFLECTION,
-  STOP_RUMOR,
   ZODIAC_COMPLAINT,
 } from '../constants/gcg';
 import {
   WELCOME_LETTER_PROF_LI,
-  CONCERNED_ZHENJIU_LETTER,
   DIPLOMA_REQUEST,
   BRIDGE_OF_GRACE_ANNOUNCEMENT,
   HANNAH_INTERVIEW,
@@ -45,7 +42,6 @@ import {
   POLICY_MEMO,
 } from '../constants/pause';
 import {
-  INTERVIEW_WU_GE,
   INTERVIEW_ZHEYU_PART1,
   INTERVIEW_ZHEYU_PART2,
   QQ_ZHEYU_TO_WU,
@@ -60,6 +56,18 @@ import {
   QIAO_SHIFU_NOTES,
   DIVORCE_LADY_STATEMENT,
 } from '../constants/side';
+import {
+  QIAO_INTERVIEW,
+  NEWS_STAND,
+  MOM_DEMENTIA,
+  MESSAGE_FROM_ISAAC_TO_EUS,
+  ISAAC,
+} from '../constants/qiao';
+import {
+  ZHENJIU_EVENT_POSTER,
+  PETER_LETER,
+  SHARE_YOUR_ACCUSATION,
+} from '../constants/zheyu';
 
 // ox-demons and snake spirit: photo with text
 // Yong Xing Community Laboratory Middle School: Affiliation of BTE University. Part of the plan for middle school and elementary, however no elementary due to budget.
@@ -82,17 +90,14 @@ const initialEvidences = [
   MISSING_POSTER,
   HOUSE_CHURCH_INTRO,
   TRANSLATION_NOTE,
-  STOP_RUMOR,
   INTERVIEW_TRANSCRIPT_ESTHER,
   PETER_REFLECTION,
   ANNONYMOUS_REFLECTION,
   INTERVIEW_LUKE,
   DOCTOR_Z,
-  LUKE_BAO,
   LUKE_TO_DOCTOR,
   ZODIAC_COMPLAINT,
   WELCOME_LETTER_PROF_LI,
-  CONCERNED_ZHENJIU_LETTER,
   DIPLOMA_REQUEST,
   BRIDGE_OF_GRACE_ANNOUNCEMENT,
   HANNAH_INTERVIEW,
@@ -105,7 +110,6 @@ const initialEvidences = [
   HANDWRITTEN_NOTE,
   HONG_KONG_LETTER,
   POLICY_MEMO,
-  INTERVIEW_WU_GE,
   INTERVIEW_ZHEYU_PART1,
   INTERVIEW_ZHEYU_PART2,
   QQ_ZHEYU_TO_WU,
@@ -119,6 +123,14 @@ const initialEvidences = [
   RESTAURANT_OWNER_NOTES,
   QIAO_SHIFU_NOTES,
   DIVORCE_LADY_STATEMENT,
+  QIAO_INTERVIEW,
+  NEWS_STAND,
+  MOM_DEMENTIA,
+  MESSAGE_FROM_ISAAC_TO_EUS,
+  ISAAC,
+  ZHENJIU_EVENT_POSTER,
+  PETER_LETER,
+  SHARE_YOUR_ACCUSATION,
 ];
 
 export const useEvidenceStore = create(

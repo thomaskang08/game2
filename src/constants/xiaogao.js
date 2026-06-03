@@ -70,3 +70,32 @@ export const RESTAURANT_OWNER_INTERVIEW = {
 He also described the church environment as heavily mixed with business activity and said such transactions are completely normal. As an example, he pointed to a church-organized “Zhenjiu event” involving significant spending and transactions, noting that even the welcome desk kid earned some money during the event.
 `,
 };
+
+export const INTERVIEW_WU_GE = {
+  type: 'text',
+  keywords: ['wuge'],
+  date: '1996-06',
+  title: 'Interview Notes - Brother Wu Ge',
+  revealed: false,
+  isRead: false,
+  content: `Interview Notes – Brother Wu Ge
+Recorded Summer 1996
+
+Brother Wu Ge, a longtime church member who assists with janitorial duties and odd jobs, was interviewed near the university west gate, where he also sells lamb skewers in the evenings.
+
+Wu said he often saw members of both the "Glory China Group" and the foreigner fellowship walking past his cart. "They used to ignore me," he said. "Then one day they took a photo of me. I was happy. After that they said I was doing 'God's work.' I still don't know if they were serious or making fun of me."
+
+He added, "They don't care about people like us who never had much education."
+
+When asked about the rumors surrounding Bryan, Wu replied, "For all I know, it has something to do with love. It is always that."
+
+Wu then repeated several stories circulating among church members. According to him, Bryan was linked to at least three women:
+
+- The pastor's daughter, who had previously been seen with Brother Zheyu
+- Sister Mei, a church member who works at a massage clinic
+- A female colleague from the university
+
+Wu also speculated that one of the elders, known for his strong interest in Chinese zodiac compatibility, "might have something to do with all this."
+
+He concluded, "That is enough to get you killed."`,
+};

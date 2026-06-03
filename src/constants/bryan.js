@@ -15,8 +15,6 @@ Basic accommodation and teaching support will be provided within the Yong Xing c
 
 If you are interested, please note that the school year begins in September. A prompt response would be appreciated, as travel arrangements should be made in order to arrive by August 15.
 
-Please address the return letter to Professor Li.
-
 Sincerely,
 Admissions Office
 Beijing Telecommunications and English University
@@ -62,7 +60,7 @@ Bryan`,
 
 export const DIPLOMA = {
   type: 'image',
-  keywords: ['midwestern'],
+  keywords: ['midwesterninternationaluniversity'],
   date: '2000-03',
   title: 'Bryan Diploma',
   revealed: false,

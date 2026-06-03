@@ -72,5 +72,9 @@ export const OXSNAKE = {
 
 laowai: a colloquial Chinese slang term for "foreigner" or "outsider"
   
-Cow demons and snake spirits: a Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.`,
+Cow demons and snake spirits: a Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.
+
+Zhenjiu: Chinese term for "acupuncture."
+
+Spring Festival: the most important traditional Chinese holiday, marking the beginning of the lunar new year, occurs in January or February.`,
 };
