@@ -1,0 +1,97 @@
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { useZodiacStore } from '../store/useZodiacStore';
+import zodiac0 from '../assets/zodiacs/0.png';
+import zodiac1 from '../assets/zodiacs/1.png';
+import zodiac2 from '../assets/zodiacs/2.png';
+import zodiac3 from '../assets/zodiacs/3.png';
+import zodiac4 from '../assets/zodiacs/4.png';
+import zodiac5 from '../assets/zodiacs/5.png';
+import zodiac6 from '../assets/zodiacs/6.png';
+import zodiac7 from '../assets/zodiacs/7.png';
+import zodiac8 from '../assets/zodiacs/8.png';
+import zodiac9 from '../assets/zodiacs/9.png';
+import zodiac10 from '../assets/zodiacs/10.png';
+import zodiac11 from '../assets/zodiacs/11.png';
+
+const zodiacImages = [
+  zodiac0,
+  zodiac1,
+  zodiac2,
+  zodiac3,
+  zodiac4,
+  zodiac5,
+  zodiac6,
+  zodiac7,
+  zodiac8,
+  zodiac9,
+  zodiac10,
+  zodiac11,
+];
+
+const zodiacData = [
+  { name: 'Rat', years: [1984, 1996] },
+  { name: 'Ox', years: [1985, 1997] },
+  { name: 'Tiger', years: [1986, 1998] },
+  { name: 'Rabbit', years: [1987, 1999] },
+  { name: 'Dragon', years: [1988, 2000] },
+  { name: 'Snake', years: [1989, 2001] },
+  { name: 'Horse', years: [1990, 2002] },
+  { name: 'Goat', years: [1991] },
+  { name: 'Monkey', years: [1992] },
+  { name: 'Rooster', years: [1993] },
+  { name: 'Dog', years: [1982, 1994] },
+  { name: 'Pig', years: [1983, 1995] },
+];
+
+export default function ZodiacColumn() {
+  const { isVisible } = useZodiacStore();
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+
+  if (!isVisible) return null;
+
+  return (
+    <div className="absolute top-0 left-0 w-[40px] flex flex-col h-screen justify-between py-4 gap-4">
+      {zodiacImages.map((zodiacImg, index) => {
+        const zodiac = zodiacData[index];
+        const showTooltip = hoveredIndex === index;
+
+        return (
+          <div
+            key={index}
+            className="relative flex-1"
+            style={{ minHeight: 0 }}
+            onMouseEnter={() => setHoveredIndex(index)}
+            onMouseLeave={() => setHoveredIndex(null)}
+          >
+            <motion.img
+              src={zodiacImg}
+              alt={`Zodiac ${index}`}
+              className="w-[30px] h-full opacity-50 mx-auto"
+              style={{
+                objectFit: 'contain',
+                filter: 'grayscale(100%)',
+              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{
+                duration: 5,
+              }}
+            />
+            {showTooltip && (
+              <motion.div
+                className="absolute left-[35px] top-0 bg-amber-300 text-black px-2 whitespace-nowrap z-50 font-chinese"
+                initial={{ opacity: 0, x: -5 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div className="font-bold">{zodiac.name}</div>
+                <div className="text-sm">{zodiac.years.join(', ')}</div>
+              </motion.div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

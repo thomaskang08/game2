@@ -6,8 +6,9 @@ import PositionRow from './PositionRow';
 import usePersonStore from '../store/usePersonStore';
 import { useGameStore } from '../store/useGameStore';
 import NewTip from './NewTip';
-import useNotificationStore from '../store/useNotificationStore';
 import useSidebarStore from '../store/useSidebarStore';
+import { useZodiacStore } from '../store/useZodiacStore';
+import { usePopupStore } from '../store/usePopupStore';
 
 const GamePlay = () => {
   const { gameStage, setGameStage } = useGameStore();
@@ -16,8 +17,9 @@ const GamePlay = () => {
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
   const [showPaper, setShowPaper] = useState(false);
   const transformRef = useRef(null);
-  const { notify } = useNotificationStore();
   const { setIsVisible: setSidebarVisible } = useSidebarStore();
+  const { setVisible: setZodiacVisible } = useZodiacStore();
+  const { openPopup } = usePopupStore();
 
   const president = { id: 'pastor-001', ...persons['pastor-001'] };
   const elders = Object.entries(persons)
@@ -72,22 +74,27 @@ const GamePlay = () => {
 
     if (transformRef.current) {
       const { zoomToElement } = transformRef.current;
-      zoomToElement('groupleader-004', 1, 2000);
+      zoomToElement('groupleader-003', 1, 2000);
     }
 
     setGameStage('1');
     setTimeout(() => {
-      notify('Task: Uncover all birth years and joining dates.', 0);
-    }, 2500);
+      openPopup(
+        'message',
+        `The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses, phone numbers, and other relevant clues, to locate matching records.
+`
+      );
+    }, 5000);
     setTimeout(() => {
       setSidebarVisible(true);
+      setZodiacVisible(true);
       setDisabled(false);
     }, 3000);
   };
 
   return (
     <motion.div
-      className="h-screen w-screen bg-amber-200 overflow-hidden font-newspaper relative p-2 pr-[500px]"
+      className="h-screen w-screen bg-amber-200 overflow-hidden font-newspaper relative p-2 pr-[600px] pl-[40px]"
       initial={{ opacity: gameStage === 'intro' ? 0 : 1 }}
       animate={{ opacity: 1 }}
       transition={{
@@ -99,7 +106,7 @@ const GamePlay = () => {
         ref={transformRef}
         initialScale={0.2}
         minScale={0.2}
-        maxScale={2}
+        maxScale={1}
         centerOnInit={true}
         centerZoomedOut={true}
         limitToBounds={true}
@@ -116,11 +123,11 @@ const GamePlay = () => {
       >
         <TransformComponent wrapperClass="!w-full !h-full border-hand-drawn bg-amber-100">
           <div className="p-8 cursor-grab active:cursor-grabbing w-fit h-fit">
-            <div className="relative w-[7500px] max-w-[7500px] text-center">
+            <div className="relative w-[4500px] max-w-[4500px] text-center">
               {/* Header */}
               <div id="header" className="w-fit mx-auto px-20 py-2 relative">
                 {/* Left side - Chinese */}
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16">
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12">
                   <div
                     className="text-black text-xl font-chinese"
                     style={{
@@ -159,7 +166,7 @@ const GamePlay = () => {
                 </div>
 
                 {/* Right side - Chinese */}
-                <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-16">
+                <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12">
                   <div
                     className="text-black text-xl font-chinese"
                     style={{
@@ -201,7 +208,7 @@ const GamePlay = () => {
               </div>
               {/* Elders Row */}
               <PositionRow title="长老" titleEn="Elder">
-                <div className="grid grid-cols-4 gap-[300px]">
+                <div className="grid grid-cols-2 gap-[300px]">
                   {elders.map(elder => {
                     return (
                       <PositionSummaryCard
@@ -216,7 +223,7 @@ const GamePlay = () => {
 
               {/* Deacons Row */}
               <PositionRow title="执事" titleEn="Deacon">
-                <div className="grid grid-cols-5 gap-[300px]">
+                <div className="grid grid-cols-3 gap-[300px]">
                   {deacons.map(deacon => {
                     return (
                       <PositionSummaryCard
@@ -231,7 +238,7 @@ const GamePlay = () => {
 
               {/* Small Group Leaders Row */}
               <PositionRow title="组长" titleEn="Group Leader">
-                <div className="grid grid-cols-10 gap-[250px]">
+                <div className="grid grid-cols-4 gap-[250px]">
                   {smallGroupLeaders.map(leader => {
                     return (
                       <div key={leader.id} className="relative">
@@ -247,21 +254,19 @@ const GamePlay = () => {
               </PositionRow>
 
               {/* Volunteers Section */}
-              {gameStage === '4' && (
-                <PositionRow title="义工" titleEn="Volunteer" small>
-                  <div className="grid grid-cols-12 gap-12 p-4">
-                    {volunteers.map(volunteer => {
-                      return (
-                        <PositionSummaryCard
-                          key={volunteer.id}
-                          person={volunteer}
-                          disabled={disabled}
-                        />
-                      );
-                    })}
-                  </div>
-                </PositionRow>
-              )}
+              <PositionRow title="义工" titleEn="Volunteer" small>
+                <div className="grid grid-cols-5 gap-[250px] p-4">
+                  {volunteers.map(volunteer => {
+                    return (
+                      <PositionSummaryCard
+                        key={volunteer.id}
+                        person={volunteer}
+                        disabled={disabled}
+                      />
+                    );
+                  })}
+                </div>
+              </PositionRow>
 
               {/* Congregation Section */}
               {gameStage === '4' && (

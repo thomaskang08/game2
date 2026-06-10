@@ -10,7 +10,7 @@ function Sidebar() {
       initial={{ x: 320, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 1, ease: [0.4, 0, 0.2, 1] }}
-      className=" absolute top-0 right-0 h-screen w-[500px] flex flex-col flex-shrink-0"
+      className=" absolute top-0 right-0 h-screen w-[600px] flex flex-col flex-shrink-0"
     >
       <AnimatePresence mode="wait">
         {isVisible ? (

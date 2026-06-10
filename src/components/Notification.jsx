@@ -33,7 +33,7 @@ const NotificationContainer = () => {
   const { notifications, removeNotification } = useNotificationStore();
 
   return (
-    <div className="fixed top-2 left-2 z-50 flex flex-col gap-2">
+    <div className="fixed bottom-8 right-4 z-50 flex flex-col gap-2">
       <AnimatePresence>
         {notifications.map(notification => (
           <Notification

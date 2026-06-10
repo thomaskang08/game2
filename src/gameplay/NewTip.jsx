@@ -1,6 +1,9 @@
 import { motion } from 'framer-motion';
 import paperTexture from '../assets/white-sheet-folded-paper-texture.jpg';
-import { ANONYMOUS_LETTER, ANONYMOUS_LETTER_ENGLISH } from '../constants/intro';
+import {
+  ANONYMOUS_LETTER,
+  ANONYMOUS_LETTER_ENGLISH_NO_NOTE,
+} from '../constants/main';
 
 const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
   return (
@@ -65,7 +68,7 @@ const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
                 </div>
                 <div className="w-1/2 p-8">
                   <div className="whitespace-pre-wrap text-gray-800 text-sm font-newspaper">
-                    {ANONYMOUS_LETTER_ENGLISH.content}
+                    {ANONYMOUS_LETTER_ENGLISH_NO_NOTE.content}
                   </div>
                 </div>
               </div>

@@ -30,12 +30,14 @@ function SearchEvidence() {
   return (
     <div className="mb-6 px-3">
       <div className="text-center">
-        <p className="text-sm mb-3">Search files</p>
+        <p className="text-sm mb-3">
+          Search files by name, address, phone number...
+        </p>
         <input
           type="text"
           value={keyword}
           onChange={e => handleSearch(e.target.value)}
-          placeholder="Enter keyword, name, address, phone number..."
+          placeholder="Search by name, address, phone number..."
           className="w-full px-4 py-2 text-center border-hand-drawn focus:outline-none focus:ring-2 focus:ring-amber-400"
         />
       </div>
@@ -49,7 +51,7 @@ function SearchEvidence() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
           >
-            <EvidenceList evidences={searchResults} />
+            <EvidenceList key={keyword} evidences={searchResults} />
           </motion.div>
         )}
       </AnimatePresence>
