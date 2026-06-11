@@ -8,31 +8,26 @@ const ROLE_MAP = {
 };
 
 const EXTRA_INFO_MAP = {
-  'pastor-001': 'Field Note: No longer in Beijing.',
-  'elder-001': 'Extra details about secretarial responsibilities',
-  'elder-002': 'Further information about administrative role',
-  'deacon-001': 'More context on discipleship training programs',
+  'pastor-001': 'Field Note: Known as Principal Lang. No longer in Beijing.',
   'deacon-002':
     'Field note: Zhou Zhe refused to comment. A note was found in his office with just three words, "Share your accusations."',
-  'deacon-003': 'Extra information about Sunday School activities',
-  'groupleader-001': 'More details about Wednesday Bible Study sessions',
-  'groupleader-002': 'Additional context for Unit 2 Bible Study group',
   'groupleader-003': 'Field note: Yong Xing Road Unit 3.',
-  'groupleader-004': 'More details about non-Christian group outreach',
-  'volunteer-001': 'Additional hospitality service information',
-  'volunteer-002': 'Extra details about worship team involvement',
   'volunteer-003':
     'Field note:  Wu Kang was interviewed. Refer to document code WK374 for details.',
-  'volunteer-004': 'Additional hospitality service details',
-  'volunteer-005': 'Extra information about cleaning responsibilities',
+  'groupleader-004':
+    'Field note:  Zhang FengDi only asked me to look into the Zhenjiu Event. No further comments.',
   'volunteer-006':
     'Field note:  Zhao was interviewed. Refer to document code ROS100C for details.',
-  'volunteer-007': 'Additional prayer meeting service information',
-  'volunteer-008': 'Extra context on cleaning duties',
   'volunteer-009':
     'Field note:  Gao Songhao was interviewed. Refer to document code GS7476 for details.',
   'volunteer-010':
     'Field note: Qiao Gang was interviewed. Refer to document code QG7489 for details.',
+  'volunteer-002':
+    'Field note: Cui Yu was interviewed. Refer to document code CY0604 for details.',
+  'volunteer-004':
+    'Field note: Cui Yu was interviewed. Refer to document code CY0604 for details.',
+  'groupleader-002':
+    'Field note: Wang Shuya was interviewed. Refer to document code HN9923 for details.',
 };
 
 const getTitleFromId = id => {

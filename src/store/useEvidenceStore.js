@@ -35,7 +35,6 @@ import {
   HONG_KONG_LETTER,
   POLICY_MEMO,
   INTERVIEW_ZHEYU_PART1,
-  PASTOR_LANG_MARRIAGE_RUMOR,
   DIVORCE_LADY_STATEMENT,
   QIAO_INTERVIEW,
   NEWS_STAND,
@@ -59,6 +58,7 @@ import {
   SERMON_1,
   SERMON_2,
   KURT_TESTIMONY,
+  HANNAH_REFLECTION,
 } from '../constants/main';
 
 // ox-demons and snake spirit: photo with text
@@ -70,6 +70,7 @@ import {
 
 // Import all evidence objects directly
 const initialEvidences = [
+  HANNAH_REFLECTION,
   LUKE_TO_KURT,
   HANNAH_BRIDGE_OF_GRACE,
   PETER_JOIN_RESTAURANT_PHOTO,
@@ -104,7 +105,6 @@ const initialEvidences = [
   HONG_KONG_LETTER,
   POLICY_MEMO,
   INTERVIEW_ZHEYU_PART1,
-  PASTOR_LANG_MARRIAGE_RUMOR,
   DIVORCE_LADY_STATEMENT,
   QIAO_INTERVIEW,
   NEWS_STAND,

@@ -40,6 +40,8 @@ const INITIAL_PERSONS = {
     photo: xuImage,
     details: '文书工作',
     detailsEn: 'Secretary',
+    joinYear: 1990,
+    joinMonth: 5,
   },
   'elder-002': {
     name: '李英强',
@@ -56,6 +58,8 @@ const INITIAL_PERSONS = {
     photo: woman1,
     details: '门徒培训',
     detailsEn: 'Discipleship',
+    joinYear: 1993,
+    joinMonth: 10,
   },
   'deacon-002': {
     name: '周哲',
@@ -66,6 +70,7 @@ const INITIAL_PERSONS = {
     joinYear: 1995,
     joinMonth: 2,
   },
+
   'deacon-003': {
     name: '赵德宏',
     nameEn: 'Zhao Dehong',
@@ -74,13 +79,6 @@ const INITIAL_PERSONS = {
     detailsEn: 'Sunday School',
     joinYear: 1998,
     joinMonth: 11,
-  },
-  'groupleader-001': {
-    name: '任兵',
-    nameEn: 'Ren Bing',
-    photo: man67,
-    details: '周三晚上查经聚会',
-    detailsEn: 'Wednesday Bible Study',
   },
   'groupleader-002': {
     name: '王舒雅',
@@ -91,6 +89,24 @@ const INITIAL_PERSONS = {
     joinYear: 1996,
     joinMonth: 11,
   },
+  'groupleader-004': {
+    name: '张丰迪',
+    nameEn: 'Zhang FengDi',
+    photo: group4,
+    details: '慕道友查经聚会',
+    detailsEn: 'Non-Christian Group',
+    joinYear: 1997,
+    joinMonth: 9,
+  },
+  'groupleader-001': {
+    name: '任兵',
+    nameEn: 'Ren Bing',
+    photo: man67,
+    details: '周三晚上查经聚会',
+    detailsEn: 'Wednesday Bible Study',
+    joinYear: 1998,
+    joinMonth: 10,
+  },
   'groupleader-003': {
     name: '包老外',
     nameEn: 'Bao Laowai',
@@ -100,39 +116,14 @@ const INITIAL_PERSONS = {
     joinYear: 2001,
     joinMonth: 11,
   },
-  'groupleader-004': {
-    name: '张丰迪',
-    nameEn: 'Zhang FengDi',
-    photo: group4,
-    details: '慕道友查经聚会',
-    detailsEn: 'Non-Christian Group',
-    joinYear: 2001,
-    joinMonth: 9,
-  },
   'volunteer-004': {
     name: '刘洁',
     nameEn: 'Liu Jie',
     photo: '/placeholder-admin-014.jpg',
     details: '接待义工',
     detailsEn: 'Hospitality',
-    joinYear: 1989,
-    joinMonth: 3,
-  },
-  'volunteer-001': {
-    name: '王灿',
-    nameEn: 'Wang Can',
-    photo: '/placeholder-admin-011.jpg',
-    details: '接待义工',
-    detailsEn: 'Hospitality',
-    joinYear: 1989,
-    joinMonth: 4,
-  },
-  'volunteer-002': {
-    name: '崔宇',
-    nameEn: 'Cui Yu',
-    photo: '/placeholder-admin-012.jpg',
-    details: '敬拜义工',
-    detailsEn: 'Worship',
+    joinYear: 1990,
+    joinMonth: 1,
   },
   'volunteer-003': {
     name: '吴康',
@@ -143,7 +134,34 @@ const INITIAL_PERSONS = {
     joinYear: 1996,
     joinMonth: 5,
   },
+  'volunteer-001': {
+    name: '王灿',
+    nameEn: 'Wang Can',
+    photo: '/placeholder-admin-011.jpg',
+    details: '接待义工',
+    detailsEn: 'Hospitality',
+    joinYear: 1996,
+    joinMonth: 8,
+  },
 
+  'volunteer-008': {
+    name: '宋长宁',
+    nameEn: 'Song Changning',
+    photo: '/placeholder-admin-018.jpg',
+    details: '清洁义工',
+    detailsEn: 'Cleaning',
+    joinYear: 1997,
+    joinMonth: 6,
+  },
+  'volunteer-002': {
+    name: '崔宇',
+    nameEn: 'Cui Yu',
+    photo: '/placeholder-admin-012.jpg',
+    details: '敬拜义工',
+    detailsEn: 'Worship',
+    joinYear: 1997,
+    joinMonth: 11,
+  },
   'volunteer-006': {
     name: '赵延龙',
     nameEn: 'Zhao YanLong',
@@ -153,24 +171,7 @@ const INITIAL_PERSONS = {
     joinYear: 1999,
     joinMonth: 9,
   },
-  'volunteer-008': {
-    name: '宋长宁',
-    nameEn: 'Song Changning',
-    photo: '/placeholder-admin-018.jpg',
-    details: '清洁义工',
-    detailsEn: 'Cleaning',
-    joinYear: 2001,
-    joinMonth: 6,
-  },
-  'volunteer-005': {
-    name: '陈信',
-    nameEn: 'Chen Xin',
-    photo: '/placeholder-admin-015.jpg',
-    details: '清洁义工',
-    detailsEn: 'Cleaning',
-    joinYear: 2001,
-    joinMonth: 7,
-  },
+
   'volunteer-007': {
     name: '孙丽华',
     nameEn: 'Sun LiHua',
@@ -197,6 +198,15 @@ const INITIAL_PERSONS = {
     detailsEn: 'Cleaning',
     joinYear: 2001,
     joinMonth: 12,
+  },
+  'volunteer-005': {
+    name: '陈信',
+    nameEn: 'Chen Xin',
+    photo: '/placeholder-admin-015.jpg',
+    details: '清洁义工',
+    detailsEn: 'Cleaning',
+    joinYear: 2002,
+    joinMonth: 6,
   },
 };
 
@@ -232,6 +242,15 @@ const usePersonStore = create(
             [id]: { ...state.persons[id], guessedDate: false },
           },
         })),
+
+      revealAllDates: () =>
+        set(state => {
+          const updatedPersons = {};
+          Object.keys(state.persons).forEach(id => {
+            updatedPersons[id] = { ...state.persons[id], guessedDate: true };
+          });
+          return { persons: updatedPersons };
+        }),
 
       resetStore: () =>
         set({

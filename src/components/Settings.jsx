@@ -8,6 +8,7 @@ import { useSceneStore } from '../store/useSceneStore';
 function Settings() {
   const resetEvidences = useEvidenceStore(state => state.resetEvidences);
   const resetStore = usePersonStore(state => state.resetStore);
+  const revealAllDates = usePersonStore(state => state.revealAllDates);
   const resetSceneStore = useSceneStore(state => state.resetStore);
   const setGameStage = useGameStore(state => state.setGameStage);
   const setIsVisible = useSidebarStore(state => state.setIsVisible);
@@ -47,6 +48,13 @@ function Settings() {
             className="w-full px-4 py-2 mb-2 bg-amber-100 hover:bg-amber-200 text-gray-800 rounded border border-gray-400 transition-colors"
           >
             Reset Person Data to Initial State
+          </button>
+
+          <button
+            onClick={revealAllDates}
+            className="w-full px-4 py-2 mb-2 bg-blue-100 hover:bg-blue-200 text-gray-800 rounded border border-blue-400 transition-colors"
+          >
+            Reveal All Person Dates
           </button>
 
           <button

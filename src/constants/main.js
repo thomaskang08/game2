@@ -60,13 +60,13 @@ The case materials are now available in English for your review and are now acce
 You can find my previous letter by searching my name. As mentioned there, if you want to re-open the investigation, an additional 10,000 yuan is required to cover ongoing fieldwork and related expenses.
 
 Respectfully,
-Detective Zhang Delong (David)
+Detective Zhang Delong 
 `,
 };
 
 export const DETECTIVE_LETTER = {
   type: `text`,
-  keywords: ['delong', 'david'],
+  keywords: ['delong'],
   date: '2003-01',
   revealed: false,
   title: 'Detective Letter',
@@ -122,7 +122,7 @@ Jonathan,
 
 Happy Thanksgiving! Or honestly, by the time this reaches you, it might already be Christmas.
 
-I wanted to write because things have truly clicked for me here in China. I'm legit now, man. I got my contract renewed again, and I just joined the local church, a Christian one like when we were kids, believe it or not. I'm also leading the English Corner group now. People here respect me.
+I wanted to write because things have truly clicked for me here in China. I'm legit now, man. I got my contract renewed again, and I have officially became a member of the local church. I'm also leading the English Corner group now. People here actually love and respect me.
 
 I told you this would work out, everything in the past can be forgotten. I'm doing great here, and I hope you are too.
 
@@ -174,7 +174,10 @@ export const DIPLOMA = {
 
 export const WELCOME_LETTER_PROF_LI = {
   type: 'text',
-  keywords: ['midwesterninternationaluniversity'],
+  keywords: [
+    'midwesterninternationaluniversity',
+    'beijingtelecommunicationsandenglishuniversity',
+  ],
   date: '1996-04',
   title: 'Welcome Letter - Professor L',
   revealed: false,
@@ -185,7 +188,7 @@ Dear Brothers and Sisters,
 
 We thank the Lord for a new semester, and that Professor Li has graciously agreed to serve as an elder among us.
 
-Professor Li graduated from Midwestern International University and, after returning to China, served for many years as a university lecturer. He has recently been transferred to the middle school as a senior teacher.
+Professor Li graduated from Midwestern International University and, after returning to China, served for many years as a lecturer in Beijing Telecommunications and English University. He has recently been transferred to the middle school as a senior teacher.
 
 Please pray for Professor Li as he begins this new responsibility, that the Lord would grant him wisdom, strength, and grace in his service to the fellowship.
 `,
@@ -226,7 +229,9 @@ export const JOHNSON_LETTER = {
   title: 'Letter from Robert',
   revealed: false,
   isRead: false,
-  content: `Greetings from San Francisco.
+  content: `Dear Professor L,
+  
+Greetings from San Francisco.
 
 I am writing to confirm that the document you requested has been prepared and enclosed. As discussed, it should be used discreetly and only for your overseas purposes. It is best not to display it in situations where unnecessary questions may arise, esepcially do not use it in the United States.
 
@@ -261,25 +266,27 @@ export const UNIT_3667 = {
 
 This is a much larger space, and with the number 667, what a blessing!
 
-In our first event, we will welcome pastor Feng from TongZhou, who just got out of prison. Note now is a safer time and if there are any concerns with the activity, please share in form "Share your Reflection".
+In our first event, we will welcome pastor Feng from TongZhou, who was sent to prison more than ten years ago. And welcome a new member. Thanks to the lord, now is a safer time. 
+
+If there are any concerns with the activity, please share in form "Share your Reflection". Please refrain from using names in the form.
 `,
 };
 
 export const INTERNAL_NOTICE_PAUSE = {
   type: 'text',
-  keywords: ['tongzhou'],
+  keywords: ['tongzhou', 'pastorfeng'],
   date: '1989-08',
   title: 'Internal Notice - Fellowship Pause',
   revealed: false,
   isRead: false,
-  content: `Beijing Eternal Joy Fellowship
+  content: `Beijing Eternal Joy House Church
 Internal Notice – For Trusted Members Only
 
 October 1989
 
 Dear Brothers and Sisters,
 
-Due to recent developments surrounding the shutdown of gatherings connected to the Tongzhou church network, the serving brothers have decided to temporarily suspend large fellowship meetings until further notice.
+Due to recent developments surrounding the shutdown of gatherings connected to the Tongzhou church and Pastor Feng, the serving brothers have decided to temporarily suspend large fellowship meetings until further notice.
 
 During this period, members are asked to exercise increased caution and avoid unnecessary discussion of church matters in public places, classrooms, workplaces, or with unfamiliar persons.
 
@@ -296,7 +303,7 @@ export const FELLOWSHIP_SURVEY = {
   title: 'Fellowship Survey - Autumn 1993',
   revealed: false,
   isRead: false,
-  content: `Beijing Eternal Joy Fellowship
+  content: `Beijing Eternal Joy House Church
 September 1993
 
 Dear Brother/Sister,
@@ -320,33 +327,36 @@ Please check any that apply:
 ☐ Other: _________New born_____________
 
 Additional comments:
-I thought you guys knew I just had a new born, how can you forget and send me this survey? I don't want to risk anything happening to the baby. I hope you understand. - Esther`,
+I thought you guys knew I just had a new born, how can you forget and send me this survey? I don't want to risk anything happening to the baby. I hope you understand. 
+
+- Esther`,
 };
 
 export const ESTHER_TESTIMONY = {
   type: 'text',
   keywords: ['esther'],
   date: '2001-10',
-  title: 'Policy Memo - Real Names',
+  title: 'Testimony - Esther',
   revealed: false,
   isRead: false,
   content: `Only after two months of joining, I'm pregnant, thanks the lord.`,
 };
 
+// unlock pastor wang
 export const HONG_KONG_LETTER = {
   type: 'text',
-  keywords: ['pastorfeng'],
+  keywords: ['principallang'],
   date: '2000-11',
   title: 'Letter from Hong Kong',
   revealed: false,
   isRead: false,
-  content: `Dear Brother Lang,
+  content: `Dear Principal Lang,
 
 Greetings from Hong Kong.
 
-We thank the Lord for the encouraging changes taking place on the mainland. Compared with the uncertainty of previous years, the environment now appears much more open. Pastor Feng was able to visit us last week. And he said in many places, believers are gathering with greater confidence, and even official channels seem more willing to acknowledge the positive role of religious and educational exchange.
+We thank the Lord for you are still saying in Beijing, and for the encouraging changes taking place on the mainland. Compared with the uncertainty of previous years, the environment now appears much more open. Pastor Feng of TongZhou church was able to visit us last week. And he said in many places, believers are gathering with greater confidence, and even official channels seem more willing to acknowledge the positive role of religious and educational exchange.
 
-We are also seeing increased support for educational and missionary efforts, particularly when presented as cultural, language, or humanitarian work. Increase oversea donations (show numbers yearly)
+Regarindg your inquiry on funding decresae, we don't see any. We are also seeing increased support for educational and missionary efforts, particularly when presented as cultural, language, or humanitarian work. Increase oversea donations (show numbers monthly, 2002-3 sharp increase, 2002-5 increase)
 
 Please convey our greetings to the saints in Beijing. We continue to pray that the Lord will grant wisdom as you discern how best to move forward in this new season.`,
 };
@@ -439,7 +449,7 @@ export const XIAOLI_IMAGE = {
   revealed: false,
   title: 'Overseas Missonary Jan. 2002 Photo 2',
   isRead: false,
-  content: `Xiao Li bike repair image`,
+  content: `Xiao Li bike repair image.imagee`,
 };
 
 // Qiao unlocked
@@ -452,7 +462,7 @@ export const QIAO_INTERVIEW = {
   isRead: false,
   content: `I located Qiao Shifu at the west gate of Yong Xing Community, where he was still repairing bicycles, in a setting consistent with the photo.
 
-When asked whether he knew anything about the “laowai,” he responded by inviting me to “bring a cigarette and squat down here so we can have a proper conversation.”
+When asked whether he knew anything about “Bao Laowai,” he responded by inviting me to “bring a cigarette and squat down here so we can have a proper conversation.”
 
 He stated that he does not know much about the “laowai,” adding that “the educated don’t really bother with us uneducated people,” and suggested that I should instead speak with them directly.
 
@@ -491,6 +501,7 @@ Now she's gone, not dead, but dementia, and depressed, and deaf, I don't know wh
 export const MESSAGE_FROM_ISAAC_TO_EUS = {
   type: 'text',
   date: '2001-07',
+  keywords: ['isaac'],
   revealed: false,
   title: 'Spread the news',
   isRead: false,
@@ -499,7 +510,7 @@ export const MESSAGE_FROM_ISAAC_TO_EUS = {
 How’s your summer vacation going? It’s been about a month since the break started.
 
 Believe it or not, now I truly feel loved and filled with joy.
-It feels like a place where people are simply received as they are.
+It feels like a place where people are simply received as they are. A laowai even showed up, and I had great conversational practice. He told me he already been in China for one year and he enjoys China. I understood everything he said.
 
 I hope you might consider joining as well.
 
@@ -522,11 +533,11 @@ He said he was happy to be part of something. He said he could feel the love of 
 
 So what happened? 
 
-I'm joining them too. I’m not sure I believe anymore, not the way I used to. I just need to understand what happened. I need answers.
+I'm joining them too, especially the English corner. I need to understand what happened. I need answers.
 `,
 };
 
-// XiaoGao unlocked
+// XiaoGao (female) unlocked
 export const XIAOGAO_INTERVIEW = {
   type: 'text',
   date: '2002-03',
@@ -536,7 +547,7 @@ export const XIAOGAO_INTERVIEW = {
   isRead: false,
   content: `From photo evidence, Xiao Gao was identified as a waiter at Yong An Restaurant. During the interview, he stated that he stopped attending the church prior to the disappearance of Laowai. He provided limited additional information relevant to the case.
 
-When asked whether he was aware of any internal conflict or “drama” within the church, he referenced his employer, the owner of Yong An Restaurant. According to Xiao Gao, the owner believed that the lamb skewer stall owner had issues with him. He frequently complained about a man he referred to simply as the “lamb seller.”
+When asked whether he was aware of any internal conflict or “drama” within the church, he referenced his employer, the owner of Yong An Restaurant. According to Xiao Gao, the owner believed that the lamb skewer stall owner had issues with him, whom is often referred to simply as the “lamb seller.”
 
 Specifically, Xiao Gao reported that the "lamb seller" previously enjoyed strong business during Sunday noon gatherings and Friday night Bible study periods, when church attendees would congregate. However, after the owner of Yong An Restaurant began attending the church, that pattern reportedly changed, with attendees increasingly choosing to dine at Yong An Restaurant instead. As a result, the lamb seller's business allegedly declined.
 
@@ -551,7 +562,7 @@ export const YONG_AN_RESTAURANT = {
   revealed: false,
   title: 'YONG AN COUPON',
   isRead: false,
-  content: `valid for 4 month, expire 1999-12-31, 20% off, no minimum purchase, not valid with other offers, one per customer. Redeemable at Yong An Restaurant only.`,
+  content: `valid for 4 month, expire 1999-12-31, 20% off, no minimum purchase, not valid with other offers, one per customer. Redeemable at Yong An Restaurant only.imagee`,
 };
 
 export const REFLECTION_LETTER_XIAOGAO = {
@@ -563,7 +574,7 @@ export const REFLECTION_LETTER_XIAOGAO = {
   isRead: false,
   content: `To the Church Leadership,
 
-I'd like to report on a certain individual, who joined the church right when school started so he can distribute his coupons. This is not a good thing. I don't know what else to say. Someone told me the rule is to not say names, what about, say, 'Yong An Restaurant'?`,
+I'd like to report on a certain individual, who joined the church right when school started so he can distribute his coupons. This is not a good thing. I know there's even a photo of him smoking. I don't know what else to say. Someone told me the rule is to not say names, what about, say, 'Yong An Restaurant'?`,
 };
 
 export const WU_GE_IMAGE = {
@@ -573,16 +584,17 @@ export const WU_GE_IMAGE = {
   revealed: false,
   title: 'Labor day celebration',
   isRead: false,
-  content: `<WU_GE_JOIN_SHOW_MONTH on labor day we honored to welcome a hard labor, show rat calendar>`,
+  content: `<WU_GE_JOIN_SHOW_MONTH on labor day we honored to welcome a hard labor, show rat calendar>imagee`,
 };
 
 export const PETER_JOIN_RESTAURANT_PHOTO = {
   type: 'text',
   date: '1995-2',
+  keywords: ['yonganrestaurant'],
   revealed: false,
   title: 'YONG AN gather Image',
   isRead: false,
-  content: `PETER_JOIN_RESTAURANT_PHOTO_peter and restaurant owner together outside yong an`,
+  content: `PETER_JOIN_RESTAURANT_PHOTO_peter and restaurant owner together outside yong an imagee 1995-2 don't show face`,
 };
 
 // unlock restaurant owner and wu ge
@@ -617,7 +629,7 @@ Wu also noted that church members frequently pass by his cart with the laowai.
 
 When asked about the rumors surrounding Bryan, Wu replied:
 
-> “For all I know, it has something to do with the Zhenjiu Event. I don’t know the details, but I heard there was some kind of serious conflict.”
+> “I don’t know the details, but I heard there was some kind of serious conflict.”
 `,
 };
 
@@ -628,7 +640,7 @@ export const ZHENJIU_EVENT_POSTER = {
   revealed: false,
   title: 'ZHENJIU EVENT POSTER',
   isRead: false,
-  content: `<date, ticket price, doctor z, welcome desk.>`,
+  content: `<date, ticket price, doctor z, welcome desk. 1998-12-22> imagee`,
 };
 
 export const PETER_LETER = {
@@ -676,7 +688,7 @@ Specifically, I am concerned by the divisive direction being encouraged by Esthe
 
 Esther being a deacon, and Luke an elder, their behavior has created speculation instead of clarity, and distance instead of unity. They coined the term "The English Gang" like we are in some revolution twenty years ago, that says enough of their character. 
 
-Remember that Professor Li started the “Bridge of Grace” group only after serving in the church for four years. He never came with any intention of “taking over” the church. I firmly believe his intentions came from a sincere place of love, service, and care for others.
+Remember that the Professor started the “Bridge of Grace” group only after serving in the church for four years. He never came with any intention of “taking over” the church. I firmly believe his intentions came from a sincere place of love, service, and care for others.
 
 Peter
 `,
@@ -731,7 +743,7 @@ Peace be with you.
 
 During the welcoming segment in the Zhenjiu event hosted by Doctor Z, the "zodiac game" activity organized by Peter may have been intended as lighthearted interaction, but it caused discomfort and concern for several participants.
 
-Especially for one of the sister, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to leave before the event.
+Especially for one of the sister, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to almost join the Year of the Hourse group, given she joined in January, then she left before the event.
 
 Let us instead build an atmosphere where all who come--regardless of background, personality, or interpretation--can feel welcomed and at peace.
 
@@ -754,7 +766,7 @@ I hope this finds you well.
 
 I recently became aware of your negative feedback regarding the Zhenjiu gathering hosted by Doctor Z. Everyone is certainly entitled to an opinion, and constructive criticism has its place. Nevertheless, I found your comments somewhat surprising given recent events.
 
-In particular, I could not help but recall the discussions that circulated concerning Bao Laowai. As you may remember, during the opening of the Zhenjiu session, there were moments involving Bao Laowai and a sister that were observed by several attendees. Some felt the interactions, particularly in posture and proximity, were unclear in intent and led to a certain level of discomfort within the congregation. It is worth noting that both Bao and the sister had only been newly joined members for approximately three months, which made the situation feel particularly concerning to some, given the potential influence and visibility of their actions within the group.
+In particular, I could not help but recall the discussions that circulated concerning Bao Laowai. As you may remember, during the opening of the Zhenjiu session, there were moments involving Bao Laowai and a sister that were observed by several attendees. Some felt the interactions, particularly in posture and proximity, were unclear in intent and led to a certain level of discomfort within the congregation. 
 
 What struck me, however, was the difference in response.
 
@@ -784,25 +796,32 @@ export const DOCTOR_Z = {
 export const HANNAH_INTERVIEW = {
   type: 'text',
   date: '1996-04',
-  keywords: ['hannah'],
-  title: 'Share you Reflection - Hannah',
+  keywords: ['hn9923'],
+  title: 'Interview - Hannah',
   revealed: false,
   isRead: false,
-  content: `Beijing Eternal Joy Fellowship – Internal Notes
+  content: `Beijing Eternal Joy House Church – Internal Notes
 Interview Record: Sister Hannah
 April 1996
 
 Summary of Conversation:
 
-"It’s so poetic and captures the essence. And rumors are bad."
-
 Sister Hannah expressed discomfort regarding recent perceptions forming within the fellowship following the arrival of Brother Bryan.
 
-She noted that Brother Bryan, a foreign believer, joined the church shortly after her own involvement, and that this sequence of events has led to unhelpful rumors among some members.
+She expressed that Brother Bryan can be "overly forward" in social settings and lacks subtlety in understanding local sensitivities, which she believes has unintentionally contributed to misunderstandings.
 
-Hannah stated that she feels "embarrassed" by the attention this has drawn and is concerned about how others may interpret her involvement in English learning activities. She emphasized that she does not wish to be seen as having "learned English to attract attention from foreigners," and feels that such assumptions are unfair and damaging.
+She said she had absolutely nothing to do with Bryan. And suggest looking into  Principal's Lang and his daughter, who he made her a member the same month Bryan reported to the school. Rumor had it that he wants his daughter to immigrate to US.
+"Rumor has it Principal Lang is pushing hard for Maria and Bryan to tie the knot. He's obsessed with the idea of them moving to America—sees it as their only way out. If Bryan's missing, you have to wonder if he was getting cold feet about the Pastor's 'big plan.'"`,
+};
 
-She further expressed that Brother Bryan can be "overly forward" in social settings and lacks subtlety in understanding local sensitivities, which she believes has unintentionally contributed to misunderstandings.`,
+export const HANNAH_REFLECTION = {
+  type: 'text',
+  date: '1996-04',
+  keywords: ['hannah'],
+  title: 'Share you Reflection - Hannah',
+  revealed: false,
+  isRead: false,
+  content: `so poetic and captures the essence of what we’re trying to do. rumors bad, bryan good.`,
 };
 
 // peter and esther unlocked
@@ -887,7 +906,7 @@ export const SERMON_1 = {
   title: 'Sermon Photo 1 - Haiou Camera',
   revealed: false,
   isRead: false,
-  content: `dated with no band`,
+  content: `dated with no band - rat calendar december imagee`,
 };
 
 export const SERMON_2 = {
@@ -897,7 +916,7 @@ export const SERMON_2 = {
   title: 'Sermon Photo 2 - Haiou Camera',
   revealed: false,
   isRead: false,
-  content: `dated with a band, kurt playing, luke red belt`,
+  content: `dated with a band, kurt playing, luke red belt imagee, hong kong return logo`,
 };
 
 export const KURT_TESTIMONY = {
@@ -913,11 +932,11 @@ export const KURT_TESTIMONY = {
 export const PETER_ENGLISH_CORNER = {
   type: 'text',
   date: '2003-01',
-  keywords: ['haiou'],
+  keywords: ['baolaowai'],
   revealed: false,
   title: 'English corner Photo',
   isRead: false,
-  content: `<zheyu month>`,
+  content: `<zheyu novermber rain shirt, show the zhangfengdi student> imagee`,
 };
 
 // =================================================== //
@@ -925,7 +944,8 @@ export const PETER_ENGLISH_CORNER = {
 export const INTERVIEW_ZHEYU_PART1 = {
   type: 'text',
   date: '2002-09',
-  title: 'Interview Notes - Brother Zheyu (Part 1)',
+  keywords: ['CY0604'],
+  title: 'Interview Notes - Brother Zheyu',
   revealed: false,
   isRead: false,
   content: `Interview Notes – Brother Zheyu
@@ -945,7 +965,7 @@ Zheyu stated: "It's none of these educated fools. They don't have the balls."
 
 When pressed to clarify, he shifted suspicion toward David.
 
-Zheyu claimed that David's wife works in a massage clinic and that a photograph exists showing her with Bryan.
+Zheyu claimed that David's wife, Ruth, works in a massage clinic and that a photograph exists showing her with Bryan.
 
 He did not provide further evidence for these claims.`,
 };
@@ -957,7 +977,7 @@ export const DAVID_TESTIMONTY = {
   title: 'David Testimony',
   revealed: false,
   isRead: false,
-  content: `I had porn addiction for a long time, and it was really hard to overcome. I tried everything, but nothing worked until I found Jesus and joined this church. I used to watch Titanic, not anymore.`,
+  content: `On Naiontal day vacation, I drank a lot, but this year is different.I struggle with lust for a long time, and it was really hard to overcome. I tried everything, but nothing worked until I found Jesus and joined this church. I don't even watch the new movie Titanic.`,
 };
 
 export const TITNAIC_POSTER = {
@@ -967,18 +987,7 @@ export const TITNAIC_POSTER = {
   title: 'Titanic Poster',
   revealed: false,
   isRead: false,
-  content: `titanic date 1998-4`,
-};
-
-// misc
-export const PASTOR_LANG_MARRIAGE_RUMOR = {
-  type: 'text',
-  keywords: ['wc000'],
-  date: '2002-01',
-  title: 'Pastor Lang Marriage Rumor',
-  revealed: false,
-  isRead: false,
-  content: `"Rumor has it Pastor Lang is pushing hard for Maria and Bryan to tie the knot. He's obsessed with the idea of them moving to America—sees it as their only way out. If Bryan's missing, you have to wonder if he was getting cold feet about the Pastor's 'big plan.'"`,
+  content: `titanic date 1998-4 imagee`,
 };
 
 export const DIVORCE_LADY_STATEMENT = {
@@ -990,18 +999,18 @@ export const DIVORCE_LADY_STATEMENT = {
   isRead: false,
   content: `[INTERVIEW: THE DIVORCED WOMAN]
 
-"I was in pain back then and found a lot of comfort here... but then I realized it's just not the same anymore. Pastor Lang rarely shows up these days. And Professor Li? He is always jamming English words into everything, turning the whole place into an 'English Corner.' Even the uneducated among us can see it's not right."`,
+"I was in pain back then and found a lot of comfort here... but then I realized it's just not the same anymore. principal Lang rarely shows up these days. then I introduced my ex-husband to join the church. The church moved to a new place and had a lot more money, then one month there were missing money, that's when they ask my ex-hasband to officially join so he can attend their prayer meeting without anyone asking questions."`,
 };
 
 // tbd
 export const WANGJIE_CHECKIN_NOTE = {
   type: 'text',
-  keywords: ['asdf'],
+  keywords: ['ruth'],
   date: '2001-12',
-  title: 'Wang Jie - Zhenjiu',
+  title: 'Wang Jie - Massage Imagee',
   revealed: false,
   isRead: false,
-  content: `<time, wangjie, check-in, zhenjiu event time.>`,
+  content: `<time, wangjie, bryan, zhenjiu event date.> imagee`,
 };
 
 // ---------------
