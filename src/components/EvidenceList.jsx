@@ -72,7 +72,7 @@ export default function EvidenceList({ evidences }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className={`fixed top-1/2 right-[490px] z-50 max-h-[600px] `}
+                className={`fixed top-1/2 right-[580px] z-50 max-h-[600px] `}
                 style={{
                   marginLeft: '-400px',
                   marginTop: '-300px',
@@ -93,7 +93,7 @@ export default function EvidenceList({ evidences }) {
                           className={`h-full w-full object-contain cursor-pointer hover:opacity-80 transition-opacity ${
                             isImageOnly(fullViewEvidence.content)
                               ? 'absolute inset-0'
-                              : ''
+                              : 'w-[500px] my-8'
                           }`}
                           onClick={e => {
                             e.stopPropagation();

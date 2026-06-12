@@ -136,12 +136,12 @@ export const DIPLOMA_REQUEST = {
 
 Welcome.
 
-It is a long-standing practice in our department for teachers to place their academic diploma above the main desk in their office. This is seen as both a gesture of personal accomplishment and a reminder of one's responsibility in teaching. Please bring the your original diploma so we can set it up for you.
+It is a long-standing practice in our department for teachers to place their academic diploma above the main desk in their office. This is seen as both a gesture of personal accomplishment and a reminder of one's responsibility in teaching. Please return this letter with your original diploma so we can set it up for you.
 
 Warm regards,
 Yong Xing Community Laboratory Middle School
 
-![diploma](src/assets/diploma.png)`,
+![diploma](src/assets/diploma.png "width=300")`,
 };
 
 export const WELCOME_LETTER_PROF_LI = {
@@ -829,7 +829,7 @@ export const SERMON_2 = {
   title: 'Sermon Photo 2 - Haiou Camera',
   revealed: true,
   isRead: false,
-  content: `![ec](src/assets/zheyuEngishCorner.png)`,
+  content: `![ec](src/assets/zheyuEnglishCorner.png)`,
 };
 
 export const PETER_ENGLISH_CORNER = {
