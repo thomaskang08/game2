@@ -58,7 +58,7 @@ const INITIAL_PERSONS = {
     photo: woman1,
     details: '门徒培训',
     detailsEn: 'Discipleship',
-    joinYear: 1993,
+    joinYear: 1992,
     joinMonth: 10,
   },
   'deacon-002': {
@@ -140,8 +140,8 @@ const INITIAL_PERSONS = {
     photo: '/placeholder-admin-011.jpg',
     details: '接待义工',
     detailsEn: 'Hospitality',
-    joinYear: 1996,
-    joinMonth: 8,
+    joinYear: 1997,
+    joinMonth: 7,
   },
 
   'volunteer-008': {
@@ -179,7 +179,7 @@ const INITIAL_PERSONS = {
     details: '祷告会义工',
     detailsEn: 'Prayer Meeting',
     joinYear: 2001,
-    joinMonth: 8,
+    joinMonth: 4,
   },
   'volunteer-009': {
     name: '高松浩',
@@ -206,7 +206,7 @@ const INITIAL_PERSONS = {
     details: '清洁义工',
     detailsEn: 'Cleaning',
     joinYear: 2002,
-    joinMonth: 6,
+    joinMonth: 5,
   },
 };
 

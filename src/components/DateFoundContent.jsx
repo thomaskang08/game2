@@ -9,6 +9,8 @@ const ROLE_MAP = {
 
 const EXTRA_INFO_MAP = {
   'pastor-001': 'Field Note: Known as Principal Lang. No longer in Beijing.',
+  'deacon-001':
+    'Field note: Zhang Ling was interviewed. Refer to document code ES667 for details.',
   'deacon-002':
     'Field note: Zhou Zhe refused to comment. A note was found in his office with just three words, "Share your accusations."',
   'groupleader-003': 'Field note: Yong Xing Road Unit 3.',
@@ -22,12 +24,14 @@ const EXTRA_INFO_MAP = {
     'Field note:  Gao Songhao was interviewed. Refer to document code GS7476 for details.',
   'volunteer-010':
     'Field note: Qiao Gang was interviewed. Refer to document code QG7489 for details.',
+  'volunteer-007':
+    'Field note: Sun Lihua was interviewed. Refer to document code DW0203 for details.',
   'volunteer-002':
-    'Field note: Cui Yu was interviewed. Refer to document code CY0604 for details.',
-  'volunteer-004':
     'Field note: Cui Yu was interviewed. Refer to document code CY0604 for details.',
   'groupleader-002':
     'Field note: Wang Shuya was interviewed. Refer to document code HN9923 for details.',
+  'elder-001':
+    'Field note: Xu Haibo passed away from cancer. A note was found in his office desk, refer to document code LY121q for details.',
 };
 
 const getTitleFromId = id => {
