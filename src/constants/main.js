@@ -130,7 +130,7 @@ export const DIPLOMA_REQUEST = {
   keywords: ['communitylaboratorymiddleschool'],
   date: '1996-10',
   title: 'Diploma Display Request',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `Dear Bryan,
 
@@ -835,7 +835,7 @@ export const SERMON_2 = {
 export const PETER_ENGLISH_CORNER = {
   date: '2003-01',
   keywords: ['baolaowai'],
-  revealed: false,
+  revealed: true,
   title: 'English corner Photo',
   isRead: false,
   content: `![](src/assets/englishCorner.png)`,

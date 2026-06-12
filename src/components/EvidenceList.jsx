@@ -50,7 +50,7 @@ export default function EvidenceList({ evidences }) {
             <img
               src={expandedImage}
               alt="Expanded view"
-              className="max-w-full max-h-full object-contain"
+              className="max-w-full max-w-[70%] object-contain"
               onClick={e => e.stopPropagation()}
             />
           </motion.div>,
@@ -81,7 +81,7 @@ export default function EvidenceList({ evidences }) {
                 <div
                   className={`markdown-evidence text-sm z-50 w-[800px] max-h-[600px] ${
                     isImageOnly(fullViewEvidence.content)
-                      ? 'p-0 overflow-visible'
+                      ? 'p-0 overflow-hidden h-[600px] bg-black'
                       : 'p-6 bg-amber-100 overflow-auto'
                   }`}
                 >
@@ -90,7 +90,11 @@ export default function EvidenceList({ evidences }) {
                       img: ({ ...props }) => (
                         <img
                           {...props}
-                          className={`${'max-w-full cursor-pointer hover:opacity-80 transition-opacity'}`}
+                          className={`h-full w-full object-contain cursor-pointer hover:opacity-80 transition-opacity ${
+                            isImageOnly(fullViewEvidence.content)
+                              ? 'absolute inset-0'
+                              : ''
+                          }`}
                           onClick={e => {
                             e.stopPropagation();
                             openExpandedImage(props.src);
