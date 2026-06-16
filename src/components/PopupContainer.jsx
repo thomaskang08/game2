@@ -1,4 +1,4 @@
-import { CheckIcon } from 'lucide-react';
+import { XIcon } from 'lucide-react';
 import { usePopupStore } from '../store/usePopupStore';
 import DateFoundContent from './DateFoundContent';
 
@@ -19,14 +19,19 @@ export default function PopupContainer() {
   return (
     <>
       <div className="fixed inset-0 bg-black/50 z-50" />
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-amber-100 p-8 max-w-xl w-full">
-        <button
-          onClick={closePopup}
-          className="absolute bottom-2 right-2 p-1 hover:bg-amber-200 rounded transition-colors"
-        >
-          <CheckIcon size={20} />
-        </button>
-        {renderContent()}
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-amber-100 w-[50vw] h-[80vh] flex flex-col">
+        <div className="sticky top-0 py-1 w-full bg-amber-200 flex items-center font-newspaper z-10">
+          <button
+            onClick={closePopup}
+            className="hover:bg-amber-400 rounded transition-colors mx-1"
+          >
+            <XIcon size={20} />
+          </button>
+          <p className="text-md font-bold text-center mx-auto">
+            {data.nameEn} Join Date Found
+          </p>
+        </div>
+        <div className="flex-1 min-h-0">{renderContent()}</div>
       </div>
     </>
   );

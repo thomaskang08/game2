@@ -1,11 +1,15 @@
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { Tooltip } from 'react-tooltip';
+import { isImageOnly } from './EvidenceList';
 
 export default function MarkdownRenderer({ content, onImageClick }) {
+  const shouldAddPadding = !isImageOnly(content);
   return (
     <>
       <Tooltip id="link-tooltip" style={{ maxWidth: '100%', width: 'auto' }} />
       <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
         urlTransform={url => url}
         components={{
           a: ({ href, children, ...props }) => {
@@ -25,7 +29,7 @@ export default function MarkdownRenderer({ content, onImageClick }) {
           img: ({ ...props }) => (
             <img
               {...props}
-              className="w-full max-w-full object-contain cursor-pointer hover:opacity-80 transition-opacity"
+              className={`w-full max-w-full object-contain cursor-pointer hover:opacity-80 transition-opacity ${shouldAddPadding ? 'py-2' : ''}`}
               onClick={e => onImageClick?.(props.src, e)}
             />
           ),

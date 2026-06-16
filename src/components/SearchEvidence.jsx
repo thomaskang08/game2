@@ -28,11 +28,8 @@ function SearchEvidence() {
   }, [evidences, searchResultTitles]);
 
   return (
-    <div className="mb-6 px-3">
+    <div className="mt-4 mb-6 px-3">
       <div className="text-center">
-        <p className="text-sm mb-3">
-          Search files by name, address, phone number...
-        </p>
         <input
           type="text"
           value={keyword}

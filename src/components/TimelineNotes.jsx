@@ -10,7 +10,7 @@ function TimelineNotes() {
   return (
     <div className="flex flex-col h-full">
       {/* Tabs */}
-      <div className="flex mb-3 border-b-[0.2px] border-gray-700 justify-between">
+      <div className="flex border-b-[0.2px] border-gray-700 justify-between">
         <button
           onClick={() => setActiveTab('evidence')}
           className={`w-full font-medium transition-colors flex items-center justify-center ${

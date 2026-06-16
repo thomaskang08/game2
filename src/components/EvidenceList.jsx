@@ -4,6 +4,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import MarkdownRenderer from './MarkdownRenderer';
 
+export const isImageOnly = content => {
+  const trimmed = content.trim();
+  const lines = trimmed.split('\n').filter(line => line.trim());
+  return lines.every(line => line.trim().startsWith('!['));
+};
+
 export default function EvidenceList({ evidences }) {
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [expandedImage, setExpandedImage] = useState(null);
@@ -81,7 +87,9 @@ export default function EvidenceList({ evidences }) {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="mt-2 text-left p-4 bg-amber-100">
+                    <div
+                      className={`mt-2 text-left bg-amber-100 ${isImageOnly(evidence.content) ? '' : 'p-4'}`}
+                    >
                       <MarkdownRenderer
                         content={evidence.content}
                         onImageClick={openExpandedImage}

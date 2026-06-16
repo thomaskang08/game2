@@ -27,7 +27,7 @@ const EXTRA_INFO_MAP = {
   'deacon-002':
     'Field note: Zhou Zhe refused to comment. A note was found in his office with just three words, "Share your accusations."',
   'groupleader-003': 'Field note: Yong Xing Road Unit 3.',
-  'volunteer-003': INTERVIEW_WU_GE,
+  'volunteer-003': INTERVIEW_WU_GE.content,
   'groupleader-004':
     'Field note:  Zhang FengDi only asked me to look into the Zhenjiu Event. No further comments.',
   'volunteer-006': RESTAURANT_OWNER_INTERVIEW.content,
@@ -70,28 +70,27 @@ export default function DateFoundContent({ person }) {
 
   return (
     <>
-      <div className="flex gap-6 items-top mb-4 font-newspaper">
-        <img
-          src={person.photo}
-          alt={person.nameEn}
-          className="w-48 object-cover rounded"
-        />
-        <div className="text-gray-800 font-semibold flex-1 flex flex-col">
-          <p className="text-xl font-bold mb-3 text-center">
-            {person.nameEn} Join Date Found!
-          </p>
+      <div className="flex font-newspaper h-full gap-4 w-full">
+        <div className="w-1/4 bg-black/70 flex items-center justify-center">
+          <img
+            src={person.photo}
+            alt={person.nameEn}
+            className="w-full h-auto"
+          />
+        </div>
+        <div className="p-4 pt-8 flex-1 min-h-0 overflow-y-auto">
           <p className="text-md text-gray-600 mb-4">
             {person.nameEn} joined in {monthName} {person.joinYear}. He served
             as a {positionTitle}
             {person.detailsEn && `, responsible for ${person.detailsEn}`}.
           </p>
+          {extraInfo && (
+            <div className="text-md text-gray-800 mt-auto mb-4 font-chinese">
+              <MarkdownRenderer content={extraInfo} />
+            </div>
+          )}
         </div>
       </div>
-      {extraInfo && (
-        <div className="text-md text-gray-800 mt-auto mb-4 font-chinese">
-          <MarkdownRenderer content={extraInfo} />
-        </div>
-      )}
     </>
   );
 }

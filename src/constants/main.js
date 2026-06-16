@@ -30,10 +30,6 @@ Note from Beijing: The lead has been assessed as credible and merits further inv
 };
 
 export const ANONYMOUS_LETTER_ENGLISH_NO_NOTE = {
-  date: '2006-08',
-  title: 'The new lead',
-  revealed: true,
-  isRead: false,
   content: `I have decided to write to you for this reason alone — it is written:
 
 "Therefore confess your sins to each other and pray for each other so that you may be healed." — James 5:16
@@ -116,12 +112,11 @@ Jonathan,
 
 Happy Thanksgiving! Or honestly, by the time this reaches you, it might already be Christmas.
 
-I wanted to write because things have truly clicked for me here in China. I'm legit now, man. I got my contract renewed again, and I have officially became a member of the local church. I'm also leading the English Corner group now. People here actually love and respect me.
+Things have truly clicked for me here in China. I'm legit now, man. I got my contract renewed again, and I have just officially became a member of the local church I told you about. I'm also leading the English Corner group now. People here actually love and respect me.
 
 I told you this would work out, everything in the past can be forgotten. I'm doing great here, and I hope you are too.
 
 Love,
-
 Bryan`,
 };
 
@@ -158,7 +153,7 @@ Dear Brothers and Sisters,
 
 We thank the Lord for the start of a new semester, and that a Professor has graciously agreed to serve as an elder among us.
 
-For safety reasons, his name cannot yet be disclosed, but he is a professor who graduated from Midwestern International University and, after returning to China, served for many years as a lecturer in Beijing Telecommunications and English University. He has recently been transferred to a middle school as a senior teacher.
+For safety reasons, his name cannot yet be disclosed, but he is a professor who graduated from Midwestern International University and, after returning to China, served for many years as a lecturer in Beijing Telecommunications and English University. He has recently been transferred to the middle school as a senior teacher.
 
 Please pray for him as he begins this new responsibility, that the Lord would grant him wisdom, strength, and grace in his service to the fellowship.
 `,
@@ -224,13 +219,13 @@ export const BAO_SUGGESTION = {
 
 I have reviewed the materials and would suggest a few adjustments before finalizing the draft.
 
-The name “Eternal Joy Church” may be preferable to “Everlasting Prosperity Church.”
+The name “Eternal Joy Church” may be preferable to “Everlasting Prosperity Church.” My reasoning is that “Eternal Joy” points to spiritual hope and everlasting life in Christ, whereas “Everlasting Prosperity” can carry materialistic connotations.
 
 It may also be helpful to include photographs of workers, laborers, and families in modest circumstances rather than primarily urban professionals.
 
 In addition, it may be appropriate to mention the need for additional funds for Bibles and related materials for new believers.
 
-Finally, it may be prudent to confirm that 12 Grace Garden Road remains an appropriate correspondence address, given the recent political transition and the administrative changes now underway.
+Finally, it may be prudent to confirm that 12 Grace Garden Road remains an appropriate correspondence address, given the recent political transition and the administrative changes now underway in Hong Kong.
 `,
 };
 
@@ -239,28 +234,28 @@ export const RECEIPT_HONG_KONG = {
   title: 'Letter to Hong Kong',
   revealed: false,
   isRead: false,
-  content: `Further to your assertion that no decrease in funding has occurred, I have enclosed the requested financial summary for your review. The monthly figures are presented below and, I believe, speak for themselves.
+  content: `Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review. The quarterly figures are presented below and, I believe, speak for themselves.
 
-| Month   | Funding Amount |
-| ------- | -------------- |
-| 2001-02 | 303            |
-| 2001-03 | 311            |
-| 2001-04 | 305            |
-| 2001-05 | 315            |
-| 2001-06 | 322            |
-| 2001-07 | 317            |
-| 2001-08 | 325            |
-| 2001-09 | 339            |
-| 2001-10 | 321            |
-| 2001-11 | 335            |
-| 2001-12 | 343            |
-| 2002-01 | 365            |
-| 2002-02 | 5212           |
-| 2002-03 | 6532           |
-| 2002-04 | 7249           |
-| 2002-05 | 7808           |
-| 2002-06 | 1281           |
-| 2002-07 | 931            |
+| Month   | Donation |
+| ------- | -------------: |
+| 1998-04 |            ¥303 |
+| 1998-07 |            ¥311 |
+| 1998-10 |            ¥298 |
+| 1999-01 |            ¥982 |
+| 1999-04 |           ¥1033 |
+| 1999-07 |           ¥1317 |
+| 1999-10 |           ¥1225 |
+| 2000-01 |           ¥9839 |
+| 2000-04 |          ¥11021 |
+| 2000-07 |          ¥17935 |
+| 2000-10 |          ¥18743 |
+| 2001-01 |          ¥17088 |
+| 2001-04 |          ¥16812 |
+| 2001-07 |          ¥17532 |
+| 2001-10 |            ¥423 |
+| 2002-01 |            ¥521 |
+| 2002-04 |            ¥281 |
+| 2002-07 |            ¥931 |
 `,
 };
 
