@@ -80,7 +80,7 @@ const PositionSummaryCard = ({ person, id }) => {
       <div className="flex flex-col h-full pointer-events-none">
         {photo && (
           <div
-            className={`w-full bg-amber-200 ${guessedDate ? 'opacity-100' : 'opacity-50'}`}
+            className={`w-full bg-amber-200 ${guessedDate ? 'opacity-100' : 'opacity-65'}`}
           >
             <img
               src={photo}

@@ -20,7 +20,7 @@ function Sidebar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8, ease: 'easeInOut' }}
-            className="bg-amber-200 flex-1 p-4 overflow-y-auto font-chinese"
+            className="bg-amber-200 flex-1 p-4 font-chinese h-screen"
           >
             <TimelineNotes />
           </motion.div>

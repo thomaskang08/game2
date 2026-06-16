@@ -1,3 +1,16 @@
+import {
+  DIVORCE_LADY_STATEMENT,
+  HANNAH_INTERVIEW,
+  INTERVIEW_TRANSCRIPT_ESTHER,
+  INTERVIEW_WU_GE,
+  INTERVIEW_ZHEYU_PART1,
+  QIAO_INTERVIEW,
+  RECEIPT_HONG_KONG,
+  RESTAURANT_OWNER_INTERVIEW,
+  XIAOGAO_INTERVIEW,
+} from '../constants/main';
+import MarkdownRenderer from './MarkdownRenderer';
+
 const ROLE_MAP = {
   pastor: { title: '牧师', titleEn: 'Pastor' },
   elder: { title: '长老', titleEn: 'Elder' },
@@ -9,27 +22,20 @@ const ROLE_MAP = {
 
 const EXTRA_INFO_MAP = {
   'pastor-001': 'Field Note: Known as Principal Lang. No longer in Beijing.',
-  'deacon-001':
-    'Field note: Zhang Ling was interviewed. Refer to document code ES667 for details.',
+  'elder-002': RECEIPT_HONG_KONG.content,
+  'deacon-001': INTERVIEW_TRANSCRIPT_ESTHER.content,
   'deacon-002':
     'Field note: Zhou Zhe refused to comment. A note was found in his office with just three words, "Share your accusations."',
   'groupleader-003': 'Field note: Yong Xing Road Unit 3.',
-  'volunteer-003':
-    'Field note:  Wu Kang was interviewed. Refer to document code WK374 for details.',
+  'volunteer-003': INTERVIEW_WU_GE,
   'groupleader-004':
     'Field note:  Zhang FengDi only asked me to look into the Zhenjiu Event. No further comments.',
-  'volunteer-006':
-    'Field note:  Zhao was interviewed. Refer to document code ROS100C for details.',
-  'volunteer-009':
-    'Field note:  Gao Songhao was interviewed. Refer to document code GS7476 for details.',
-  'volunteer-010':
-    'Field note: Qiao Gang was interviewed. Refer to document code QG7489 for details.',
-  'volunteer-007':
-    'Field note: Sun Lihua was interviewed. Refer to document code DW0203 for details.',
-  'volunteer-002':
-    'Field note: Cui Yu was interviewed. Refer to document code CY0604 for details.',
-  'groupleader-002':
-    'Field note: Wang Shuya was interviewed. Refer to document code HN9923 for details.',
+  'volunteer-006': RESTAURANT_OWNER_INTERVIEW.content,
+  'volunteer-009': XIAOGAO_INTERVIEW.content,
+  'volunteer-010': QIAO_INTERVIEW.content,
+  'volunteer-007': DIVORCE_LADY_STATEMENT.content,
+  'volunteer-002': INTERVIEW_ZHEYU_PART1.content,
+  'groupleader-002': HANNAH_INTERVIEW.content,
   'elder-001':
     'Field note: Xu Haibo passed away from cancer. A note was found in his office desk, refer to document code LY121q for details.',
 };
@@ -63,25 +69,29 @@ export default function DateFoundContent({ person }) {
   const extraInfo = EXTRA_INFO_MAP[person.id] || '';
 
   return (
-    <div className="flex gap-6 items-top mb-4 font-chinese">
-      <img
-        src={person.photo}
-        alt={person.nameEn}
-        className="w-48 object-cover rounded"
-      />
-      <div className="text-gray-800 font-semibold flex-1 flex flex-col">
-        <p className="text-xl font-bold mb-3 text-center">
-          {person.nameEn} Join Date Found!
-        </p>
-        <p className="text-md text-gray-600 mb-4">
-          {person.nameEn} joined in {monthName} {person.joinYear}. He served as
-          a {positionTitle}
-          {person.detailsEn && `, responsible for ${person.detailsEn}`}.
-        </p>
-        {extraInfo && (
-          <p className="text-md text-gray-800 mt-auto mb-4">{extraInfo}</p>
-        )}
+    <>
+      <div className="flex gap-6 items-top mb-4 font-newspaper">
+        <img
+          src={person.photo}
+          alt={person.nameEn}
+          className="w-48 object-cover rounded"
+        />
+        <div className="text-gray-800 font-semibold flex-1 flex flex-col">
+          <p className="text-xl font-bold mb-3 text-center">
+            {person.nameEn} Join Date Found!
+          </p>
+          <p className="text-md text-gray-600 mb-4">
+            {person.nameEn} joined in {monthName} {person.joinYear}. He served
+            as a {positionTitle}
+            {person.detailsEn && `, responsible for ${person.detailsEn}`}.
+          </p>
+        </div>
       </div>
-    </div>
+      {extraInfo && (
+        <div className="text-md text-gray-800 mt-auto mb-4 font-chinese">
+          <MarkdownRenderer content={extraInfo} />
+        </div>
+      )}
+    </>
   );
 }

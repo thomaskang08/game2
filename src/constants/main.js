@@ -22,11 +22,10 @@ export const ANONYMOUS_LETTER_ENGLISH = {
 The killer, joined in the Year of the Ox. The victim, joined in the Year of the Snake.
 You foreigners would not understand this. But now that I have said it, you will.
 
-This is called, Ox-demons and snake-spirits!
+This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.>)!
 
-&nbsp;  
---------------------------------------------
-&nbsp;  
+---
+
 Note from Beijing: The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses, phone numbers, and other relevant clues, to locate matching records.`,
 };
 
@@ -236,7 +235,6 @@ Finally, it may be prudent to confirm that 12 Grace Garden Road remains an appro
 };
 
 export const RECEIPT_HONG_KONG = {
-  keywords: ['ly121q'],
   date: '2002-7',
   title: 'Letter to Hong Kong',
   revealed: false,
@@ -298,12 +296,9 @@ export const INTERNAL_NOTICE_PAUSE = {
   title: 'Internal Notice - Fellowship Pause',
   revealed: false,
   isRead: false,
-  content: `Beijing Eternal Joy House Church
-Internal Notice – For Trusted Members Only
-
-October 1989
-
-Dear Brothers and Sisters,
+  content: `## Beijing Eternal Joy House Church
+### Internal Notice – For Trusted Members Only
+### October 1989
 
 Due to recent developments surrounding the shutdown of gatherings connected to the Tongzhou church and Pastor Feng, the serving brothers have decided to temporarily suspend large fellowship meetings until further notice.
 
@@ -321,16 +316,14 @@ export const FELLOWSHIP_SURVEY = {
   title: 'Fellowship Survey - Autumn 1993',
   revealed: false,
   isRead: false,
-  content: `Beijing Eternal Joy House Church
-September 1993
+  content: `## Beijing Eternal Joy House Church
+### September 1993
 
 By the Lord's mercy, conditions in Beijing have become more stable, Pastor Feng has been released, and regular fellowship gatherings have resumed.
 
 We have missed your presence and would like to better understand how you are doing. If you are willing, please let us know why you have not returned to fellowship.
 
-&nbsp;  
 ----
-&nbsp;  
 
 Please check any that apply:
 
@@ -344,10 +337,10 @@ Please check any that apply:
 - [ ] No longer attending church  
 - [x] Other: New born
 
-Additional comments:
-I thought you guys knew I just had a new born, how can you forget and send me this survey? I don't want to risk anything happening to the baby. 
+### Additional Comments:  
+I thought you guys knew I just had a new born, how can you forget and send me this survey? I don't want to risk anything happening to the baby. I hope you understand. 
 
-I hope you understand. - Esther`,
+Esther`,
 };
 
 export const ESTHER_TESTIMONY = {
@@ -431,7 +424,6 @@ Kowloon Tong, Hong Kong
 // Qiao unlocked
 export const QIAO_INTERVIEW = {
   date: '2002-03',
-  keywords: ['qg7489'],
   revealed: false,
   title: 'Qiao Interview',
   isRead: false,
@@ -503,7 +495,6 @@ I'm joining them too, especially the English corner. I need to understand what h
 // XiaoGao (female) unlocked
 export const XIAOGAO_INTERVIEW = {
   date: '2002-03',
-  keywords: ['gs7476'],
   revealed: false,
   title: 'Xiao Gao Interview',
   isRead: false,
@@ -534,7 +525,7 @@ export const REFLECTION_LETTER_XIAOGAO = {
   isRead: false,
   content: `To the Church Leadership,
 
-I'd like to report on a certain individual, who joined the church right when school started so he can distribute his coupons. This is not a good thing. I know there's even a photo of him smoking. I don't know what else to say. Someone told me the rule is to not say names, what about, say, 'Yong An Restaurant'?`,
+I'd like to report on a certain individual, who joined the church right when school started so he can distribute his coupons. This is not a good thing. I know there's even a photo of him smoking while eating. Just ridiculous. I don't know what else to say. Someone told me the rule is to not say names, what about, say, 'Yong An Restaurant'?`,
 };
 
 export const WU_GE_IMAGE = {
@@ -571,7 +562,6 @@ He also described the church environment as heavily mixed with business activity
 export const INTERVIEW_WU_GE = {
   date: '1996-06',
   title: 'Interview Notes - Brother Wu Ge',
-  keywords: ['wk374'],
   revealed: false,
   isRead: false,
   content: `Brother Wu Ge, a longtime church member who assists with janitorial duties and various odd jobs, was interviewed near the university’s west gate, where he sells lamb skewers in the evenings. He stated that he has never had any conflicts with other church members and that he originally joined the church seeking God's help with ongoing health problems.
@@ -713,7 +703,7 @@ export const LUKE_PETER = {
   revealed: false,
   title: 'Letter from BSM',
   isRead: false,
-  content: `Dear Peter,
+  content: `[Dear Peter](https://example.com),
 
 I recently became aware of your negative feedback regarding the Zhenjiu gathering hosted by Doctor Z. I found your comments somewhat surprising. I recall that you kindly stepped up to host the welcoming game. It was a generous gesture, yet several attendees noted that the manner in which it unfolded seemed to work against the spirit of the gathering, leaving some to wonder whether that was the intended. However, most still assumed good intentions.
 
@@ -732,7 +722,7 @@ P.S. In case it wasn't clear, the sister is Hannah. I know you know who she is, 
 export const DOCTOR_Z = {
   keywords: ['hannah'],
   date: '2003-01',
-  revealed: false,
+  revealed: true,
   title: 'Doctor Z Letter',
   isRead: false,
   content: `There was something between Hannah and the Laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not join. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
@@ -743,7 +733,7 @@ export const HANNAH_INTERVIEW = {
   date: '1996-04',
   keywords: ['hn9923'],
   title: 'Interview - Hannah',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `Hannah is an English teacher and a colleague of Bryan.
 She expressed discomfort regarding recent perceptions forming within the fellowship following the arrival of Brother Bryan.
@@ -761,7 +751,7 @@ export const HANNAH_REFLECTION = {
   date: '2001-08',
   keywords: ['hannah'],
   title: 'Share you Reflection - Hannah',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `The English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. It is so poetic and captures the essence of what we're trying to do, which is bring eternal joy to this place.
 
@@ -773,7 +763,7 @@ export const SHARE_YOUR_ACCUSATION = {
   keywords: ['shareyouraccusation'],
   date: '2001-12',
   title: 'Share your accusation',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `So I'm naming my band Share Your Accusation. Laowai came up with it, he even wrote it down for me so I got the spelling right. I also asked him for a stage name and he gave me a list: Rex, Kurt, Milo, Adrian, Jett.
 
@@ -785,8 +775,7 @@ Anyway I'm going with Kurt.
 
 export const INTERVIEW_TRANSCRIPT_ESTHER = {
   date: '2003-01',
-  keywords: ['es667'],
-  revealed: false,
+  revealed: true,
   title: 'Interview Transcript - Esther',
   isRead: false,
   content: `Esther was brought in for a follow-up interview. She was cooperative but brief, and showed little interest in formalities.
@@ -811,7 +800,7 @@ export const LUKE_TO_KURT = {
   keywords: ['kurt'],
   date: '2025-10',
   title: 'Warning Letter',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `I’ve always appreciated your zeal, but we need to talk about your future with us.
 
@@ -847,7 +836,7 @@ export const INTERVIEW_ZHEYU_PART1 = {
   date: '2002-09',
   keywords: ['CY0604'],
   title: 'Interview Notes - Brother Zheyu',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `Interview Notes – Brother Zheyu
 Recorded August 1996
@@ -875,7 +864,7 @@ export const DAVID_TESTIMONTY = {
   keywords: ['david'],
   date: '2002-03',
   title: 'David Testimony',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `Happy National Day.
 
@@ -894,10 +883,9 @@ export const TITNAIC_POSTER = {
 };
 
 export const DIVORCE_LADY_STATEMENT = {
-  keywords: ['dw0203'],
   date: '2002-03',
   title: 'Divorced Woman Statement',
-  revealed: false,
+  revealed: true,
   isRead: false,
   content: `“I was in a lot of pain back then, and I found comfort here. But over time, it just didn’t feel the same anymore. Principal Lang rarely shows up these days.
 
@@ -920,7 +908,7 @@ export const WANGJIE_CHECKIN_NOTE = {
 export const OXSNAKE = {
   keywords: ['baihangtranslation'],
   date: '2006-08',
-  revealed: false,
+  revealed: true,
   title: 'Baihang Translation Notes',
   isRead: false,
   content: `(Baihang Translation)

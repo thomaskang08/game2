@@ -8,7 +8,7 @@ function TimelineNotes() {
   const [activeTab, setActiveTab] = useState('evidence');
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col h-full">
       {/* Tabs */}
       <div className="flex mb-3 border-b-[0.2px] border-gray-700 justify-between">
         <button

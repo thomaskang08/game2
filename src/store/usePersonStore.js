@@ -1,15 +1,25 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import pastorImage from '../assets/people/pastor.png';
-import xuImage from '../assets/people/xu.png';
-import zhouImage from '../assets/people/zhou.png';
+import peter from '../assets/people/peter.png';
+import liujie from '../assets/people/liujie.png';
 import bryanImage from '../assets/people/bryan.png';
-import wangshuyaImage from '../assets/people/wangshuya.png';
-import man2 from '../assets/people/man2.png';
-import man3 from '../assets/people/man3.png';
-import man67 from '../assets/people/man6-7.png';
-import woman1 from '../assets/people/woman1.png';
-import group4 from '../assets/people/group4.png';
+import professor from '../assets/people/professorLi.png';
+import zhangling from '../assets/people/zhangling.png';
+import doctorz from '../assets/doctorz.png';
+import renbing from '../assets/people/renbing.png';
+import song from '../assets/people/song.png';
+import wangshuya from '../assets/people/wangshuya.png';
+import zheyu from '../assets/people/zheyu.png';
+import eus from '../assets/people/eus.png';
+import qiao from '../assets/people/qiao.png';
+import lambseller from '../assets/people/lambseller.png';
+import xiaogao from '../assets/people/xiaogao.png';
+import xu from '../assets/people/xu.png';
+import boss from '../assets/people/yonganboss.png';
+import sunlihua from '../assets/people/sunlihua.png';
+import chenxin from '../assets/people/chenxin.png';
+import can from '../assets/people/woman2.png';
 // Role mapping based on ID prefix
 const ROLE_MAP = {
   pastor: { title: '牧师', titleEn: 'Pastor' },
@@ -37,7 +47,7 @@ const INITIAL_PERSONS = {
   'elder-001': {
     name: '徐海波',
     nameEn: 'Sun Haibo',
-    photo: xuImage,
+    photo: xu,
     details: '文书工作',
     detailsEn: 'Secretary',
     joinYear: 1990,
@@ -46,25 +56,25 @@ const INITIAL_PERSONS = {
   'elder-002': {
     name: '李英强',
     nameEn: 'Li Yingqiang',
-    photo: man2,
     details: '行政',
     detailsEn: 'Administration',
+    photo: professor,
     joinYear: 1996,
     joinMonth: 9,
   },
   'deacon-001': {
     name: '张灵',
     nameEn: 'Zhang Ling',
-    photo: woman1,
     details: '门徒培训',
     detailsEn: 'Discipleship',
+    photo: zhangling,
     joinYear: 1992,
     joinMonth: 10,
   },
   'deacon-002': {
     name: '周哲',
     nameEn: 'Zhou Zhe',
-    photo: zhouImage,
+    photo: peter,
     details: '宣教事工',
     detailsEn: 'Missionary',
     joinYear: 1995,
@@ -74,17 +84,17 @@ const INITIAL_PERSONS = {
   'deacon-003': {
     name: '赵德宏',
     nameEn: 'Zhao Dehong',
-    photo: man3,
     details: '主日学事工',
     detailsEn: 'Sunday School',
+    photo: doctorz,
     joinYear: 1998,
     joinMonth: 11,
   },
   'groupleader-002': {
     name: '王舒雅',
     nameEn: 'Wang Shuya',
-    photo: wangshuyaImage,
     details: '二单元查经聚会',
+    photo: wangshuya,
     detailsEn: 'Unit 2 Bible Study',
     joinYear: 1996,
     joinMonth: 11,
@@ -92,8 +102,8 @@ const INITIAL_PERSONS = {
   'groupleader-004': {
     name: '张丰迪',
     nameEn: 'Zhang FengDi',
-    photo: group4,
     details: '慕道友查经聚会',
+    photo: eus,
     detailsEn: 'Non-Christian Group',
     joinYear: 1997,
     joinMonth: 9,
@@ -101,9 +111,9 @@ const INITIAL_PERSONS = {
   'groupleader-001': {
     name: '任兵',
     nameEn: 'Ren Bing',
-    photo: man67,
     details: '周三晚上查经聚会',
     detailsEn: 'Wednesday Bible Study',
+    photo: renbing,
     joinYear: 1998,
     joinMonth: 10,
   },
@@ -119,7 +129,7 @@ const INITIAL_PERSONS = {
   'volunteer-004': {
     name: '刘洁',
     nameEn: 'Liu Jie',
-    photo: '/placeholder-admin-014.jpg',
+    photo: liujie,
     details: '接待义工',
     detailsEn: 'Hospitality',
     joinYear: 1990,
@@ -128,7 +138,7 @@ const INITIAL_PERSONS = {
   'volunteer-003': {
     name: '吴康',
     nameEn: 'Wu Kang',
-    photo: '/placeholder-admin-013.jpg',
+    photo: lambseller,
     details: '接待义工',
     detailsEn: 'Hospitality',
     joinYear: 1996,
@@ -137,7 +147,7 @@ const INITIAL_PERSONS = {
   'volunteer-001': {
     name: '王灿',
     nameEn: 'Wang Can',
-    photo: '/placeholder-admin-011.jpg',
+    photo: can,
     details: '接待义工',
     detailsEn: 'Hospitality',
     joinYear: 1997,
@@ -147,17 +157,17 @@ const INITIAL_PERSONS = {
   'volunteer-008': {
     name: '宋长宁',
     nameEn: 'Song Changning',
-    photo: '/placeholder-admin-018.jpg',
     details: '清洁义工',
     detailsEn: 'Cleaning',
+    photo: song,
     joinYear: 1997,
     joinMonth: 6,
   },
   'volunteer-002': {
     name: '崔宇',
     nameEn: 'Cui Yu',
-    photo: '/placeholder-admin-012.jpg',
     details: '敬拜义工',
+    photo: zheyu,
     detailsEn: 'Worship',
     joinYear: 1997,
     joinMonth: 11,
@@ -165,9 +175,9 @@ const INITIAL_PERSONS = {
   'volunteer-006': {
     name: '赵延龙',
     nameEn: 'Zhao YanLong',
-    photo: '/placeholder-admin-016.jpg',
     details: '祷告会义工',
     detailsEn: 'Hospitality',
+    photo: boss,
     joinYear: 1999,
     joinMonth: 9,
   },
@@ -175,16 +185,16 @@ const INITIAL_PERSONS = {
   'volunteer-007': {
     name: '孙丽华',
     nameEn: 'Sun LiHua',
-    photo: '/placeholder-admin-017.jpg',
     details: '祷告会义工',
     detailsEn: 'Prayer Meeting',
     joinYear: 2001,
     joinMonth: 4,
+    photo: sunlihua,
   },
   'volunteer-009': {
-    name: '高松浩',
-    nameEn: 'Gao Songhao',
-    photo: '/placeholder-admin-019.jpg',
+    name: '高丽楠',
+    nameEn: 'Gao Linan',
+    photo: xiaogao,
     details: '清洁义工',
     detailsEn: 'Cleaning',
     joinYear: 2001,
@@ -193,7 +203,7 @@ const INITIAL_PERSONS = {
   'volunteer-010': {
     name: '乔刚',
     nameEn: 'Qiao Gang',
-    photo: '/placeholder-admin-018.jpg',
+    photo: qiao,
     details: '清洁义工',
     detailsEn: 'Cleaning',
     joinYear: 2001,
@@ -202,7 +212,7 @@ const INITIAL_PERSONS = {
   'volunteer-005': {
     name: '陈信',
     nameEn: 'Chen Xin',
-    photo: '/placeholder-admin-015.jpg',
+    photo: chenxin,
     details: '清洁义工',
     detailsEn: 'Cleaning',
     joinYear: 2002,
