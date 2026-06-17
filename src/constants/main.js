@@ -234,7 +234,9 @@ export const RECEIPT_HONG_KONG = {
   title: 'Letter to Hong Kong',
   revealed: false,
   isRead: false,
-  content: `Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review. The quarterly figures are presented below and, I believe, speak for themselves.
+  content: `A letter provided by Hong Kong from Li:
+  
+  Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review. The quarterly figures are presented below and, I believe, speak for themselves.
 
 | Month   | Donation |
 | ------- | -------------: |
@@ -242,10 +244,10 @@ export const RECEIPT_HONG_KONG = {
 | 1998-07 |            ¥311 |
 | 1998-10 |            ¥298 |
 | 1999-01 |            ¥982 |
-| 1999-04 |           ¥1033 |
-| 1999-07 |           ¥1317 |
-| 1999-10 |           ¥1225 |
-| 2000-01 |           ¥9839 |
+| 1999-04 |           ¥733 |
+| 1999-07 |           ¥517 |
+| 1999-10 |           ¥825 |
+| 2000-01 |           ¥839 |
 | 2000-04 |          ¥11021 |
 | 2000-07 |          ¥17935 |
 | 2000-10 |          ¥18743 |
@@ -259,7 +261,6 @@ export const RECEIPT_HONG_KONG = {
 `,
 };
 
-// bryan unlocked => Esther join date 1
 export const MISSING_POSTER = {
   keywords: ['yongxingroadunit3'],
   title: 'Missing Poster',
@@ -272,7 +273,7 @@ export const MISSING_POSTER = {
 export const UNIT_3667 = {
   keywords: ['unit3667', 'tongzhou', 'pastorfeng'],
   title: 'Feng Shui 3667',
-  date: '2002-03',
+  date: '2000-03',
   revealed: false,
   isRead: false,
   content: `Praise the Lord! Starting in April, our new meeting place will be ready for gatherings. Going forward, please join us at Unit 3, 667 Hao.
@@ -322,25 +323,25 @@ We have missed your presence and would like to better understand how you are doi
 
 Please check any that apply:
 
-- [ ] Work or study schedule  
-- [ ] Family responsibilities  
-- [ ] Relocated to another area  
-- [ ] Concern for personal safety  
-- [ ] Disagreement with church teachings  
-- [ ] Hurt feelings or unresolved conflict  
-- [ ] Found another fellowship  
-- [ ] No longer attending church  
-- [x] Other: New born
+- < > Work or study schedule  
+- <x> Family responsibilities  
+- < > Relocated to another area  
+- < > Concern for personal safety  
+- < > Disagreement with church teachings  
+- < > Hurt feelings or unresolved conflict  
+- < > Found another fellowship  
+- < > No longer attending church  
+- <x> Other: New born
 
 ### Additional Comments:  
-I thought you guys knew I just had a new born, how can you forget and send me this survey? I don't want to risk anything happening to the baby. I hope you understand. 
+I thought you knew I just had a new born, he's not even one month old yet. How can you forget and send me this survey? I don't want to risk anything happening to the baby. I hope you understand. 
 
 Esther`,
 };
 
 export const ESTHER_TESTIMONY = {
   keywords: ['esther'],
-  date: '2001-10',
+  date: '1993-01',
   title: 'Testimony - Esther',
   revealed: false,
   isRead: false,
@@ -384,12 +385,12 @@ However, all other existing precautions remain in place:
 
 // eternal joy house church
 export const HOUSE_CHURCH_INTRO = {
-  date: '2002-01-01',
+  date: '2000-01-01',
   keywords: ['eternaljoyhousechurch', '12gracegardenroad'],
   revealed: true,
-  title: 'Overseas Missonary Jan. 2002',
+  title: 'Overseas Missonary Jan. 2000',
   isRead: false,
-  content: `Excerpt from Overseas Missonary Fellowship 2002 January Newsletter:
+  content: `Excerpt from Overseas Missonary Fellowship 2000 January Newsletter:
 
 Beijing house churches were unregistered Christian communities that gathered in private homes. In the early 90s, as disillusionment with the government spread, many turned to faith for meaning. The movement expanded rapidly, driven by waves of urbanization. Students and intellectuals also began joining in growing numbers, marking a notable intellectual shift.
 
@@ -418,10 +419,6 @@ Kowloon Tong, Hong Kong
 
 // Qiao unlocked
 export const QIAO_INTERVIEW = {
-  date: '2002-03',
-  revealed: false,
-  title: 'Qiao Interview',
-  isRead: false,
   content: `I located Qiao Shifu at the west gate of Yong Xing Community, where he was still repairing bicycles, in a setting consistent with the photo.
 
 When asked whether he knew anything about “Bao Laowai,” he responded by inviting me to “bring a cigarette and squat down here so we can have a proper conversation.”
@@ -435,7 +432,7 @@ He further suggested that the students likely have more relevant information, as
 };
 
 export const NEWS_STAND = {
-  date: '2002-03',
+  date: '2002-09',
   keywords: ['chengfeng'],
   revealed: false,
   title: 'Newspaper stand owner',
@@ -489,10 +486,6 @@ I'm joining them too, especially the English corner. I need to understand what h
 
 // XiaoGao (female) unlocked
 export const XIAOGAO_INTERVIEW = {
-  date: '2002-03',
-  revealed: false,
-  title: 'Xiao Gao Interview',
-  isRead: false,
   content: `Xiao Gao was identified as a waiter at Yong An Restaurant. During the interview, she stated that she had stopped attending the church prior to the disappearance of Laowai. She provided limited additional information relevant to the case.
 
 When asked whether she was aware of any internal conflict or “drama” within the church, she referred to her employer, the owner of Yong An Restaurant. According to Xiao Gao, the owner believed that the lamb skewer stall operator had issues with him. The stall operator was frequently referred to as the “lamb seller.”
@@ -541,13 +534,7 @@ export const PETER_JOIN_RESTAURANT_PHOTO = {
   content: `![yongan](src/assets/peterYongan.png)`,
 };
 
-// unlock restaurant owner and wu ge
 export const RESTAURANT_OWNER_INTERVIEW = {
-  date: '2002-03',
-  revealed: false,
-  keywords: ['ros100c'],
-  title: 'Interview Notes - Yong An Restaurant Owner',
-  isRead: false,
   content: `The owner of Yong An Restaurant said he knows Wu, the lamb seller, and rejected the suggestion that church-related attendance patterns negatively affected Wu’s business, framing it instead as normal competition.
 
 He also described the church environment as heavily mixed with business activity and said such transactions are completely normal. As an example, he pointed to a church-organized “Zhenjiu event” involving significant spending and transactions.
@@ -555,10 +542,6 @@ He also described the church environment as heavily mixed with business activity
 };
 
 export const INTERVIEW_WU_GE = {
-  date: '1996-06',
-  title: 'Interview Notes - Brother Wu Ge',
-  revealed: false,
-  isRead: false,
   content: `Brother Wu Ge, a longtime church member who assists with janitorial duties and various odd jobs, was interviewed near the university’s west gate, where he sells lamb skewers in the evenings. He stated that he has never had any conflicts with other church members and that he originally joined the church seeking God's help with ongoing health problems.
 
 Wu also noted that church members frequently pass by his cart with the laowai.
@@ -572,12 +555,15 @@ When asked about the rumors surrounding Bryan, Wu replied:
 };
 
 export const ZHENJIU_EVENT_POSTER = {
-  date: '2002-03',
+  date: '1998-10',
   keywords: ['zhenjiuevent'],
   revealed: true,
-  title: 'ZHENJIU EVENT POSTER',
+  title: 'Zhenjiu Event Pamphlet',
   isRead: false,
-  content: `1998-12-22 · Doctor Z · Ticket: $—  
+  content: `
+  ## ZHEN JIU HEALTH SEMINAR
+
+  Date: 1998-10-22 · Host: Doctor Z · Ticket: 15 Yuan  
 
 ---
 
@@ -588,7 +574,7 @@ export const ZHENJIU_EVENT_POSTER = {
 
 export const PETER_LETER = {
   keywords: ['zhenjiuevent'],
-  date: '2001-12',
+  date: '1999-01',
   title: 'Feedback letters - Zhenjiu',
   revealed: false,
   isRead: false,
@@ -609,7 +595,7 @@ I respectfully ask that the church exercise greater discernment in the activitie
 // peter
 export const PETER_REFLECTION = {
   keywords: ['peter'],
-  date: '2003-01',
+  date: '2000-07',
   revealed: false,
   title: 'Share Your Reflection I',
   isRead: false,
@@ -635,7 +621,7 @@ Peter
 
 export const ANNONYMOUS_REFLECTION = {
   keywords: ['englishgang'],
-  date: '2001-01',
+  date: '1999-05',
   revealed: false,
   title: 'Annonymous Reflection',
   isRead: false,
@@ -674,7 +660,7 @@ Luke`,
 // doctor z
 export const ZODIAC_COMPLAINT = {
   keywords: ['doctorz'],
-  date: '2003-01',
+  date: '1999-02',
   revealed: false,
   title: 'Zodiac Complaint',
   isRead: false,
@@ -694,11 +680,11 @@ Body Support Ministry`,
 
 export const LUKE_PETER = {
   keywords: ['bodysupportministry'],
-  date: '2003-01',
+  date: '1999-04',
   revealed: false,
   title: 'Letter from BSM',
   isRead: false,
-  content: `[Dear Peter](https://example.com),
+  content: `Dear Peter,
 
 I recently became aware of your negative feedback regarding the Zhenjiu gathering hosted by Doctor Z. I found your comments somewhat surprising. I recall that you kindly stepped up to host the welcoming game. It was a generous gesture, yet several attendees noted that the manner in which it unfolded seemed to work against the spirit of the gathering, leaving some to wonder whether that was the intended. However, most still assumed good intentions.
 
@@ -716,7 +702,7 @@ P.S. In case it wasn't clear, the sister is Hannah. I know you know who she is, 
 
 export const DOCTOR_Z = {
   keywords: ['hannah'],
-  date: '2003-01',
+  date: '2002-01',
   revealed: true,
   title: 'Doctor Z Letter',
   isRead: false,
@@ -725,11 +711,6 @@ export const DOCTOR_Z = {
 };
 
 export const HANNAH_INTERVIEW = {
-  date: '1996-04',
-  keywords: ['hn9923'],
-  title: 'Interview - Hannah',
-  revealed: true,
-  isRead: false,
   content: `Hannah is an English teacher and a colleague of Bryan.
 She expressed discomfort regarding recent perceptions forming within the fellowship following the arrival of Brother Bryan.
 
@@ -743,7 +724,7 @@ According to her, rumors had been circulating that Principal Lang was pressuring
 };
 
 export const HANNAH_REFLECTION = {
-  date: '2001-08',
+  date: '2001-12',
   keywords: ['hannah'],
   title: 'Share you Reflection - Hannah',
   revealed: true,
@@ -756,7 +737,7 @@ I cannot speak about the English corner without speaking about Bao Laowai. Throu
 // peter and esther unlocked
 export const SHARE_YOUR_ACCUSATION = {
   keywords: ['shareyouraccusation'],
-  date: '2001-12',
+  date: '2001-08',
   title: 'Share your accusation',
   revealed: true,
   isRead: false,
@@ -769,10 +750,6 @@ Anyway I'm going with Kurt.
 };
 
 export const INTERVIEW_TRANSCRIPT_ESTHER = {
-  date: '2003-01',
-  revealed: true,
-  title: 'Interview Transcript - Esther',
-  isRead: false,
   content: `Esther was brought in for a follow-up interview. She was cooperative but brief, and showed little interest in formalities.
 
 When asked about the broader changes within the house church community, Esther redirected attention toward a male member known as Peter. She declined to elaborate at first, describing the church as a place that was once defined by love and prayer.
@@ -793,7 +770,7 @@ She declined to elaborate further and suggested investigators speak directly wit
 
 export const LUKE_TO_KURT = {
   keywords: ['kurt'],
-  date: '2025-10',
+  date: '2002-01',
   title: 'Warning Letter',
   revealed: true,
   isRead: false,
@@ -809,30 +786,23 @@ Let’s speak soon and make sure your involvement aligns clearly with the direct
 
 export const SERMON_2 = {
   keywords: ['haiou'],
-  date: '2025-10',
-  title: 'Sermon Photo 2 - Haiou Camera',
+  date: '1998-10',
+  title: 'English Corner I',
   revealed: true,
   isRead: false,
   content: `![ec](src/assets/zheyuEnglishCorner.png)`,
 };
 
 export const PETER_ENGLISH_CORNER = {
-  date: '2003-01',
-  keywords: ['baolaowai'],
+  date: '1998-12',
+  keywords: ['haiou'],
   revealed: true,
-  title: 'English corner Photo',
+  title: 'English Corner II',
   isRead: false,
   content: `![](src/assets/englishCorner.png)`,
 };
 
-// =================================================== //
-
 export const INTERVIEW_ZHEYU_PART1 = {
-  date: '2002-09',
-  keywords: ['CY0604'],
-  title: 'Interview Notes - Brother Zheyu',
-  revealed: true,
-  isRead: false,
   content: `Interview Notes – Brother Zheyu
 Recorded August 1996
 
@@ -857,7 +827,7 @@ He did not provide further evidence for these claims.`,
 
 export const DAVID_TESTIMONTY = {
   keywords: ['david'],
-  date: '2002-03',
+  date: '1998-11',
   title: 'David Testimony',
   revealed: true,
   isRead: false,
@@ -870,29 +840,24 @@ Even in small things, I notice the difference. I haven’t even watched the new 
 
 export const TITNAIC_POSTER = {
   keywords: ['titanic'],
-  date: '2002-03',
-  title: 'Titanic Poster',
+  date: '1998-04',
+  title: 'Titanic Ticket',
   revealed: true,
   isRead: false,
   content: `![](src/assets/titanic.png)`,
 };
 
 export const DIVORCE_LADY_STATEMENT = {
-  date: '2002-03',
-  title: 'Divorced Woman Statement',
-  revealed: true,
-  isRead: false,
   content: `“I was in a lot of pain back then, and I found comfort here. But over time, it just didn’t feel the same anymore. Principal Lang rarely shows up these days.
 
 I even introduced my ex-husband to the church. Around that time, the church had moved to a new location and seemed to have more money. Two months later, they asked my ex-husband to officially join. I found that a bit strange. It felt like they wanted him to attend prayer meetings without raising any questions. I still don’t really understand why.”
 `,
 };
 
-// tbd
 export const WANGJIE_CHECKIN_NOTE = {
   keywords: ['ruth'],
-  date: '2001-12',
-  title: 'Wang Jie - Massage Imagee',
+  date: '1998-10',
+  title: 'Massage',
   revealed: true,
   isRead: false,
   content: `![](src/assets/massage.png)`,

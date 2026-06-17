@@ -144,16 +144,6 @@ const INITIAL_PERSONS = {
     joinYear: 1996,
     joinMonth: 5,
   },
-  'volunteer-001': {
-    name: '王灿',
-    nameEn: 'Wang Can',
-    photo: can,
-    details: '接待义工',
-    detailsEn: 'Hospitality',
-    joinYear: 1997,
-    joinMonth: 7,
-  },
-
   'volunteer-008': {
     name: '宋长宁',
     nameEn: 'Song Changning',
@@ -163,14 +153,23 @@ const INITIAL_PERSONS = {
     joinYear: 1997,
     joinMonth: 6,
   },
+  'volunteer-001': {
+    name: '王灿',
+    nameEn: 'Wang Can',
+    photo: can,
+    details: '接待义工',
+    detailsEn: 'Hospitality',
+    joinYear: 1997,
+    joinMonth: 8,
+  },
   'volunteer-002': {
     name: '崔宇',
     nameEn: 'Cui Yu',
     details: '敬拜义工',
     photo: zheyu,
     detailsEn: 'Worship',
-    joinYear: 1997,
-    joinMonth: 11,
+    joinYear: 1998,
+    joinMonth: 2,
   },
   'volunteer-006': {
     name: '赵延龙',
@@ -181,23 +180,13 @@ const INITIAL_PERSONS = {
     joinYear: 1999,
     joinMonth: 9,
   },
-
-  'volunteer-007': {
-    name: '孙丽华',
-    nameEn: 'Sun LiHua',
-    details: '祷告会义工',
-    detailsEn: 'Prayer Meeting',
-    joinYear: 2001,
-    joinMonth: 4,
-    photo: sunlihua,
-  },
   'volunteer-009': {
     name: '高丽楠',
     nameEn: 'Gao Linan',
     photo: xiaogao,
     details: '清洁义工',
     detailsEn: 'Cleaning',
-    joinYear: 2001,
+    joinYear: 1999,
     joinMonth: 12,
   },
   'volunteer-010': {
@@ -206,8 +195,17 @@ const INITIAL_PERSONS = {
     photo: qiao,
     details: '清洁义工',
     detailsEn: 'Cleaning',
-    joinYear: 2001,
+    joinYear: 1999,
     joinMonth: 12,
+  },
+  'volunteer-007': {
+    name: '孙丽华',
+    nameEn: 'Sun LiHua',
+    details: '祷告会义工',
+    detailsEn: 'Prayer Meeting',
+    joinYear: 2000,
+    joinMonth: 4,
+    photo: sunlihua,
   },
   'volunteer-005': {
     name: '陈信',
@@ -215,8 +213,8 @@ const INITIAL_PERSONS = {
     photo: chenxin,
     details: '清洁义工',
     detailsEn: 'Cleaning',
-    joinYear: 2002,
-    joinMonth: 5,
+    joinYear: 2000,
+    joinMonth: 6,
   },
 };
 

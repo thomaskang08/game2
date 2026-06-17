@@ -63,7 +63,7 @@ const PositionSummaryCard = ({ person, id }) => {
       id={id}
       className={`w-[570px] min-w-[450px] h-[650px] min-h-[640px] bg-amber-200 relative`}
     >
-      {true && (
+      {guessedDate && (
         <button
           className="absolute bottom-[-30px] left-0 w-20 h-20 z-50 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
           onClick={e => {
