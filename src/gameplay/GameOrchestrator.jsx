@@ -80,7 +80,7 @@ function GameOrchestrator() {
               </div>
               <div className="flex justify-end items-center px-8 py-4">
                 <a
-                  href="https://discord.gg/dummy-link"
+                  href="https://discord.gg/mQTVCgmABg"
                   target="_blank"
                   rel="noreferrer"
                   className="w-fit px-4 py-2 text-sm font-semibold rounded transition-colors border border-black"

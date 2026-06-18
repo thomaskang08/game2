@@ -29,7 +29,7 @@ const EXTRA_INFO_MAP = {
   'groupleader-003': 'Field note: Yong Xing Road Unit 3.',
   'volunteer-003': INTERVIEW_WU_GE.content,
   'groupleader-004':
-    'Field note:  Zhang FengDi only asked me to look into the Zhenjiu Event. No further comments.',
+    'Field note:  Zhang FengDi only asked me to look into the [Zhenjiu](<Zhenjiu: Chinese term for "acupuncture.">) Event. No further comments.',
   'volunteer-006': RESTAURANT_OWNER_INTERVIEW.content,
   'volunteer-009': XIAOGAO_INTERVIEW.content,
   'volunteer-010': QIAO_INTERVIEW.content,
@@ -37,7 +37,7 @@ const EXTRA_INFO_MAP = {
   'volunteer-002': INTERVIEW_ZHEYU_PART1.content,
   'groupleader-002': HANNAH_INTERVIEW.content,
   'elder-001':
-    'Field note: Xu Haibo passed away from cancer. A note was found in his office desk, refer to document code LY121q for details.',
+    'Field note: Xu Haibo passed away from cancer.',
 };
 
 const getTitleFromId = id => {

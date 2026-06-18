@@ -7,7 +7,6 @@ import {
   LUKE_PETER,
   UNIT_3667,
   ANONYMOUS_LETTER_ENGLISH,
-  OXSNAKE,
   DETECTIVE_LETTER,
   NEW_LEAD,
   REJECTION_LETTER,
@@ -43,6 +42,7 @@ import {
   WANGJIE_CHECKIN_NOTE,
   SERMON_2,
   HANNAH_REFLECTION,
+  BAO_SUGGESTION
 } from '../constants/main';
 
 // ox-demons and snake spirit: photo with text
@@ -54,6 +54,7 @@ import {
 
 // Import all evidence objects directly
 const initialEvidences = [
+  BAO_SUGGESTION,
   HANNAH_REFLECTION,
   LUKE_TO_KURT,
   HANNAH_BRIDGE_OF_GRACE,
@@ -61,7 +62,6 @@ const initialEvidences = [
   LUKE_PETER,
   UNIT_3667,
   ANONYMOUS_LETTER_ENGLISH,
-  OXSNAKE,
   DETECTIVE_LETTER,
   NEW_LEAD,
   REJECTION_LETTER,

@@ -9,6 +9,7 @@ import { useGameStore } from '../store/useGameStore';
 import NewTip from './NewTip';
 import useSidebarStore from '../store/useSidebarStore';
 import { useZodiacStore } from '../store/useZodiacStore';
+import { useAudioStore } from '../store/useAudioStore';
 import { usePopupStore } from '../store/usePopupStore';
 const Controls = () => {
   const { zoomIn, zoomOut, resetTransform } = useControls();
@@ -28,6 +29,7 @@ const Controls = () => {
 
 const GamePlay = () => {
   const { gameStage, setGameStage } = useGameStore();
+  const playBGM = useAudioStore(state => state.playBGM);
   const persons = usePersonStore(state => state.persons);
   const [disabled, setDisabled] = useState(gameStage === 'intro');
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
@@ -105,6 +107,7 @@ const GamePlay = () => {
       setSidebarVisible(true);
       setZodiacVisible(true);
       setDisabled(false);
+      playBGM();
     }, 3000);
   };
 

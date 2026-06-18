@@ -46,7 +46,7 @@ export const NEW_LEAD = {
   title: 'New lead notice',
   isRead: false,
   content: `
-I hope this letter finds you well. I recently came across some new information that may be relevant to the disappearance of your brother, Bryan Stenburg.
+I hope this letter finds you well. I recently came across some new information that may be relevant to the disappearance of your brother, Bryan Stenburg, also known as "Bao [Laowai](<laowai: a colloquial Chinese slang term for "foreigner" or "outsider">)".
 
 The case materials are now available in English for your review and are now accessible through the new search system.
 
@@ -132,10 +132,10 @@ Welcome.
 
 It is a long-standing practice in our department for teachers to place their academic diploma above the main desk in their office. This is seen as both a gesture of personal accomplishment and a reminder of one's responsibility in teaching. Please return this letter with your original diploma so we can set it up for you.
 
-Warm regards,
+Warm regards,  
 Yong Xing Community Laboratory Middle School
 
-![diploma](src/assets/diploma.png "width=300")`,
+![diploma](./assets/diploma.png "width=300")`,
 };
 
 export const WELCOME_LETTER_PROF_LI = {
@@ -186,7 +186,9 @@ export const HANNAH_BRIDGE_OF_GRACE = {
 
 Today marks exactly five years since I joined the church. Reaching this milestone has prompted me to reflect on how far God has brought me, and it feels like the right moment to take a new step in my spiritual journey. In many ways, joining the Bridge of Grace group is my way of celebrating this occasion and embracing the next chapter ahead.
 
-I'm excited to learn, grow, and walk alongside everyone in the group, and I look forward to seeing what God has in store for us together.
+I'm excited to learn, grow, and walk alongside everyone in the group, and I look forward to seeing what God has in store for us together.  
+&nbsp;  
+Hannah
 `,
 };
 
@@ -210,7 +212,7 @@ Hong Kong`,
 export const BAO_SUGGESTION = {
   keywords: ['12gracegardenroad'],
   date: '1998-12',
-  title: 'Suggestions',
+  title: 'Suggestions From Bao',
   revealed: false,
   isRead: false,
   content: `1998-12-11
@@ -267,7 +269,7 @@ export const MISSING_POSTER = {
   date: '2002-08',
   revealed: false,
   isRead: false,
-  content: '![Missing Poster](src/assets/missing_poster.png)',
+  content: '![Missing Poster](./assets/missing_poster.png)',
 };
 
 export const UNIT_3667 = {
@@ -351,7 +353,7 @@ export const ESTHER_TESTIMONY = {
 
 // bao laowai
 export const TRANSLATION_NOTE = {
-  date: '1998-01',
+  date: '2002-01',
   keywords: ['baolaowai'],
   revealed: false,
   title: 'Translation Note',
@@ -369,7 +371,7 @@ Thank you for your understanding and assistance.`,
 
 export const POLICY_MEMO = {
   keywords: ['chartofservants'],
-  date: '1997-12',
+  date: '2001-11',
   title: 'Policy Memo - Real Names',
   revealed: false,
   isRead: false,
@@ -398,8 +400,8 @@ One such congregation featured here is Beijing Eternal Joy House Church (北京�
 
 Attached are photos of two new members who joined during the recent Christmas fellowship event.
 
-![bikerepair](src/assets/bikerepair.png)
-![xiaogao](src/assets/xiaogao.png)
+![bikerepair](./assets/bikerepair.png)
+![xiaogao](./assets/xiaogao.png)
 ----
 
 Your donations will help provide:
@@ -411,15 +413,15 @@ Your donations will help provide:
 
 Please direct all letters and donations to:
 
-Bao Laowai
-12 Grace Garden Road
-Kowloon Tong, Hong Kong
+Bao Laowai  
+12 Grace Garden Road  
+Kowloon Tong, Hong Kong  
 `,
 };
 
 // Qiao unlocked
 export const QIAO_INTERVIEW = {
-  content: `I located Qiao Shifu at the west gate of Yong Xing Community, where he was still repairing bicycles, in a setting consistent with the photo.
+  content: `Field Note: Qiao Shifu was located at the west gate of Yong Xing Community, where he was still repairing bicycles, in a setting consistent with the photo.
 
 When asked whether he knew anything about “Bao Laowai,” he responded by inviting me to “bring a cigarette and squat down here so we can have a proper conversation.”
 
@@ -486,7 +488,7 @@ I'm joining them too, especially the English corner. I need to understand what h
 
 // XiaoGao (female) unlocked
 export const XIAOGAO_INTERVIEW = {
-  content: `Xiao Gao was identified as a waiter at Yong An Restaurant. During the interview, she stated that she had stopped attending the church prior to the disappearance of Laowai. She provided limited additional information relevant to the case.
+  content: `Field Note: Xiao Gao was identified as a waiter at Yong An Restaurant. During the interview, she stated that she had stopped attending the church prior to the disappearance of Laowai. She provided limited additional information relevant to the case.
 
 When asked whether she was aware of any internal conflict or “drama” within the church, she referred to her employer, the owner of Yong An Restaurant. According to Xiao Gao, the owner believed that the lamb skewer stall operator had issues with him. The stall operator was frequently referred to as the “lamb seller.”
 
@@ -502,14 +504,14 @@ export const YONG_AN_RESTAURANT = {
   revealed: false,
   title: 'YONG AN COUPON',
   isRead: false,
-  content: `![coupon](src/assets/yongancoupon.png)`,
+  content: `![coupon](./assets/yongancoupon.png)`,
 };
 
 export const REFLECTION_LETTER_XIAOGAO = {
   date: '1999-10',
-  keywords: ['yonganrestaurant'],
+  keywords: ['yonganrestaurant', 'shareyourreflection'],
   revealed: false,
-  title: 'Reflection Letter II',
+  title: 'Share Your Reflection II',
   isRead: false,
   content: `To the Church Leadership,
 
@@ -522,7 +524,9 @@ export const WU_GE_IMAGE = {
   revealed: false,
   title: 'Labor day celebration',
   isRead: false,
-  content: `![lambseller](src/assets/lambseller.png)`,
+  content: `
+  Today, on [Labor Day](<Labor Day in China, known as Láodòng Jié (劳动节) or May Day, is celebrated annually on May 1st>), we welcome a hard labor, Wu Ge, also fondly known as the "lamb seller", to join the fellowship.
+  ![lambseller](./assets/lambseller.png)`,
 };
 
 export const PETER_JOIN_RESTAURANT_PHOTO = {
@@ -531,18 +535,18 @@ export const PETER_JOIN_RESTAURANT_PHOTO = {
   revealed: false,
   title: 'YONG AN gather Image',
   isRead: false,
-  content: `![yongan](src/assets/peterYongan.png)`,
+  content: `![yongan](./assets/peterYongan.png)`,
 };
 
 export const RESTAURANT_OWNER_INTERVIEW = {
-  content: `The owner of Yong An Restaurant said he knows Wu, the lamb seller, and rejected the suggestion that church-related attendance patterns negatively affected Wu’s business, framing it instead as normal competition.
+  content: `Field Note: The owner of Yong An Restaurant said he knows Wu, the lamb seller, and rejected the suggestion that church-related attendance patterns negatively affected Wu’s business, framing it instead as normal competition.
 
-He also described the church environment as heavily mixed with business activity and said such transactions are completely normal. As an example, he pointed to a church-organized “Zhenjiu event” involving significant spending and transactions.
+He also described the church environment as heavily mixed with business activity and said such transactions are completely normal. As an example, he pointed to a church-organized “[Zhenjiu](<Zhenjiu: Chinese term for "acupuncture.">) event” involving significant spending and transactions.
 `,
 };
 
 export const INTERVIEW_WU_GE = {
-  content: `Brother Wu Ge, a longtime church member who assists with janitorial duties and various odd jobs, was interviewed near the university’s west gate, where he sells lamb skewers in the evenings. He stated that he has never had any conflicts with other church members and that he originally joined the church seeking God's help with ongoing health problems.
+  content: `Field Note: Brother Wu Ge, a longtime church member who assists with janitorial duties and various odd jobs, was interviewed near the university’s west gate, where he sells lamb skewers in the evenings. He stated that he has never had any conflicts with other church members and that he originally joined the church seeking God's help with ongoing health problems.
 
 Wu also noted that church members frequently pass by his cart with the laowai.
 
@@ -567,7 +571,7 @@ export const ZHENJIU_EVENT_POSTER = {
 
 ---
 
-![doctorz minimal ad](src/assets/doctorz.png)
+![doctorz minimal ad](./assets/doctorz.png)
 
 ---`,
 };
@@ -594,7 +598,7 @@ I respectfully ask that the church exercise greater discernment in the activitie
 
 // peter
 export const PETER_REFLECTION = {
-  keywords: ['peter'],
+  keywords: ['peter', 'shareyourreflection'],
   date: '2000-07',
   revealed: false,
   title: 'Share Your Reflection I',
@@ -603,9 +607,6 @@ export const PETER_REFLECTION = {
 
 Things have gotten to a point where I can't stay silent anymore. Forgive me that I will break all the rules of "share reflection" here.
 
-I will not take part in indirect accusations or these quiet, backward games of interpretation. These are the stuff that kept us backwards and poor.
-If there are concerns about me, they should be spoken plainly and directly.
-
 "Each of you must put off falsehood and speak truthfully..." -- Ephesians 4:25
 "Nothing is hidden that will not be disclosed..." -- Luke 8:17
 
@@ -613,7 +614,7 @@ Specifically, I am concerned by the divisive direction being encouraged by Esthe
 
 Esther being a deacon, and Luke an elder, their behavior has created speculation instead of clarity, and distance instead of unity. They coined the term "The English Gang" like we are in some revolution twenty years ago, that says enough of their character. 
 
-Remember that the Professor started the English corner group only after serving in the church for four years. He never came with any intention of “taking over” the church. I firmly believe his intentions came from a sincere place of love, service, and care for others.
+Remember that Professor L started the English corner group only after serving in the church for four years. He never came with any intention of “taking over” the church. I firmly believe his intentions came from a sincere place of love, service, and care for others.
 
 Peter
 `,
@@ -631,18 +632,18 @@ First, how come the laowai become a group leader, he only attends services once 
 
 Also, what kind of church has an English corner right next to the altar?
 
-Certain people seems to be busy with worshipping foreigner, and think they are above everyone else. I see them drinking at noon time in Yong An restaurant together, this never happened before and I believe it is certainly bad influence from outsider.
+Certain people seems to be busy with worshipping foreigner, and think they are above everyone else.
 
-This grieves me especially because of what we stand to lose. Brother Z, a gifted healer and newer member of our congregation, had been leading us in deeply meaningful discussions. We were growing closer and closer to unlocking the true essence of "Heaven Secret". Yet rather than nurturing this pursuit, the group has undermined Brother Z's role and disrupted the very progress we were making together.
+This grieves me especially because of what we stand to lose. Brother Z, a gifted healer and newer member of our congregation, had been leading us in deeply meaningful discussions. We were growing closer and closer to unlocking the true essence of "Heaven Secret". Yet rather than nurturing this pursuit, the group has undermined Brother Z's role.
 
-Christianity is not about western culture, certainly not about learning English. I sincerely hope we can address this issue as God's servants, and truly understand the essence of "Hevean Secret."`,
+Christianity is not about western culture, certainly not about learning English. I sincerely hope we can address this issue as God's servants."`,
 };
 
 export const LUKE_TO_DOCTOR = {
   keywords: ['heavensecret'],
   date: '2000-01',
   revealed: false,
-  title: 'To Doctor Z',
+  title: 'Heaven Secret',
   isRead: false,
   content: `
   Doctor Z,
@@ -653,7 +654,7 @@ I joined the church on Easter at 40 years old, and now, I find myself confused b
 
 Still, I hold onto the sense that I’ve found something meaningful, something I can only describe as a convergence of Chinese medicine and prayer, a kind of secret I believe points toward heaven.
 
-We can discuss more in details.
+We can discuss more in details.  
 Luke`,
 };
 
@@ -674,7 +675,7 @@ Especially for one of the sister, she felt the game implied she was evil because
 
 Let us instead build an atmosphere where all who come, regardless of background, personality, or interpretation, can feel welcomed and at peace.
 
-In service and faith,
+In service and faith,  
 Body Support Ministry`,
 };
 
@@ -686,17 +687,15 @@ export const LUKE_PETER = {
   isRead: false,
   content: `Dear Peter,
 
-I recently became aware of your negative feedback regarding the Zhenjiu gathering hosted by Doctor Z. I found your comments somewhat surprising. I recall that you kindly stepped up to host the welcoming game. It was a generous gesture, yet several attendees noted that the manner in which it unfolded seemed to work against the spirit of the gathering, leaving some to wonder whether that was the intended. However, most still assumed good intentions.
+I recently heard your criticism of the Zhenjiu gathering hosted by Doctor Z, which surprised me. I remember you kindly volunteered to lead the welcoming game. While most assumed good intentions, several attendees felt the way it unfolded worked against the spirit of the gathering.
 
-Also, as you may remember, during the opening of the Zhenjiu session, there were moments involving Bao Laowai and a sister that were observed by several attendees. Some felt the interactions, particularly in posture and proximity, were unclear in intent and led to a certain level of discomfort within the congregation. But given cultural differences, we chose to extend the benefit of the doubt.
+I also recall that during the opening session, interactions between Bao Laowai and Hannah were noticed by several attendees. Some found the posture and proximity uncomfortable or unclear in intent, yet we chose to extend the benefit of the doubt, recognizing possible cultural differences.
 
-The point is, when the subject involved members within your own group and laowai, there seemed to be a strong preference for understanding intentions charitably. Yet when it came to other issue such as the Zhenjiu event, that same generosity of interpretation appeared notably absent.
+What stands out is that when concerns involved members of your own group, there seemed to be a willingness to interpret intentions charitably. When it came to the Zhenjiu gathering, that same generosity appeared less evident.
 
-I hope you receive this in the spirit it is intended. I remember when you joined the church, we were truly happy to have you. We had great conversation in Yong An and we discussed deep topics such as faith and life, and we were excited to see you grow in your walk with Christ. I hope you can find that eternal joy again. You had just bought a camera and kindly shared it with us so we could take photos together, which was a very thoughtful gesture. I hope you can find that eternal joy again.
-
+I hope you receive this in the spirit intended. I still remember the anniversary of your joining the church. We enjoyed many meaningful conversations in Yong An about faith and life. You had just bought a camera and generously shared it so we could take photos together. It was a thoughtful gesture. I hope you can find that eternal joy again.  
+&nbsp;  
 Body Support Ministry
-
-P.S. In case it wasn't clear, the sister is Hannah. I know you know who she is, but I thought it would be best to be direct about it. I hope that doesn't cause any confusion.
 `,
 };
 
@@ -704,21 +703,21 @@ export const DOCTOR_Z = {
   keywords: ['hannah'],
   date: '2002-01',
   revealed: false,
-  title: 'Doctor Z Letter',
+  title: 'Accusation',
   isRead: false,
   content: `There was something between Hannah and the Laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not join. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
 `,
 };
 
 export const HANNAH_INTERVIEW = {
-  content: `Hannah is an English teacher and a colleague of Bryan.
+  content: `Field Note: Hannah is an English teacher and a colleague of Bryan.
 She expressed discomfort regarding recent perceptions forming within the fellowship following the arrival of Brother Bryan.
 
-She expressed that Brother Bryan can be "overly forward" in social settings and lacks subtlety in understanding local sensitivities, which she believes has unintentionally contributed to misunderstandings.
+She expressed that Brother Bryan can be "overly forward" in social settings and lacks subtlety in understanding local sensitivities.
 
 She said she had absolutely nothing to do with Bryan. And suggest looking into  Principal's Lang and his daughter. 
 
-According to her, rumors had been circulating that Principal Lang was pressuring his daughter and Bryan into marriage. She claimed he was fixated on the idea of them relocating to America, viewing it as their only viable path forward. She noted that Lang had made Maria a church member the same month Bryan began attending, a timing many found suspicious.
+According to her, rumors had been circulating that Principal Lang was pressuring his daughter and Bryan into marriage. She claimed the principal was fixated on the idea of them relocating to America, viewing it as their only viable path forward. She noted that Lang had made his daughter a church member the same month Bryan began attending, a timing many found suspicious.
 
 "If Bryan is missing," she added, "it's worth asking whether he was having second thoughts about the Pastor's so-called 'big plan.'"`,
 };
@@ -726,7 +725,7 @@ According to her, rumors had been circulating that Principal Lang was pressuring
 export const HANNAH_REFLECTION = {
   date: '2001-12',
   keywords: ['hannah'],
-  title: 'Share you Reflection - Hannah',
+  title: 'Grateful of Bridge of Grace',
   revealed: false,
   isRead: false,
   content: `The English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. It is so poetic and captures the essence of what we're trying to do, which is bring eternal joy to this place.
@@ -750,21 +749,15 @@ Anyway I'm going with Kurt.
 };
 
 export const INTERVIEW_TRANSCRIPT_ESTHER = {
-  content: `Esther was brought in for a follow-up interview. She was cooperative but brief, and showed little interest in formalities.
+  content: `Esther returned for a follow-up interview. Though cooperative, she was brief and directed attention toward Peter when asked about changes within the house church.
 
-When asked about the broader changes within the house church community, Esther redirected attention toward a male member known as Peter. She declined to elaborate at first, describing the church as a place that was once defined by love and prayer.
+Esther offered three observations:
 
-When pressed, Esther offered three points, which she framed as being given in good faith.
+1. Peter had once led the English Corner before the role was taken over by the laowai, a change she believed affected him deeply.
+1. Peter and Professor L had worked on a translation rendered as Everlasting Prosperity, but the laowai later proposed a simpler alternative, causing Peter to lose face.
+1. Peter owned a HaiOu camera, but after the laowai arrived with a Nikon, Esther felt Peter once again found himself overshadowed.
 
-First, Peter had previously served as the English corner group leader. That role was later assumed by the laowai, a displacement Esther suggested carried significant personal weight for Peter.
-
-Second, Peter had collaborated with a Professor Li on a translation rendered as "Everlasting Prosperity," a contribution both men took pride in. The laowai later proposed a simpler and more effective alternative, which Esther characterized as a loss of face for Peter.
-
-Third, Peter had owned a HaiOu camera. When the laowai arrived with a Nikon, Esther implied that Peter felt overshadowed in yet another area.
-
-When asked whether any of these grievances could be connected to Bryan's disappearance, Esther stopped short of making a direct accusation. She did state, however, that she had sensed things moving in the wrong direction well before the disappearance occurred, specifically pointing to the arrival of what she referred to as the "English gang" as the turning point.
-
-She declined to elaborate further and suggested investigators speak directly with Peter.
+Esther stopped short of accusing Peter of any involvement in Bryan's disappearance. However, she stated that problems began long before Bryan vanished and identified the arrival of the "English gang" as the turning point. She declined to elaborate further and suggested investigators speak with Peter directly.
 `,
 };
 
@@ -790,7 +783,7 @@ export const SERMON_2 = {
   title: 'English Corner I',
   revealed: false,
   isRead: false,
-  content: `![ec](src/assets/zheyuEnglishCorner.png)`,
+  content: `![ec](./assets/zheyuEnglishCorner.png)`,
 };
 
 export const PETER_ENGLISH_CORNER = {
@@ -799,18 +792,15 @@ export const PETER_ENGLISH_CORNER = {
   revealed: false,
   title: 'English Corner II',
   isRead: false,
-  content: `![](src/assets/englishCorner.png)`,
+  content: `![](./assets/englishCorner.png)`,
 };
 
 export const INTERVIEW_ZHEYU_PART1 = {
-  content: `Interview Notes – Brother Zheyu
-Recorded August 1996
-
-Brother Zheyu stated that Bryan was generally associated with the English gang group. According to Zheyu, this group drew resentment from more traditional members of the fellowship, which he called the "Glory China Group", he believed they were jealous of the attention.
+  content: `Field Note: Brother Zheyu stated that Bryan was generally associated with the English gang group. According to Zheyu, this group drew resentment from more traditional members of the fellowship, which he called the "Glory China Group", he believed they were jealous of the attention.
 
 "It was definitely them, the pastor even stop caring much about the old members, while giving more tolerance to the English gang." Zheyu said. "Somehow they thought I was part of that group too."
 
-Zheyu explained that he was not closely aligned with the foreigner-friendly side. "Maybe because I play guitar," he said. "I joined Professor Li's English Corner, 'Bridge of Grace,' for about a month, but that was all. I'm really in neither group. You really shouldn't interview me." 
+Zheyu explained that he was not closely aligned with the foreigner-friendly side. "Maybe because I play guitar," he said. "I joined Professor L's English Corner, 'Bridge of Grace,' for about a month, but that was all. I'm really in neither group. You really shouldn't interview me." 
 
 ----
 
@@ -831,7 +821,7 @@ export const DAVID_TESTIMONTY = {
   title: 'David Testimony',
   revealed: false,
   isRead: false,
-  content: `Happy National Day.
+  content: `Happy [National Day](<National Day in China is celebrated on October 1st each year>).
 
 Today, I am joining this church. In the past, during National Day holidays, I used to drink a lot and live without much restraint. For a long time, I struggled with addiction and found it very difficult to overcome. I tried many ways to change myself, but nothing really worked. Eventually, I came to know Jesus and began attending this church, and since then I’ve started to experience real change in my life.
 
@@ -844,13 +834,11 @@ export const TITNAIC_POSTER = {
   title: 'Titanic Ticket',
   revealed: false,
   isRead: false,
-  content: `![](src/assets/titanic.png)`,
+  content: `![](./assets/titanic.png)`,
 };
 
 export const DIVORCE_LADY_STATEMENT = {
-  content: `“I was in a lot of pain back then, and I found comfort here. But over time, it just didn’t feel the same anymore. Principal Lang rarely shows up these days.
-
-I even introduced my ex-husband to the church. Around that time, the church had moved to a new location and seemed to have more money. Two months later, they asked my ex-husband to officially join. I found that a bit strange. It felt like they wanted him to attend prayer meetings without raising any questions. I still don’t really understand why.”
+  content: `> I was in a lot of pain back then, and I found comfort here. I even introduced my ex-husband to the church. But one day they made my ex-husband a church member without any formal process. I found that a bit strange. It felt like they wanted him to attend prayer meetings without raising any questions. My ex-husband told me it's due to some financial issues that's been ongoing for five months. I still don’t really understand why.
 `,
 };
 
@@ -860,32 +848,5 @@ export const WANGJIE_CHECKIN_NOTE = {
   title: 'Massage',
   revealed: false,
   isRead: false,
-  content: `![](src/assets/massage.png)`,
-};
-
-// ---------------
-
-export const OXSNAKE = {
-  keywords: ['baihangtranslation'],
-  date: '2006-08',
-  revealed: false,
-  title: 'Baihang Translation Notes',
-  isRead: false,
-  content: `(Baihang Translation)
-
-laowai: a colloquial Chinese slang term for "foreigner" or "outsider"
-  
-Cow demons and snake spirits: a Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.
-
-Zhenjiu: Chinese term for "acupuncture."
-
-Spring Festival: the most important traditional Chinese holiday, marking the beginning of the lunar new year, occurs in January or February.
-
-National Day: National Day in China is celebrated on October 1st each year.
-
-Name Pattern: In informal Chinese, people often use simple name patterns to refer to others. For example:
-- Surname + Ge: friendly/respectful way to refer to a man, e.g., Wang Ge.
-- Lao + surname: used for respect or familiarity, e.g., Lao Li.
-- Xiao + surname: used for younger people or juniors, e.g., Xiao Zhang.
-`,
+  content: `![](./assets/massage.png)`,
 };

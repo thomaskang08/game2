@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useSceneStore } from '../store/useSceneStore';
-import { useAudioStore } from '../store/useAudioStore';
 import TextReveal from '../components/TextReveal';
 
 const lines = [
@@ -15,7 +14,6 @@ const lines = [
 export default function IntroScene() {
   const cutsceneDone = useSceneStore(state => state.cutsceneDone);
   const [showButton, setShowButton] = useState(false);
-  const playBGM = useAudioStore(state => state.playBGM);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -28,7 +26,6 @@ export default function IntroScene() {
     const handleKeyPress = e => {
       if (e.key === ' ' || e.code === 'Space') {
         e.preventDefault();
-        playBGM();
         cutsceneDone();
       }
     };
@@ -39,10 +36,9 @@ export default function IntroScene() {
       clearTimeout(timer);
       window.removeEventListener('keydown', handleKeyPress);
     };
-  }, [cutsceneDone, playBGM]);
+  }, [cutsceneDone]);
 
   const handleContinue = () => {
-    playBGM();
     cutsceneDone();
   };
 

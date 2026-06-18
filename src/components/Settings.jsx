@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import usePersonStore from '../store/usePersonStore';
 import { useGameStore } from '../store/useGameStore';
@@ -46,34 +47,6 @@ function AudioControls() {
               />
             </td>
           </tr>
-
-          {/* <tr className="align-middle">
-            <td className="w-2">
-              <p className="font-medium">SFX</p>
-            </td>
-            <td className="py-2 pl-4 w-2 whitespace-nowrap">
-              <div className="inline-flex items-center gap-3">
-                <button
-                  onClick={toggleSfxMuted}
-                  className="p-2 bg-amber-100 hover:bg-amber-200 rounded transition-colors flex items-center"
-                  aria-label={sfxMuted ? 'Unmute SFX' : 'Mute SFX'}
-                >
-                  {sfxMuted ? <VolumeX size={16} /> : <Volume size={16} />}
-                </button>
-              </div>
-            </td>
-            <td className="py-2 px-2 align-middle min-w-0 text-left">
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={sfxVolume}
-                onChange={e => setSfxVolume(Number(e.target.value))}
-                className="w-full accent-black bg-black/10"
-                aria-label="SFX volume"
-              />
-            </td>
-          </tr> */}
         </tbody>
       </table>
     </div>
@@ -81,6 +54,7 @@ function AudioControls() {
 }
 
 function Settings() {
+  const [showConfirm, setShowConfirm] = useState(false);
   const resetEvidences = useEvidenceStore(state => state.resetEvidences);
   const resetStore = usePersonStore(state => state.resetStore);
   const revealAllDates = usePersonStore(state => state.revealAllDates);
@@ -92,6 +66,11 @@ function Settings() {
   );
 
   const handleResetGame = () => {
+    setShowConfirm(true);
+  };
+
+  const confirmResetGame = () => {
+    setShowConfirm(false);
     setGameStage('intro');
     setIsVisible(false);
     resetEvidences();
@@ -99,6 +78,10 @@ function Settings() {
     resetSceneStore();
     resetNotifications();
     window.location.reload();
+  };
+
+  const cancelResetGame = () => {
+    setShowConfirm(false);
   };
 
   return (
@@ -114,7 +97,7 @@ function Settings() {
       <div className="flex items-center mb-8">
 
         <a
-          href="https://discord.gg/dummy-link"
+          href="https://discord.gg/mQTVCgmABg"
           target="_blank"
           rel="noreferrer"
           className="w-fit px-4 py-2 text-sm font-semibold rounded transition-colors border-hand-drawn"
@@ -134,6 +117,32 @@ function Settings() {
           Reset All Game Progress
         </button>
       </div>
+
+      {showConfirm && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4">
+          <div className="w-full max-w-lg rounded border border-black bg-amber-100 p-6 shadow-2xl">
+            <h3 className="text-lg font-bold text-gray-900 mb-3">Confirm Reset</h3>
+            <p className="text-sm text-gray-800 mb-6">
+              Resetting the game will clear all your progress and start you from the beginning.
+              Are you sure you want to proceed?
+            </p>
+            <div className="flex flex-wrap gap-3 justify-end">
+              <button
+                onClick={cancelResetGame}
+                className="px-4 py-2 rounded border-hand-drawn text-sm font-medium hover:bg-black/5 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmResetGame}
+                className="px-4 py-2 border-hand-drawn bg-red-500 text-sm font-medium hover:bg-red-600 transition-colors"
+              >
+                Confirm Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

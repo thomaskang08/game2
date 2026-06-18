@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import MarkdownRenderer from './MarkdownRenderer';
+import ink from '../assets/ink.png';
 
 export const isImageOnly = content => {
   const trimmed = content.trim();
@@ -69,7 +70,7 @@ export default function EvidenceList({ evidences }) {
                 <div className="flex items-center gap-2">
                   {!evidence.isRead && (
                     <img
-                      src="src/assets/ink.png"
+                      src={ink}
                       alt="unread"
                       className="w-6"
                     />

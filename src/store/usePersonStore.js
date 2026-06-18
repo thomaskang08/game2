@@ -51,7 +51,7 @@ const INITIAL_PERSONS = {
     details: '文书工作',
     detailsEn: 'Secretary',
     joinYear: 1990,
-    joinMonth: 5,
+    joinMonth: 4,
   },
   'elder-002': {
     name: '李英强',
@@ -78,7 +78,7 @@ const INITIAL_PERSONS = {
     details: '宣教事工',
     detailsEn: 'Missionary',
     joinYear: 1995,
-    joinMonth: 2,
+    joinMonth: 5,
   },
 
   'deacon-003': {
@@ -86,9 +86,9 @@ const INITIAL_PERSONS = {
     nameEn: 'Zhao Dehong',
     details: '主日学事工',
     detailsEn: 'Sunday School',
-    photo: doctorz,
+    photo:  doctorz,
     joinYear: 1998,
-    joinMonth: 11,
+    joinMonth: 9,
   },
   'groupleader-002': {
     name: '王舒雅',
@@ -213,8 +213,8 @@ const INITIAL_PERSONS = {
     photo: chenxin,
     details: '清洁义工',
     detailsEn: 'Cleaning',
-    joinYear: 2000,
-    joinMonth: 6,
+    joinYear: 2001,
+    joinMonth: 11,
   },
 };
 
