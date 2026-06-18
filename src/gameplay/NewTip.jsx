@@ -8,27 +8,26 @@ import {
 const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
   return (
     <motion.div
-      className="fixed z-50 pointer-events-auto font-newspaper"
+      className="fixed z-50 pointer-events-auto font-newspaper overflow-visitble"
       initial={{
         width: '400px',
         height: '300px',
         left: '100vw',
         top: 'calc(100vh - 150px)',
         rotate: 10,
+        opacity: 1,
       }}
       animate={
         isExpanded
           ? {
-            width: '65vw',
-            height: '65vh',
-            maxWidth: '900px',
-            maxHeight: '600px',
+            width: '600px',
+            height: '500px',
             left: '50%',
             top: '50%',
             x: '-50%',
             y: '-50%',
             rotate: 0,
-            opacity: 0.9,
+            opacity: 1,
           }
           : {
             width: '400px',
@@ -62,7 +61,7 @@ const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
               transition={{ delay: 0.3 }}
             >
               {/* Top section with Chinese and English */}
-              <div className="flex w-full flex-1 overflow-y-auto">
+              <div className="flex w-full flex-1">
                 <div className="w-1/2 p-8">
                   <div className="whitespace-pre-wrap text-gray-800 text-sm font-chinese">
                     {ANONYMOUS_LETTER}

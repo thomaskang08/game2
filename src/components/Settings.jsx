@@ -3,7 +3,6 @@ import { useEvidenceStore } from '../store/useEvidenceStore';
 import usePersonStore from '../store/usePersonStore';
 import { useGameStore } from '../store/useGameStore';
 import useSidebarStore from '../store/useSidebarStore';
-import useNotificationStore from '../store/useNotificationStore';
 import { useSceneStore } from '../store/useSceneStore';
 import { useAudioStore } from '../store/useAudioStore';
 import { Volume, VolumeX } from 'lucide-react';
@@ -56,9 +55,6 @@ function Settings() {
   const resetSceneStore = useSceneStore(state => state.resetStore);
   const setGameStage = useGameStore(state => state.setGameStage);
   const setIsVisible = useSidebarStore(state => state.setIsVisible);
-  const resetNotifications = useNotificationStore(
-    state => state.resetNotifications
-  );
 
   const handleResetGame = () => {
     setShowConfirm(true);
@@ -71,7 +67,6 @@ function Settings() {
     resetEvidences();
     resetStore();
     resetSceneStore();
-    resetNotifications();
     window.location.reload();
   };
 

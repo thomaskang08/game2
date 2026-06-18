@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useSceneStore } from '../store/useSceneStore';
-import TextReveal from '../components/TextReveal';
 
 const lines = [
   'In 2002, English teacher Bryan Stenburg was reported missing.',
@@ -13,30 +12,6 @@ const lines = [
 
 export default function IntroScene() {
   const cutsceneDone = useSceneStore(state => state.cutsceneDone);
-  const [showButton, setShowButton] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(
-      () => {
-        setShowButton(true);
-      },
-      lines.length * 3000 + 1000
-    );
-
-    const handleKeyPress = e => {
-      if (e.key === ' ' || e.code === 'Space') {
-        e.preventDefault();
-        cutsceneDone();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyPress);
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('keydown', handleKeyPress);
-    };
-  }, [cutsceneDone]);
 
   const handleContinue = () => {
     cutsceneDone();
@@ -49,18 +24,20 @@ export default function IntroScene() {
       exit={{ opacity: 0 }}
       className="fixed inset-0 flex items-center justify-center p-8 font-newspaper text-xl bg-red-800"
     >
-      <div className="max-w-4xl flex flex-col items-center gap-12">
-        <TextReveal lines={lines} />
-        <motion.button
-          initial={{ opacity: 0 }}
-          animate={{ opacity: showButton ? 1 : 0 }}
-          transition={{ duration: 0.6, delay: 3 }}
+      <div className="max-w-4xl flex flex-col items-center gap-24">
+        <div className="space-y-6 text-center">
+          {lines.map((line, index) => (
+            <p key={index} className="leading-relaxed">
+              {line}
+            </p>
+          ))}
+        </div>
+        <button
           onClick={handleContinue}
-          disabled={!showButton}
-          className="px-2 text-black text-lg font-semibold hover:bg-gray-200 transition-colors disabled:cursor-default"
+          className="px-2 text-black text-sm font-semibold hover:bg-gray-200 transition-colors disabled:cursor-default"
         >
           Click to Continue
-        </motion.button>
+        </button>
       </div>
     </motion.div>
   );

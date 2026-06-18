@@ -1,11 +1,9 @@
 import GamePlay from './GamePlay';
-import NotificationContainer from '../components/Notification';
 import Sidebar from '../components/Sidebar';
 import ZodiacColumn from '../components/ZodiacColumn';
 import usePersonStore from '../store/usePersonStore';
 import { useGameStore } from '../store/useGameStore';
 import useSidebarStore from '../store/useSidebarStore';
-import useNotificationStore from '../store/useNotificationStore';
 import { useSceneStore } from '../store/useSceneStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { XIcon } from 'lucide-react';
@@ -19,28 +17,14 @@ function GameOrchestrator() {
   const resetSceneStore = useSceneStore(state => state.resetStore);
   const setGameStage = useGameStore(state => state.setGameStage);
   const setIsVisible = useSidebarStore(state => state.setIsVisible);
-  const resetNotifications = useNotificationStore(
-    state => state.resetNotifications
-  );
   const allDatesGuessed = usePersonStore(state =>
     Object.values(state.persons).every(person => person.guessedDate)
   );
   const [showSuccess, setShowSuccess] = useState(true);
 
-  const handleResetGame = () => {
-    setGameStage('intro');
-    setIsVisible(false);
-    resetEvidences();
-    resetStore();
-    resetSceneStore();
-    resetNotifications();
-    window.location.reload();
-  };
-
   return (
     <div className="relative w-screen h-screen overflow-hidden">
       <GamePlay />
-      <NotificationContainer />
       <ZodiacColumn />
       <Sidebar />
 

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-// import { persist } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
 import {
   LUKE_TO_KURT,
   HANNAH_BRIDGE_OF_GRACE,
@@ -99,7 +99,7 @@ const initialEvidences = [
 ];
 
 export const useEvidenceStore = create(
-  // persist(
+  persist(
   (set, get) => ({
     evidences: initialEvidences,
 
@@ -138,5 +138,5 @@ export const useEvidenceStore = create(
   {
     name: 'evidence-storage',
   }
-  // )
+  )
 );
