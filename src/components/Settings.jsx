@@ -12,12 +12,8 @@ import discordLogo from '../assets/Discord-Logo-Blurple.svg';
 function AudioControls() {
   const musicVolume = useAudioStore(state => state.musicVolume);
   const musicMuted = useAudioStore(state => state.musicMuted);
-  const sfxVolume = useAudioStore(state => state.sfxVolume);
-  const sfxMuted = useAudioStore(state => state.sfxMuted);
   const toggleMusicMuted = useAudioStore(state => state.toggleMusicMuted);
   const setMusicVolume = useAudioStore(state => state.setMusicVolume);
-  const toggleSfxMuted = useAudioStore(state => state.toggleSfxMuted);
-  const setSfxVolume = useAudioStore(state => state.setSfxVolume);
 
   return (
     <div className="overflow-x-auto">
@@ -28,8 +24,7 @@ function AudioControls() {
               <div className="inline-flex items-center gap-3">
                 <button
                   onClick={toggleMusicMuted}
-                  className="px-2 hover:bg-amber-200 rounded transition-colors flex items-center"
-                  aria-label={musicMuted ? 'Unmute music' : 'Mute music'}
+                  className="px-2 flex items-center"
                 >
                   {musicMuted ? <VolumeX size={16} /> : <Volume size={16} />}
                 </button>
