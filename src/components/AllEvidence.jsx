@@ -3,7 +3,7 @@ import EvidenceList from './EvidenceList';
 
 function AllEvidence() {
   const evidences = useEvidenceStore(state => state.evidences);
-  const revealedEvidences = evidences; //.filter(evidence => evidence.revealed);
+  const revealedEvidences = evidences.filter(evidence => evidence.revealed);
 
   return (
     <div className="p-4">

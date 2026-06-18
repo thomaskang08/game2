@@ -124,7 +124,7 @@ export const DIPLOMA_REQUEST = {
   keywords: ['communitylaboratorymiddleschool'],
   date: '1996-10',
   title: 'Diploma Display Request',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `Dear Bryan,
 
@@ -265,7 +265,7 @@ export const MISSING_POSTER = {
   keywords: ['yongxingroadunit3'],
   title: 'Missing Poster',
   date: '2002-08',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: '![Missing Poster](src/assets/missing_poster.png)',
 };
@@ -387,7 +387,7 @@ However, all other existing precautions remain in place:
 export const HOUSE_CHURCH_INTRO = {
   date: '2000-01-01',
   keywords: ['eternaljoyhousechurch', '12gracegardenroad'],
-  revealed: true,
+  revealed: false,
   title: 'Overseas Missonary Jan. 2000',
   isRead: false,
   content: `Excerpt from Overseas Missonary Fellowship 2000 January Newsletter:
@@ -499,7 +499,7 @@ No further substantive information was provided.
 export const YONG_AN_RESTAURANT = {
   date: '1999-09',
   keywords: ['yonganrestaurant'],
-  revealed: true,
+  revealed: false,
   title: 'YONG AN COUPON',
   isRead: false,
   content: `![coupon](src/assets/yongancoupon.png)`,
@@ -519,7 +519,7 @@ I'd like to report on a certain individual, who joined the church right when sch
 export const WU_GE_IMAGE = {
   date: '1996-05',
   keywords: ['lambseller'],
-  revealed: true,
+  revealed: false,
   title: 'Labor day celebration',
   isRead: false,
   content: `![lambseller](src/assets/lambseller.png)`,
@@ -528,7 +528,7 @@ export const WU_GE_IMAGE = {
 export const PETER_JOIN_RESTAURANT_PHOTO = {
   date: '1995-2',
   keywords: ['yonganrestaurant'],
-  revealed: true,
+  revealed: false,
   title: 'YONG AN gather Image',
   isRead: false,
   content: `![yongan](src/assets/peterYongan.png)`,
@@ -557,7 +557,7 @@ When asked about the rumors surrounding Bryan, Wu replied:
 export const ZHENJIU_EVENT_POSTER = {
   date: '1998-10',
   keywords: ['zhenjiuevent'],
-  revealed: true,
+  revealed: false,
   title: 'Zhenjiu Event Pamphlet',
   isRead: false,
   content: `
@@ -703,7 +703,7 @@ P.S. In case it wasn't clear, the sister is Hannah. I know you know who she is, 
 export const DOCTOR_Z = {
   keywords: ['hannah'],
   date: '2002-01',
-  revealed: true,
+  revealed: false,
   title: 'Doctor Z Letter',
   isRead: false,
   content: `There was something between Hannah and the Laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not join. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
@@ -727,7 +727,7 @@ export const HANNAH_REFLECTION = {
   date: '2001-12',
   keywords: ['hannah'],
   title: 'Share you Reflection - Hannah',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `The English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. It is so poetic and captures the essence of what we're trying to do, which is bring eternal joy to this place.
 
@@ -739,7 +739,7 @@ export const SHARE_YOUR_ACCUSATION = {
   keywords: ['shareyouraccusation'],
   date: '2001-08',
   title: 'Share your accusation',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `So I'm naming my band Share Your Accusation. Laowai came up with it, he even wrote it down for me so I got the spelling right. I also asked him for a stage name and he gave me a list: Rex, Kurt, Milo, Adrian, Jett.
 
@@ -772,7 +772,7 @@ export const LUKE_TO_KURT = {
   keywords: ['kurt'],
   date: '2002-01',
   title: 'Warning Letter',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `I’ve always appreciated your zeal, but we need to talk about your future with us.
 
@@ -788,7 +788,7 @@ export const SERMON_2 = {
   keywords: ['haiou'],
   date: '1998-10',
   title: 'English Corner I',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `![ec](src/assets/zheyuEnglishCorner.png)`,
 };
@@ -796,7 +796,7 @@ export const SERMON_2 = {
 export const PETER_ENGLISH_CORNER = {
   date: '1998-12',
   keywords: ['haiou'],
-  revealed: true,
+  revealed: false,
   title: 'English Corner II',
   isRead: false,
   content: `![](src/assets/englishCorner.png)`,
@@ -829,7 +829,7 @@ export const DAVID_TESTIMONTY = {
   keywords: ['david'],
   date: '1998-11',
   title: 'David Testimony',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `Happy National Day.
 
@@ -842,7 +842,7 @@ export const TITNAIC_POSTER = {
   keywords: ['titanic'],
   date: '1998-04',
   title: 'Titanic Ticket',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `![](src/assets/titanic.png)`,
 };
@@ -858,7 +858,7 @@ export const WANGJIE_CHECKIN_NOTE = {
   keywords: ['ruth'],
   date: '1998-10',
   title: 'Massage',
-  revealed: true,
+  revealed: false,
   isRead: false,
   content: `![](src/assets/massage.png)`,
 };
@@ -868,7 +868,7 @@ export const WANGJIE_CHECKIN_NOTE = {
 export const OXSNAKE = {
   keywords: ['baihangtranslation'],
   date: '2006-08',
-  revealed: true,
+  revealed: false,
   title: 'Baihang Translation Notes',
   isRead: false,
   content: `(Baihang Translation)

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { TransformWrapper, TransformComponent } from 'react-zoom-pan-pinch';
+import { TransformWrapper, TransformComponent, useControls } from 'react-zoom-pan-pinch';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ZoomIn, ZoomOut } from 'lucide-react';
 import PositionSummaryCard from './PositionSummaryCard';
 import PositionRow from './PositionRow';
 import usePersonStore from '../store/usePersonStore';
@@ -9,6 +10,21 @@ import NewTip from './NewTip';
 import useSidebarStore from '../store/useSidebarStore';
 import { useZodiacStore } from '../store/useZodiacStore';
 import { usePopupStore } from '../store/usePopupStore';
+const Controls = () => {
+  const { zoomIn, zoomOut, resetTransform } = useControls();
+
+  return (
+    <div className="flex gap-2 text-4xl font-mono">
+      <button className="w-10 h-10 rounded bg-white/50 border-hand-drawn" onClick={() => zoomIn()}>
+        <ZoomIn className="w-5 h-5 mx-auto opacity-50" />
+      </button>
+      <button className="w-10 h-10 rounded bg-white/50 border-hand-drawn" onClick={() => zoomOut()}>
+        <ZoomOut className="w-5 h-5 mx-auto opacity-50" />
+      </button>
+
+    </div>
+  );
+};
 
 const GamePlay = () => {
   const { gameStage, setGameStage } = useGameStore();
@@ -77,7 +93,6 @@ const GamePlay = () => {
       zoomToElement('groupleader-003', 1, 2000);
     }
 
-    setGameStage('1');
     setTimeout(() => {
       openPopup(
         'message',
@@ -86,6 +101,7 @@ const GamePlay = () => {
       );
     }, 5000);
     setTimeout(() => {
+      setGameStage('1');
       setSidebarVisible(true);
       setZodiacVisible(true);
       setDisabled(false);
@@ -115,7 +131,7 @@ const GamePlay = () => {
           velocityDisabled: true,
         }}
         wheel={{
-          step: 0.01,
+          step: 0.001,
         }}
         doubleClick={{ disabled: true }}
         disabled={disabled}
@@ -287,6 +303,9 @@ const GamePlay = () => {
             </div>
           </div>
         </TransformComponent>
+        <div className="absolute bottom-4 left-12 flex flex-col gap-2 z-50">
+          <Controls />
+        </div>
       </TransformWrapper>
 
       <AnimatePresence>

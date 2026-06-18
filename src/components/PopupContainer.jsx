@@ -12,14 +12,14 @@ export default function PopupContainer() {
       case 'date-found':
         return <DateFoundContent person={data} />;
       default:
-        return <p className="font-chinese text-center">{data}</p>;
+        return <p className="font-chinese p-4">{data}</p>;
     }
   };
 
   return (
     <>
       <div className="fixed inset-0 bg-black/50 z-50" />
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-amber-100 w-[50vw] max-h-[80vh] flex flex-col">
+      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 bg-amber-100 w-[50vw] max-w-[800px] max-h-[80vh] flex flex-col">
         <div className="sticky top-0 py-1 w-full bg-amber-200 flex items-center font-newspaper z-10">
           <button
             onClick={closePopup}
@@ -28,7 +28,7 @@ export default function PopupContainer() {
             <XIcon size={20} />
           </button>
           <p className="text-md font-bold text-center mx-auto">
-            {data.nameEn} Join Date Found
+            {type === 'date-found' ? `${data.nameEn} Join Date Found` : 'Information'}
           </p>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto">{renderContent()}</div>

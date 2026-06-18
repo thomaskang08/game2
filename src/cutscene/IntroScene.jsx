@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useSceneStore } from '../store/useSceneStore';
+import { useAudioStore } from '../store/useAudioStore';
 import TextReveal from '../components/TextReveal';
 
 const lines = [
@@ -14,6 +15,7 @@ const lines = [
 export default function IntroScene() {
   const cutsceneDone = useSceneStore(state => state.cutsceneDone);
   const [showButton, setShowButton] = useState(false);
+  const playBGM = useAudioStore(state => state.playBGM);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -26,6 +28,7 @@ export default function IntroScene() {
     const handleKeyPress = e => {
       if (e.key === ' ' || e.code === 'Space') {
         e.preventDefault();
+        playBGM();
         cutsceneDone();
       }
     };
@@ -36,7 +39,12 @@ export default function IntroScene() {
       clearTimeout(timer);
       window.removeEventListener('keydown', handleKeyPress);
     };
-  }, [cutsceneDone]);
+  }, [cutsceneDone, playBGM]);
+
+  const handleContinue = () => {
+    playBGM();
+    cutsceneDone();
+  };
 
   return (
     <motion.div
@@ -51,7 +59,7 @@ export default function IntroScene() {
           initial={{ opacity: 0 }}
           animate={{ opacity: showButton ? 1 : 0 }}
           transition={{ duration: 0.6, delay: 3 }}
-          onClick={cutsceneDone}
+          onClick={handleContinue}
           disabled={!showButton}
           className="px-2 text-black text-lg font-semibold hover:bg-gray-200 transition-colors disabled:cursor-default"
         >

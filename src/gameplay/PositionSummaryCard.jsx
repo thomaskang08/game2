@@ -4,6 +4,7 @@ import { getTitleFromId } from '../store/usePersonStore';
 import usePersonStore from '../store/usePersonStore';
 import { usePopupStore } from '../store/usePopupStore';
 import inkIcon from '../assets/plus-symbol-brush-stroke-typography-vector.png';
+import { useGameStore } from '../store/useGameStore';
 
 const PositionSummaryCard = ({ person, id }) => {
   const {
@@ -21,6 +22,7 @@ const PositionSummaryCard = ({ person, id }) => {
   const { title: defaultTitle, titleEn: defaultTitleEn } = getTitleFromId(
     person.id
   );
+  const { gameStage } = useGameStore();
 
   const { guessDate } = usePersonStore();
   const { openPopup } = usePopupStore();
@@ -96,25 +98,26 @@ const PositionSummaryCard = ({ person, id }) => {
                 {name} | {nameEn}
               </div>
               <div
-                className={`mt-2 text-lg text-gray-600 font-chinese ${guessedDate ? 'blur-none' : 'blur-sm'}`}
+                className={`mt-2 text-lg text-gray-600 font-chinese`}
               >
                 {title || defaultTitle} {details && `。${details}`}
               </div>
               <div
-                className={`text-sm text-gray-600 ${guessedDate ? 'blur-none' : 'blur-sm'}`}
+                className={`text-sm text-gray-600 `}
               >
                 {titleEn || defaultTitleEn} {detailsEn && `. ${detailsEn}`}
               </div>
             </div>
           </div>
           <AnimatePresence>
-            <motion.div
+            {gameStage === '1' && (<motion.div
               className="flex justify-end mx-4 m-8 pointer-events-auto"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
               transition={{ duration: 0.8, ease: 'easeOut' }}
             >
+
               <div className="flex gap-6 text-gray-500 items-center bg-amber-300 px-4 py-2 pointer-events-auto">
                 <div className="text-xs leading-tight">
                   <p className="font-chinese">加入日期</p>
@@ -166,7 +169,7 @@ const PositionSummaryCard = ({ person, id }) => {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </motion.div>)}
           </AnimatePresence>
         </div>
       </div>

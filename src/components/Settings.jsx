@@ -4,6 +4,81 @@ import { useGameStore } from '../store/useGameStore';
 import useSidebarStore from '../store/useSidebarStore';
 import useNotificationStore from '../store/useNotificationStore';
 import { useSceneStore } from '../store/useSceneStore';
+import { useAudioStore } from '../store/useAudioStore';
+import { Volume, VolumeX } from 'lucide-react';
+import discordLogo from '../assets/Discord-Logo-Blurple.svg';
+
+function AudioControls() {
+  const musicVolume = useAudioStore(state => state.musicVolume);
+  const musicMuted = useAudioStore(state => state.musicMuted);
+  const sfxVolume = useAudioStore(state => state.sfxVolume);
+  const sfxMuted = useAudioStore(state => state.sfxMuted);
+  const toggleMusicMuted = useAudioStore(state => state.toggleMusicMuted);
+  const setMusicVolume = useAudioStore(state => state.setMusicVolume);
+  const toggleSfxMuted = useAudioStore(state => state.toggleSfxMuted);
+  const setSfxVolume = useAudioStore(state => state.setSfxVolume);
+
+  return (
+    <div className="overflow-x-auto">
+      <table className="table-auto w-full text-sm">
+        <tbody>
+          <tr className="align-middle">
+            <td className="w-2 whitespace-nowrap">
+              <div className="inline-flex items-center gap-3">
+                <button
+                  onClick={toggleMusicMuted}
+                  className="px-2 hover:bg-amber-200 rounded transition-colors flex items-center"
+                  aria-label={musicMuted ? 'Unmute music' : 'Mute music'}
+                >
+                  {musicMuted ? <VolumeX size={16} /> : <Volume size={16} />}
+                </button>
+              </div>
+            </td>
+            <td className="pl-4 align-middle min-w-0 text-left">
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={musicVolume}
+                onChange={e => setMusicVolume(Number(e.target.value))}
+                className="w-full accent-black bg-black/10"
+                aria-label="Music volume"
+              />
+            </td>
+          </tr>
+
+          {/* <tr className="align-middle">
+            <td className="w-2">
+              <p className="font-medium">SFX</p>
+            </td>
+            <td className="py-2 pl-4 w-2 whitespace-nowrap">
+              <div className="inline-flex items-center gap-3">
+                <button
+                  onClick={toggleSfxMuted}
+                  className="p-2 bg-amber-100 hover:bg-amber-200 rounded transition-colors flex items-center"
+                  aria-label={sfxMuted ? 'Unmute SFX' : 'Mute SFX'}
+                >
+                  {sfxMuted ? <VolumeX size={16} /> : <Volume size={16} />}
+                </button>
+              </div>
+            </td>
+            <td className="py-2 px-2 align-middle min-w-0 text-left">
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={sfxVolume}
+                onChange={e => setSfxVolume(Number(e.target.value))}
+                className="w-full accent-black bg-black/10"
+                aria-label="SFX volume"
+              />
+            </td>
+          </tr> */}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 function Settings() {
   const resetEvidences = useEvidenceStore(state => state.resetEvidences);
@@ -27,43 +102,37 @@ function Settings() {
   };
 
   return (
-    <div className="p-4">
-      <h2 className="text-lg font-medium text-gray-800 mb-4">Settings</h2>
+    <div className="p-4 relative">
+      <div className="mb-8">
+        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">Music</h2>
+        <AudioControls />
+      </div>
+      <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">Community</h2>
+      <p className="font-newspaper text-gray-800 mb-2 text-xs">
+        Join Discord to share your thoughts, discuss your findings, and provide feedback.
+      </p>
+      <div className="flex items-center mb-8">
 
-      <div className="space-y-4">
-        <div>
-          <h3 className="text-sm font-medium text-gray-700 mb-2">
-            Reset Options
-          </h3>
-
-          <button
-            onClick={resetEvidences}
-            className="w-full px-4 py-2 mb-2 bg-amber-100 hover:bg-amber-200 text-gray-800 rounded border border-gray-400 transition-colors"
-          >
-            Reset Evidence to Initial State
-          </button>
-
-          <button
-            onClick={resetStore}
-            className="w-full px-4 py-2 mb-2 bg-amber-100 hover:bg-amber-200 text-gray-800 rounded border border-gray-400 transition-colors"
-          >
-            Reset Person Data to Initial State
-          </button>
-
-          <button
-            onClick={revealAllDates}
-            className="w-full px-4 py-2 mb-2 bg-blue-100 hover:bg-blue-200 text-gray-800 rounded border border-blue-400 transition-colors"
-          >
-            Reveal All Person Dates
-          </button>
-
-          <button
-            onClick={handleResetGame}
-            className="w-full px-4 py-2 bg-red-100 hover:bg-red-200 text-gray-800 rounded border border-red-400 transition-colors font-medium"
-          >
-            Reset Game Progress & Sidebar State
-          </button>
-        </div>
+        <a
+          href="https://discord.gg/dummy-link"
+          target="_blank"
+          rel="noreferrer"
+          className="w-fit px-4 py-2 text-sm font-semibold rounded transition-colors border-hand-drawn"
+        >
+          <img src={discordLogo} alt="Discord logo" className="h-4" />
+        </a>
+      </div>
+      <h2 className="text-lg font-medium text-red-500 mb-4 border-b border-red-500">Reset</h2>
+      <p className="font-newspaper text-gray-800 mb-2 text-xs">
+        Resetting the game will clear all your progress and start you from the beginning.
+      </p>
+      <div>
+        <button
+          onClick={handleResetGame}
+          className="text-sm w-fit px-4 py-2 bg-red-100 hover:bg-red-200 text-red-800 rounded border-hand-drawn transition-colors font-medium"
+        >
+          Reset All Game Progress
+        </button>
       </div>
     </div>
   );

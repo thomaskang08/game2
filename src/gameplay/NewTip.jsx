@@ -19,23 +19,25 @@ const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
       animate={
         isExpanded
           ? {
-              width: '65vw',
-              height: '65vh',
-              left: '50%',
-              top: '50%',
-              x: '-50%',
-              y: '-50%',
-              rotate: 0,
-              opacity: 0.9,
-            }
+            width: '65vw',
+            height: '65vh',
+            maxWidth: '900px',
+            maxHeight: '600px',
+            left: '50%',
+            top: '50%',
+            x: '-50%',
+            y: '-50%',
+            rotate: 0,
+            opacity: 0.9,
+          }
           : {
-              width: '400px',
-              height: '300px',
-              left: 'calc(100vw - 300px)',
-              top: 'calc(100vh - 150px)',
-              rotate: 10,
-              opacity: 1,
-            }
+            width: '400px',
+            height: '300px',
+            left: 'calc(100vw - 300px)',
+            top: 'calc(100vh - 150px)',
+            rotate: 10,
+            opacity: 1,
+          }
       }
       exit={{
         opacity: 0,
