@@ -34,7 +34,7 @@ function SearchEvidence() {
           type="text"
           value={keyword}
           onChange={e => handleSearch(e.target.value)}
-          placeholder="Search by name, address, phone number..."
+          placeholder="Search by name, address, etc..."
           className="w-full px-4 py-2 text-center border-hand-drawn focus:outline-none focus:ring-2 focus:ring-amber-400"
         />
       </div>

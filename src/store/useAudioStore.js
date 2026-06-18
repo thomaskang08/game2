@@ -36,7 +36,8 @@ export const useAudioStore = create(
       },
       playBGM: () => {
         const bgSound = get().bgSound;
-        if (bgSound && !get().musicMuted) {
+        if (bgSound) {
+          set({ musicMuted: false });
           bgSound.volume(get().musicVolume / 100);
           bgSound.play();
         }

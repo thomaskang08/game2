@@ -8,7 +8,6 @@ import usePersonStore from '../store/usePersonStore';
 import { useGameStore } from '../store/useGameStore';
 import NewTip from './NewTip';
 import useSidebarStore from '../store/useSidebarStore';
-import { useZodiacStore } from '../store/useZodiacStore';
 import { useAudioStore } from '../store/useAudioStore';
 import { usePopupStore } from '../store/usePopupStore';
 const Controls = () => {
@@ -36,7 +35,6 @@ const GamePlay = () => {
   const [showPaper, setShowPaper] = useState(false);
   const transformRef = useRef(null);
   const { setIsVisible: setSidebarVisible } = useSidebarStore();
-  const { setVisible: setZodiacVisible } = useZodiacStore();
   const { openPopup } = usePopupStore();
 
   const president = { id: 'pastor-001', ...persons['pastor-001'] };
@@ -98,14 +96,13 @@ const GamePlay = () => {
     setTimeout(() => {
       openPopup(
         'message',
-        `The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses, phone numbers, and other relevant clues, to locate matching records.
+        `The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records.
 `
       );
     }, 5000);
     setTimeout(() => {
       setGameStage('1');
       setSidebarVisible(true);
-      setZodiacVisible(true);
       setDisabled(false);
       playBGM();
     }, 3000);
@@ -286,28 +283,11 @@ const GamePlay = () => {
                   })}
                 </div>
               </PositionRow>
-
-              {/* Congregation Section */}
-              {gameStage === '4' && (
-                <PositionRow title="会众" titleEn="Congregation" small>
-                  <div className="flex gap-10 p-4">
-                    {congregation.map(member => {
-                      return (
-                        <PositionSummaryCard
-                          key={member.id}
-                          person={member}
-                          disabled={disabled}
-                        />
-                      );
-                    })}
-                  </div>
-                </PositionRow>
-              )}
             </div>
           </div>
         </TransformComponent>
         <div className="absolute bottom-4 left-12 flex flex-col gap-2 z-50">
-          <Controls />
+          {gameStage === '1' && <Controls />}
         </div>
       </TransformWrapper>
 

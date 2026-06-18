@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
-import { useZodiacStore } from '../store/useZodiacStore';
 import zodiac0 from '../assets/zodiacs/0.png';
 import zodiac1 from '../assets/zodiacs/1.png';
 import zodiac2 from '../assets/zodiacs/2.png';
@@ -45,10 +44,8 @@ const zodiacData = [
 ];
 
 export default function ZodiacColumn() {
-  const { isVisible } = useZodiacStore();
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
-  if (!isVisible) return null;
 
   return (
     <div className="absolute top-0 left-0 w-[40px] flex flex-col h-screen justify-between py-4 gap-4">

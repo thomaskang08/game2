@@ -26,7 +26,7 @@ This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cu
 
 ---
 
-Note from Beijing: The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses, phone numbers, and other relevant clues, to locate matching records.`,
+Note from Beijing: The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records.`,
 };
 
 export const ANONYMOUS_LETTER_ENGLISH_NO_NOTE = {
