@@ -10,7 +10,7 @@ export const useAudioStore = create(
       sfxVolume: 80,
       sfxMuted: false,
       bgSound: new Howl({
-        src: ['src/assets/bg.mp3'],
+        src: ['./assets/bg.mp3'],
         loop: true,
         volume: 0.3,
       }),
