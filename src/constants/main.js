@@ -43,7 +43,7 @@ export const ESTHER_TESTIMONY = {
 export const FELLOWSHIP_SURVEY = {
   keywords: ['pastorfeng'],
   date: '1993-09',
-  title: 'Fellowship Survey - Autumn 1993',
+  title: 'Fellowship Survey - September 1993',
   revealed: false,
   isRead: false,
   content: `## Beijing Eternal Joy House Church
@@ -369,9 +369,11 @@ export const ANNONYMOUS_REFLECTION = {
   revealed: false,
   title: 'English Gang',
   isRead: false,
-  content: `Ever since the "English Gang" joined, the church has been drifting away from the truth. What troubles me further is that our pastor appears to be turning a blind eye to these changes, whether intentionally or not, and I pray this will be reconsidered.
+  content: `Ever since the "English Gang" joined, the church has been drifting away from the truth. What troubles me further is that our pastor appears to be turning a blind eye to these changes.
 
-First, how come the laowai became a group leader, he only attends services once or twice a month?
+First, the authority given to the professor appears to rest heavily on his academic credentials. Yet for someone held in such high regard, surprisingly little seems to be known about where those qualifications actually came from.
+
+Second, how come the laowai became a group leader, he only attends services once or twice a month?
 
 Also, what kind of church has an English corner right next to the altar?
 
@@ -554,8 +556,6 @@ export const HANNAH_BRIDGE_OF_GRACE = {
 Today marks exactly five years since I joined the church. Reaching this milestone has prompted me to reflect on how far God has brought me, and it feels like the right moment to take a new step in my spiritual journey. In many ways, joining the Bridge of Grace group is my way of celebrating this occasion and embracing the next chapter ahead.
 
 I'm excited to learn, grow, and walk alongside everyone in the group, and I look forward to seeing what God has in store for us together.  
-&nbsp;  
-Hannah
 `,
 };
 
@@ -583,7 +583,9 @@ export const HANNAH_REFLECTION = {
   isRead: false,
   content: `The English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. It is so poetic and captures the essence of what we're trying to do, which is bring eternal joy to this place.
 
-I cannot speak about the English corner without speaking about Bao Laowai. Through every English conversation practice, his consistency and patience left a quiet but lasting mark on the way I see and understand my faith. He is someone I have come to trust deeply.`,
+I cannot speak about the English corner without speaking about Bao Laowai. Through every English conversation practice, his consistency and patience left a quiet but lasting mark on the way I see and understand my faith. He is someone I have come to trust deeply.
+&nbsp;  
+Hannah`,
 };
 
 // bao laowai
