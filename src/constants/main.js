@@ -116,7 +116,7 @@ Things have truly clicked for me here in China. I'm legit now, man. I got my con
 
 I told you this would work out, everything in the past can be forgotten. I'm doing great here, and I hope you are too.
 
-Love,
+Love,  
 Bryan`,
 };
 
@@ -195,18 +195,21 @@ Hannah
 // unlock pastor wang
 export const HONG_KONG_LETTER = {
   keywords: ['principallang', '12gracegardenroad'],
-  date: '1991-11',
+  date: '1993-11',
   title: 'Letter from Hong Kong',
   revealed: false,
   isRead: false,
-  content: `Dear Principal Lang,
+  content: `From:  
+12 Grace Garden Road, Hong Kong  
+
+----
+
+Dear Principal Lang,
 
 We thank the Lord that you are still staying in Beijing, and for the encouraging changes taking place on the mainland. Compared with the uncertainty of previous years, the environment now appears more open.
 
 Most of us here in Hong Kong are praying for you regularly and remembering you with gratitude. We also miss the time in Beijing and the fellowship we shared there.
-
-12 Grace Garden Road
-Hong Kong`,
+`,
 };
 
 export const BAO_SUGGESTION = {
@@ -500,18 +503,18 @@ No further substantive information was provided.
 
 export const YONG_AN_RESTAURANT = {
   date: '1999-09',
-  keywords: ['yonganrestaurant'],
+  keywords: ['yongan'],
   revealed: false,
-  title: 'YONG AN COUPON',
+  title: 'Yong An Coupon',
   isRead: false,
   content: `![coupon](./assets/yongancoupon.png)`,
 };
 
 export const REFLECTION_LETTER_XIAOGAO = {
   date: '1999-10',
-  keywords: ['yonganrestaurant', 'shareyourreflection'],
+  keywords: ['yongan', 'shareyourreflection'],
   revealed: false,
-  title: 'Share Your Reflection II',
+  title: 'Share Your Reflection I',
   isRead: false,
   content: `To the Church Leadership,
 
@@ -531,9 +534,9 @@ export const WU_GE_IMAGE = {
 
 export const PETER_JOIN_RESTAURANT_PHOTO = {
   date: '1995-2',
-  keywords: ['yonganrestaurant'],
+  keywords: ['yongan'],
   revealed: false,
-  title: 'YONG AN gather Image',
+  title: 'Yong An Gathering',
   isRead: false,
   content: `![yongan](./assets/peterYongan.png)`,
 };
@@ -601,7 +604,7 @@ export const PETER_REFLECTION = {
   keywords: ['peter', 'shareyourreflection'],
   date: '2000-07',
   revealed: false,
-  title: 'Share Your Reflection I',
+  title: 'Share Your Reflection II',
   isRead: false,
   content: `I am writing this not in anger, but in clarity.
 
@@ -624,7 +627,7 @@ export const ANNONYMOUS_REFLECTION = {
   keywords: ['englishgang'],
   date: '1999-05',
   revealed: false,
-  title: 'Annonymous Reflection',
+  title: 'English Gang',
   isRead: false,
   content: `Ever since the "English Gang" joined, the church has been drifiting away from the truth. What troubles me further is that our pastor appears to be turning a blind eye to these changes, whether intentionally or not, and I pray this will be reconsidered.
 

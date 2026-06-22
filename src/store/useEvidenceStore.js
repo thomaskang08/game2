@@ -99,7 +99,7 @@ const initialEvidences = [
 ];
 
 export const useEvidenceStore = create(
-  persist(
+  // persist(
   (set, get) => ({
     evidences: initialEvidences,
 
@@ -139,4 +139,4 @@ export const useEvidenceStore = create(
     name: 'evidence-storage',
   }
   )
-);
+// );

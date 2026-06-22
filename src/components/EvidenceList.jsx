@@ -49,7 +49,7 @@ export default function EvidenceList({ evidences }) {
             <img
               src={expandedImage}
               alt="Expanded view"
-              className="max-w-full max-h-full object-contain"
+              className="max-w-[80%] max-h-full object-contain"
               onClick={e => e.stopPropagation()}
             />
           </motion.div>,
