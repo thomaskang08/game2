@@ -12,7 +12,7 @@ export const ANONYMOUS_LETTER = `
 
 export const INTERNAL_NOTICE_PAUSE = {
   keywords: ['tongzhou', 'pastorfeng'],
-  date: '1989-08',
+  date: '1989-10',
   title: 'Internal Notice - Fellowship Pause',
   revealed: false,
   isRead: false,
@@ -93,7 +93,7 @@ Most of us here in Hong Kong are praying for you regularly and remembering you w
 };
 
 export const PETER_JOIN_RESTAURANT_PHOTO = {
-  date: '1995-2',
+  date: '1996-05',
   keywords: ['yongan'],
   revealed: false,
   isRead: false,
@@ -178,7 +178,7 @@ Yong Xing Community Laboratory Middle School
 };
 
 export const MESSAGE_FROM_ISAAC_TO_EUS = {
-  date: '1997-07',
+  date: '1997-08',
   keywords: ['isaac'],
   revealed: false,
   title: 'Spread the News',
@@ -232,7 +232,7 @@ export const ZHENJIU_EVENT_POSTER = {
   content: `
   ## ZHEN JIU HEALTH SEMINAR
 
-  Date: 1998-10-22 · Host: Doctor Z · Ticket: 15 Yuan  
+  Date: 1998-10-12 · Host: Doctor Z · Ticket: 15 Yuan  
 
 ---
 
@@ -261,7 +261,7 @@ export const WANGJIE_CHECKIN_NOTE = {
 
 export const DAVID_TESTIMONTY = {
   keywords: ['david'],
-  date: '1998-11',
+  date: '1998-10',
   title: 'David Testimony',
   revealed: false,
   isRead: false,
@@ -269,7 +269,7 @@ export const DAVID_TESTIMONTY = {
 
 Today, I am joining this church. In the past, during National Day holidays, I used to drink a lot and live without much restraint. For a long time, I struggled with addiction and found it very difficult to overcome. I tried many ways to change myself, but nothing really worked. Eventually, I came to know Jesus and began attending this church, and since then I've started to experience real change in my life.
 
-Even in small things, I notice the difference. I haven't even watched the new Titanic movie, because I know it can stir up lust and isn't good for me. I'm grateful for this new path and the support I've found here.`,
+Even in small things, I notice the difference. I haven't even watched the new "Titanic" movie, because I know it can stir up lust and isn't good for me. I'm grateful for this new path and the support I've found here.`,
 };
 
 export const BAO_SUGGESTION = {
@@ -335,7 +335,7 @@ Peace be with you.
 
 During the welcoming segment in the Zhenjiu event hosted by Doctor Z, the "zodiac game" activity may have been intended as lighthearted interaction, but it caused discomfort and concern for several participants.
 
-Especially for one of the sisters, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to almost falsely join the Year of the Horse group, given she joined in January (as January still belongs to the prior year's cycle). Sadly, she eventually did not participate and left.
+Especially for one of our hospitality volunteers, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to almost falsely join the Year of the Horse group, given she joined in January (as January still belongs to the prior year's cycle). Sadly, she eventually did not participate and left.
 
 Let us instead build an atmosphere where all who come, regardless of background, personality, or interpretation, can feel welcomed and at peace.
 
@@ -405,7 +405,7 @@ I'd like to report on a certain individual, who joined the church right when sch
 };
 
 export const HOUSE_CHURCH_INTRO = {
-  date: '2000-01-01',
+  date: '2000-01',
   keywords: ['eternaljoyhousechurch', '12gracegardenroad'],
   revealed: false,
   title: 'Overseas Missionary Jan. 2000',
@@ -448,7 +448,7 @@ export const LUKE_TO_DOCTOR = {
 
   It's a new millennium, and I have been praying and finally God's time has arrived. He has gifted me the missing knowledge, which is to combine ancient wisdom with the power of the cross.
 
-I joined the church on Easter at 40 years old, and now, I find myself confused by what has changed. I had believed my kidney condition would not progress to failure before I turned fifty, yet things are not as I expected. 
+I joined the church on [Qingming](<Qingming (清明), or Tomb-Sweeping Day, falls on April 4th or 5th each year>) at 40 years old, and now, I find myself confused by what has changed. I had believed my kidney condition would not progress to failure before I turned fifty, yet things are not as I expected. 
 
 Still, I hold onto the sense that I've found something meaningful, something I can only describe as a convergence of Chinese medicine and prayer, a kind of secret I believe points toward heaven.
 
@@ -464,7 +464,7 @@ export const UNIT_3667 = {
   isRead: false,
   content: `Praise the Lord! Starting in April, our new meeting place will be ready for gatherings. Going forward, please join us at Unit 3, 667 Hao.
 
-This is a much larger space, and the number 667 itself is a blessing we give thanks for.
+This is a much larger space, and the number 667 itself is a blessing we give thanks for in this Year of the Dragon.
 
 In our first gathering at the new location, we will welcome pastor Feng from TongZhou as a guest speaker, who was sent to prison more than ten years ago. We will also welcome a new member. We thank the Lord that this is a season of greater peace and safety.
 
@@ -551,7 +551,7 @@ export const HANNAH_BRIDGE_OF_GRACE = {
   title: 'New Sister Joins Bridge of Grace',
   revealed: false,
   isRead: false,
-  content: `I love the name *Bridge of Grace*. It feels poetic and beautifully captures the heart of what we're trying to build together.
+  content: `I love the name *Bridge of Grace*. It is so poetic and captures the essence of what we're trying to do.
 
 Today marks exactly five years since I joined the church. Reaching this milestone has prompted me to reflect on how far God has brought me, and it feels like the right moment to take a new step in my spiritual journey. In many ways, joining the Bridge of Grace group is my way of celebrating this occasion and embracing the next chapter ahead.
 
@@ -581,7 +581,7 @@ export const HANNAH_REFLECTION = {
   title: 'Grateful of Bridge of Grace',
   revealed: false,
   isRead: false,
-  content: `The English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. It is so poetic and captures the essence of what we're trying to do, which is bring eternal joy to this place.
+  content: `I have led the Unit 2 Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. It is so poetic and captures the essence of what we're trying to do. We are bringing eternal joy to this place.
 
 I cannot speak about the English corner without speaking about Bao Laowai. Through every English conversation practice, his consistency and patience left a quiet but lasting mark on the way I see and understand my faith. He is someone I have come to trust deeply.
 &nbsp;  
@@ -633,34 +633,42 @@ Let's speak soon and make sure your involvement aligns clearly with the directio
 };
 
 export const RECEIPT_HONG_KONG = {
-  date: '2002-7',
+  date: '2002-07',
   title: 'Letter to Hong Kong',
   revealed: false,
   isRead: false,
   content: `A letter provided by Hong Kong from Li:
   
-  Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review. The quarterly figures are presented below and, I believe, speak for themselves.
+  Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review: quarterly totals through 2000, and the monthly ledger for 2001. I believe the figures speak for themselves.
 
-| Month   | Donation |
+| Quarter beginning | Donation |
 | ------- | -------------: |
 | 1998-04 |            ¥303 |
 | 1998-07 |            ¥311 |
 | 1998-10 |            ¥298 |
 | 1999-01 |            ¥982 |
-| 1999-04 |           ¥733 |
-| 1999-07 |           ¥517 |
-| 1999-10 |           ¥825 |
-| 2000-01 |           ¥839 |
+| 1999-04 |            ¥733 |
+| 1999-07 |            ¥517 |
+| 1999-10 |            ¥825 |
+| 2000-01 |            ¥839 |
 | 2000-04 |          ¥11021 |
 | 2000-07 |          ¥17935 |
 | 2000-10 |          ¥18743 |
-| 2001-01 |          ¥17088 |
-| 2001-04 |          ¥16812 |
-| 2001-07 |          ¥17532 |
-| 2001-10 |            ¥423 |
-| 2002-01 |            ¥521 |
-| 2002-04 |            ¥281 |
-| 2002-07 |            ¥931 |
+
+| Month   | Donation |
+| ------- | -------------: |
+| 2001-01 |           ¥5696 |
+| 2001-02 |           ¥5512 |
+| 2001-03 |           ¥5880 |
+| 2001-04 |           ¥5604 |
+| 2001-05 |           ¥5802 |
+| 2001-06 |            ¥141 |
+| 2001-07 |            ¥163 |
+| 2001-08 |            ¥119 |
+| 2001-09 |            ¥141 |
+| 2001-10 |            ¥187 |
+| 2001-11 |            ¥152 |
+| 2001-12 |            ¥182 |
 `,
 };
 
@@ -740,7 +748,7 @@ This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cu
 
 ---
 
-Note from Beijing: The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records.`,
+Note from Beijing: The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records. Note that a joining date is the date a person was formally received as a member; some attended gatherings long before joining.`,
 };
 
 // ---- no date: kept at the bottom, original relative order preserved ----

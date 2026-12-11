@@ -96,7 +96,7 @@ const GamePlay = () => {
     setTimeout(() => {
       openPopup(
         'message',
-        `The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records.
+        `The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records. Note that a joining date is the date a person was formally received as a member; some attended gatherings long before joining.
 `
       );
     }, 5000);

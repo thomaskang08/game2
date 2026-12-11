@@ -91,8 +91,8 @@ const INITIAL_PERSONS = {
     joinMonth: 9,
   },
   'groupleader-002': {
-    name: '王舒雅',
-    nameEn: 'Wang Shuya',
+    name: '林舒雅',
+    nameEn: 'Lin Shuya',
     details: '二单元查经聚会',
     photo: wangshuya,
     detailsEn: 'Unit 2 Bible Study',
@@ -267,6 +267,20 @@ const usePersonStore = create(
     }),
     {
       name: 'person-store',
+      // Keep only the player's progress from a saved game; names, photos and
+      // dates always come from the current build so content updates show up.
+      merge: (persisted, current) => ({
+        ...current,
+        persons: Object.fromEntries(
+          Object.entries(current.persons).map(([id, person]) => [
+            id,
+            {
+              ...person,
+              guessedDate: persisted?.persons?.[id]?.guessedDate ?? false,
+            },
+          ])
+        ),
+      }),
     }
   )
 );

@@ -137,6 +137,21 @@ export const useEvidenceStore = create(
   }),
   {
     name: 'evidence-storage',
+    // Keep only the player's progress from a saved game; document text always
+    // comes from the current build so content updates show up.
+    merge: (persisted, current) => {
+      const saved = new Map(
+        (persisted?.evidences ?? []).map(evidence => [evidence.title, evidence])
+      );
+      return {
+        ...current,
+        evidences: current.evidences.map(evidence => ({
+          ...evidence,
+          revealed: saved.get(evidence.title)?.revealed ?? evidence.revealed,
+          isRead: saved.get(evidence.title)?.isRead ?? evidence.isRead,
+        })),
+      };
+    },
   }
   )
 );
