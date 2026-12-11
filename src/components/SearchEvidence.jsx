@@ -1,19 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Search } from 'lucide-react';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import EvidenceList from './EvidenceList';
-
-const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-
-const summarize = ({ query, newTitles, foundTitles }) => {
-  if (newTitles.length > 0) {
-    return `${plural(newTitles.length, 'new document')} for "${query}".`;
-  }
-  if (foundTitles.length > 0) {
-    return `Nothing new. ${plural(foundTitles.length, 'document')} you already have mention${foundTitles.length === 1 ? 's' : ''} "${query}".`;
-  }
-  return `No records for "${query}".`;
-};
 
 function SearchEvidence() {
   const [query, setQuery] = useState('');
@@ -36,23 +25,32 @@ function SearchEvidence() {
   };
 
   // Read the documents from the store so "read" marks stay up to date.
-  const newDocuments = result
-    ? evidences.filter(evidence => result.newTitles.includes(evidence.title))
-    : [];
-  const foundDocuments = result
-    ? evidences.filter(evidence => result.foundTitles.includes(evidence.title))
+  const documents = result
+    ? evidences.filter(
+        evidence =>
+          result.newTitles.includes(evidence.title) ||
+          result.foundTitles.includes(evidence.title)
+      )
     : [];
 
   return (
     <div className="mt-4 mb-6 px-3">
-      <form className="text-center" onSubmit={handleSubmit}>
+      <form className="flex items-stretch gap-2" onSubmit={handleSubmit}>
         <input
           type="text"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Search a name, address, etc. and press Enter"
-          className="w-full px-4 py-2 text-center border-hand-drawn focus:outline-none focus:ring-2 focus:ring-amber-400"
+          placeholder="Search a name, address, etc."
+          className="flex-1 min-w-0 px-4 py-2 text-center border-hand-drawn focus:outline-none focus:ring-2 focus:ring-amber-400"
         />
+        <button
+          type="submit"
+          aria-label="Search"
+          title="Search (Enter)"
+          className="px-3 border-hand-drawn hover:bg-amber-300 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <Search size={18} />
+        </button>
       </form>
 
       <AnimatePresence mode="wait">
@@ -65,28 +63,17 @@ function SearchEvidence() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
           >
-            <p className="text-sm text-center mb-4">{summarize(result)}</p>
-
-            {newDocuments.length > 0 && (
-              <>
-                <p className="text-xs font-bold uppercase mb-2">New</p>
-                <EvidenceList
-                  evidences={newDocuments}
-                  highlightTerms={result.terms}
-                />
-              </>
+            {documents.length === 0 && (
+              <p className="text-sm text-center">
+                No records for "{result.query}".
+              </p>
             )}
 
-            {foundDocuments.length > 0 && (
-              <>
-                <p className="text-xs font-bold uppercase mb-2">
-                  Already found
-                </p>
-                <EvidenceList
-                  evidences={foundDocuments}
-                  highlightTerms={result.terms}
-                />
-              </>
+            {documents.length > 0 && (
+              <EvidenceList
+                evidences={documents}
+                highlightTerms={result.terms}
+              />
             )}
           </motion.div>
         )}
