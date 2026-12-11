@@ -243,7 +243,7 @@ export const ZHENJIU_EVENT_POSTER = {
 
 export const SERMON_2 = {
   keywords: ['haiou'],
-  date: '1998-10',
+  date: '1997-09',
   title: 'English Corner I',
   revealed: false,
   isRead: false,
@@ -290,7 +290,7 @@ It may also be helpful to include photographs of workers, laborers, and families
 
 In addition, it may be appropriate to mention the need for additional funds for Bibles and related materials for new believers.
 
-Finally, it may be prudent to confirm that 12 Grace Garden Road remains an appropriate correspondence address, given the recent political transition and the administrative changes now underway in Hong Kong.
+Finally, it may be prudent to confirm that 12 Grace Garden Road remains an appropriate correspondence address, given the political transition [last year](<The return of Hong Kong to China>) and the administrative changes now underway in Hong Kong.
 `,
 };
 
@@ -365,7 +365,7 @@ Body Support Ministry
 
 export const ANNONYMOUS_REFLECTION = {
   keywords: ['englishgang'],
-  date: '1999-05',
+  date: '2001-12',
   revealed: false,
   title: 'English Gang',
   isRead: false,
@@ -379,7 +379,7 @@ Also, what kind of church has an English corner right next to the altar?
 
 Certain people seem to be busy worshipping foreigners, and think they are above everyone else.
 
-This grieves me especially because of what we stand to lose. Brother Z, a gifted healer and newer member of our congregation, had been leading us in deeply meaningful discussions. We were growing closer and closer to unlocking the true essence of "Heaven Secret". Yet rather than nurturing this pursuit, the group has undermined Brother Z's role.
+This grieves me especially because of what we stand to lose. Brother Z, a gifted healer in our congregation, had been leading us in deeply meaningful discussions. We were growing closer and closer to unlocking the true essence of "Heaven Secret". Yet rather than nurturing this pursuit, the group has undermined Brother Z's role.
 
 Christianity is not about western culture, certainly not about learning English. I sincerely hope we can address this issue as God's servants."`,
 };

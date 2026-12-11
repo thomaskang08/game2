@@ -46,7 +46,7 @@ const INITIAL_PERSONS = {
   },
   'elder-001': {
     name: '徐海波',
-    nameEn: 'Sun Haibo',
+    nameEn: 'Xu Haibo',
     photo: xu,
     details: '文书工作',
     detailsEn: 'Secretary',
@@ -168,8 +168,8 @@ const INITIAL_PERSONS = {
     details: '敬拜义工',
     photo: zheyu,
     detailsEn: 'Worship',
-    joinYear: 1998,
-    joinMonth: 2,
+    joinYear: 1997,
+    joinMonth: 9,
   },
   'volunteer-006': {
     name: '赵延龙',
