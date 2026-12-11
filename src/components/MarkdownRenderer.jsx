@@ -3,13 +3,48 @@ import remarkGfm from 'remark-gfm';
 import { Tooltip } from 'react-tooltip';
 import { isImageOnly } from './EvidenceList';
 
-export default function MarkdownRenderer({ content, onImageClick }) {
+// Wraps whole-word matches of the searched terms in <mark>.
+const highlightPlugin = terms => () => tree => {
+  const pattern = new RegExp(`\\b(${terms.join('|')})\\b`, 'gi');
+  const walk = node => {
+    if (!node.children) return;
+    node.children = node.children.flatMap(child => {
+      if (child.type !== 'text') {
+        walk(child);
+        return [child];
+      }
+      return child.value
+        .split(pattern)
+        .map((part, index) =>
+          index % 2 === 1
+            ? {
+                type: 'element',
+                tagName: 'mark',
+                properties: {},
+                children: [{ type: 'text', value: part }],
+              }
+            : { type: 'text', value: part }
+        )
+        .filter(part => part.type === 'element' || part.value !== '');
+    });
+  };
+  walk(tree);
+};
+
+export default function MarkdownRenderer({
+  content,
+  onImageClick,
+  highlightTerms,
+}) {
   const shouldAddPadding = !isImageOnly(content);
   return (
     <>
       <Tooltip id="link-tooltip" style={{ maxWidth: '100%', width: 'auto' }} />
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={
+          highlightTerms?.length ? [highlightPlugin(highlightTerms)] : []
+        }
         urlTransform={url => url}
         components={{
           a: ({ href, children, ...props }) => {
@@ -33,6 +68,7 @@ export default function MarkdownRenderer({ content, onImageClick }) {
               onClick={e => onImageClick?.(props.src, e)}
             />
           ),
+          mark: props => <mark className="bg-amber-300 rounded-sm" {...props} />,
           h1: props => (
             <h1 className="text-lg font-bold mb-2 mt-3" {...props} />
           ),

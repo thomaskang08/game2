@@ -74,7 +74,7 @@ Esther`,
 };
 
 export const HONG_KONG_LETTER = {
-  keywords: ['principallang', '12gracegardenroad'],
+  keywords: ['principallang', 'lang', '12gracegardenroad', 'gracegardenroad'],
   date: '1993-11',
   title: 'Letter from Hong Kong',
   revealed: false,
@@ -103,7 +103,7 @@ export const PETER_JOIN_RESTAURANT_PHOTO = {
 
 // Bryan Stenburg
 export const REJECTION_LETTER = {
-  keywords: ['bryanstenburg'],
+  keywords: ['bryanstenburg', 'bryan', 'stenburg'],
   date: '1996-03',
   title: 'Rejection Letter',
   revealed: false,
@@ -129,7 +129,7 @@ March 17, 1996
 
 export const WU_GE_IMAGE = {
   date: '1996-05',
-  keywords: ['lambseller'],
+  keywords: ['lambseller', 'wuge'],
   revealed: false,
   title: 'Labor Day Celebration',
   isRead: false,
@@ -141,6 +141,7 @@ export const WU_GE_IMAGE = {
 export const WELCOME_LETTER_PROF_LI = {
   keywords: [
     'midwesterninternationaluniversity',
+    'midwestern',
     'beijingtelecommunicationsandenglishuniversity',
   ],
   date: '1996-09',
@@ -225,7 +226,7 @@ export const TITNAIC_POSTER = {
 
 export const ZHENJIU_EVENT_POSTER = {
   date: '1998-10',
-  keywords: ['zhenjiuevent'],
+  keywords: ['zhenjiuevent', 'zhenjiu'],
   revealed: false,
   title: 'Zhenjiu Event Pamphlet',
   isRead: false,
@@ -273,7 +274,7 @@ Even in small things, I notice the difference. I haven't even watched the new "T
 };
 
 export const BAO_SUGGESTION = {
-  keywords: ['12gracegardenroad'],
+  keywords: ['12gracegardenroad', 'gracegardenroad'],
   date: '1998-12',
   title: 'Suggestions from Bao',
   revealed: false,
@@ -304,7 +305,7 @@ export const PETER_ENGLISH_CORNER = {
 };
 
 export const PETER_LETER = {
-  keywords: ['zhenjiuevent'],
+  keywords: ['zhenjiuevent', 'zhenjiu'],
   date: '1999-01',
   title: 'Feedback Letters - Zhenjiu',
   revealed: false,
@@ -406,7 +407,7 @@ I'd like to report on a certain individual, who joined the church right when sch
 
 export const HOUSE_CHURCH_INTRO = {
   date: '2000-01',
-  keywords: ['eternaljoyhousechurch', '12gracegardenroad'],
+  keywords: ['eternaljoyhousechurch', 'eternaljoy', '12gracegardenroad', 'gracegardenroad'],
   revealed: false,
   title: 'Overseas Missionary Jan. 2000',
   isRead: false,
@@ -473,7 +474,7 @@ Again, please share feedback through the "Share Your Reflection" form. For safet
 };
 
 export const BRIDGE_OF_GRACE_ANNOUNCEMENT = {
-  keywords: ['professorl', 'bridgeofgrace'],
+  keywords: ['professorl', 'professorli', 'bridgeofgrace'],
   date: '2000-05',
   title: 'Bridge of Grace Announcement',
   revealed: false,
@@ -527,7 +528,7 @@ Anyway I'm going with Kurt.
 };
 
 export const MOM_LETTER = {
-  keywords: ['bryanstenburg', 'jonathanstenburg'],
+  keywords: ['bryanstenburg', 'bryan', 'stenburg', 'jonathanstenburg', 'jonathan'],
   date: '2001-11',
   title: 'Letter to Family',
   revealed: false,
@@ -591,7 +592,7 @@ Hannah`,
 // bao laowai
 export const TRANSLATION_NOTE = {
   date: '2002-01',
-  keywords: ['baolaowai'],
+  keywords: ['baolaowai', 'bao', 'laowai'],
   revealed: false,
   title: 'Translation Note',
   isRead: false,
@@ -835,21 +836,21 @@ Esther stopped short of accusing Peter of any involvement in Bryan's disappearan
 };
 
 export const INTERVIEW_ZHEYU_PART1 = {
-  content: `Field Note: Brother Zheyu stated that Bryan was generally associated with the English gang group. According to Zheyu, this group drew resentment from more traditional members of the fellowship, which he called the "Glory China Group," he believed they were jealous of the attention.
+  content: `Field Note: Brother Cui Yu stated that Bryan was generally associated with the English gang group. According to Cui Yu, this group drew resentment from more traditional members of the fellowship, which he called the "Glory China Group," he believed they were jealous of the attention.
 
-"It was definitely them, the pastor even stopped caring much about the old members, while giving more tolerance to the English gang." Zheyu said. "Somehow they thought I was part of that group too."
+"It was definitely them, the pastor even stopped caring much about the old members, while giving more tolerance to the English gang." Cui Yu said. "Somehow they thought I was part of that group too."
 
-Zheyu explained that he was not closely aligned with the foreigner-friendly side. "Maybe because I play guitar," he said. "I joined Professor L's English Corner, 'Bridge of Grace,' for about a month, but that was all. I'm really in neither group. You really shouldn't interview me." 
+Cui Yu explained that he was not closely aligned with the foreigner-friendly side. "Maybe because I play guitar," he said. "I joined Professor L's English Corner, 'Bridge of Grace,' for about a month, but that was all. I'm really in neither group. You really shouldn't interview me." 
 
 ----
 
-In a second interview, Brother Zheyu appeared more agitated.
+In a second interview, Brother Cui Yu appeared more agitated.
 
-Zheyu stated: "It's none of these educated fools. They don't have the balls."
+Cui Yu stated: "It's none of these educated fools. They don't have the balls."
 
 When pressed to clarify, he shifted suspicion toward David.
 
-Zheyu claimed that David's wife, Ruth, works in a massage clinic and that a photograph exists showing her with the laowai. "That could get you killed," he said.
+Cui Yu claimed that David's wife, Ruth, works in a massage clinic and that a photograph exists showing her with the laowai. "That could get you killed," he said.
 
 He did not provide further evidence for these claims.`,
 };

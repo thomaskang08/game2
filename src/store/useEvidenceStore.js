@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { parseQuery, unlocksEvidence, mentionsQuery } from '../utils/search';
 import {
   LUKE_TO_KURT,
   HANNAH_BRIDGE_OF_GRACE,
@@ -103,26 +104,33 @@ export const useEvidenceStore = create(
   (set, get) => ({
     evidences: initialEvidences,
 
-    revealEvidence: keyword => {
-      const normalizedKeyword = keyword.toLowerCase().replace(/[^a-z0-9]/g, '');
+    // Unlocks documents whose keyword was searched, and reports which
+    // already-found documents mention the query.
+    searchEvidence: query => {
+      const parsedQuery = parseQuery(query);
+      const newTitles = [];
+      const foundTitles = [];
 
-      const matchingItems = get().evidences.filter(evidence =>
-        evidence.keywords?.some(evidenceKeyword =>
-          normalizedKeyword.includes(evidenceKeyword.toLowerCase())
-        )
-      );
+      get().evidences.forEach(evidence => {
+        const unlocks = unlocksEvidence(evidence, parsedQuery);
+        if (!evidence.revealed) {
+          if (unlocks) newTitles.push(evidence.title);
+        } else if (unlocks || mentionsQuery(evidence, parsedQuery)) {
+          foundTitles.push(evidence.title);
+        }
+      });
 
-      set(state => ({
-        evidences: state.evidences.map(evidence =>
-          evidence.keywords?.some(evidenceKeyword =>
-            normalizedKeyword.includes(evidenceKeyword.toLowerCase())
-          )
-            ? { ...evidence, revealed: true }
-            : evidence
-        ),
-      }));
+      if (newTitles.length > 0) {
+        set(state => ({
+          evidences: state.evidences.map(evidence =>
+            newTitles.includes(evidence.title)
+              ? { ...evidence, revealed: true }
+              : evidence
+          ),
+        }));
+      }
 
-      return matchingItems.map(item => ({ ...item, revealed: true }));
+      return { newTitles, foundTitles, terms: parsedQuery.terms };
     },
 
     markAsRead: title => {

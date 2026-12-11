@@ -11,7 +11,7 @@ export const isImageOnly = content => {
   return lines.every(line => line.trim().startsWith('!['));
 };
 
-export default function EvidenceList({ evidences }) {
+export default function EvidenceList({ evidences, highlightTerms }) {
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [expandedImage, setExpandedImage] = useState(null);
   const markAsRead = useEvidenceStore(state => state.markAsRead);
@@ -93,6 +93,7 @@ export default function EvidenceList({ evidences }) {
                     >
                       <MarkdownRenderer
                         content={evidence.content}
+                        highlightTerms={highlightTerms}
                         onImageClick={openExpandedImage}
                       />
                     </div>
