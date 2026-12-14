@@ -21,7 +21,8 @@ const ROLE_MAP = {
 };
 
 const EXTRA_INFO_MAP = {
-  'pastor-001': 'Field Note: Known as Principal Lang. No longer in Beijing.',
+  'pastor-001':
+    'Field Note: Principal of Yong Xing Community Laboratory Middle School, known as Principal Shi. No longer in Beijing.',
   'elder-002': RECEIPT_HONG_KONG.content,
   'deacon-001': INTERVIEW_TRANSCRIPT_ESTHER.content,
   'deacon-002':

@@ -74,7 +74,7 @@ Esther`,
 };
 
 export const HONG_KONG_LETTER = {
-  keywords: ['principallang', 'lang', '12gracegardenroad', 'gracegardenroad'],
+  keywords: ['principalshi', 'shi', '12gracegardenroad', 'gracegardenroad'],
   date: '1993-11',
   title: 'Letter from Hong Kong',
   revealed: false,
@@ -84,7 +84,7 @@ export const HONG_KONG_LETTER = {
 
 ----
 
-Dear Principal Lang,
+Dear Principal Shi,
 
 We thank the Lord that you are still staying in Beijing, and for the encouraging changes taking place on the mainland. Compared with the uncertainty of previous years, the environment now appears more open.
 
@@ -152,9 +152,9 @@ export const WELCOME_LETTER_PROF_LI = {
 
 Dear Brothers and Sisters,
 
-We thank the Lord for the start of a new semester, and that a Professor has graciously agreed to serve as an elder among us.
+We thank the Lord for the start of a new semester, and that Professor L has graciously agreed to serve as an elder among us.
 
-For safety reasons, his name cannot yet be disclosed, but he is a professor who graduated from Midwestern International University and, after returning to China, served for many years as a lecturer in Beijing Telecommunications and English University. He has recently been transferred to the middle school as a senior teacher.
+For safety reasons, his full name cannot yet be disclosed, but he is a professor who graduated from Midwestern International University and, after returning to China, served for many years as a lecturer in Beijing Telecommunications and English University. He has recently been transferred to the middle school as a senior teacher.
 
 Please pray for him as he begins this new responsibility, that the Lord would grant him wisdom, strength, and grace in his service to the fellowship.
 `,
@@ -330,7 +330,7 @@ export const ZODIAC_COMPLAINT = {
   revealed: false,
   title: 'Zodiac Complaint',
   isRead: false,
-  content: `Dear Principal,
+  content: `Dear Principal Shi,
 
 Peace be with you.
 
@@ -370,9 +370,9 @@ export const ANNONYMOUS_REFLECTION = {
   revealed: false,
   title: 'English Gang',
   isRead: false,
-  content: `Ever since the "English Gang" joined, the church has been drifting away from the truth. What troubles me further is that our pastor appears to be turning a blind eye to these changes.
+  content: `Ever since the "English Gang" joined, the church has been drifting away from the truth. What troubles me further is that Principal Shi appears to be turning a blind eye to these changes.
 
-First, the authority given to the professor appears to rest heavily on his academic credentials. Yet for someone held in such high regard, surprisingly little seems to be known about where those qualifications actually came from.
+First, the authority given to Professor L appears to rest heavily on his academic credentials. Yet for someone held in such high regard, surprisingly little seems to be known about where those qualifications actually came from.
 
 Second, how come the laowai became a group leader, he only attends services once or twice a month?
 
@@ -507,7 +507,7 @@ Specifically, I am concerned by the divisive direction being encouraged by Esthe
 
 Esther being a deacon, and Luke an elder, their behavior has created speculation instead of clarity, and distance instead of unity. They coined the term "The English Gang" like we are in some revolution twenty years ago, that says enough of their character. 
 
-Remember that Professor L started the English corner group only after serving in the church for four years. He never came with any intention of "taking over" the church. I firmly believe his intentions came from a sincere place of love, service, and care for others.
+Remember that Professor L, our elder, started the English corner group only after serving in the church for four years. He never came with any intention of "taking over" the church. I firmly believe his intentions came from a sincere place of love, service, and care for others.
 
 Peter
 `,
@@ -602,7 +602,7 @@ Thank you again for your help with translating the "Chart of Servants", and lead
 
 Regarding your translation work, to preserve the authenticity, we have chosen to use members' real names. As a result, this document is very sensitive; I would appreciate it if you could keep these materials strictly confidential and not share them beyond those directly involved in the translation.
 
-Also, when translating Chinese names into English, please retain the traditional Chinese name order, with the family name first and the given name second (for example, Lang Wei rather than Wei Lang).
+Also, when translating Chinese names into English, please retain the traditional Chinese name order, with the family name first and the given name second (for example, Shi Wei rather than Wei Shi).
 
 Thank you for your understanding and assistance.`,
 };
@@ -638,7 +638,7 @@ export const RECEIPT_HONG_KONG = {
   title: 'Letter to Hong Kong',
   revealed: false,
   isRead: false,
-  content: `A letter provided by Hong Kong from Li:
+  content: `A letter from Li Yingqiang to Hong Kong, provided by Hong Kong:
   
   Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review: quarterly totals through 2000, and the monthly ledger for 2001. I believe the figures speak for themselves.
 
@@ -815,11 +815,11 @@ She expressed discomfort regarding recent perceptions forming within the fellows
 
 She expressed that the laowai can be "overly forward" in social settings and lacks subtlety in understanding local sensitivities.
 
-She said she had absolutely nothing to do with the laowai. And suggested looking into Principal Lang and his daughter. 
+She said she had absolutely nothing to do with the laowai. And suggested looking into Principal Shi and his daughter. 
 
-According to her, rumors had been circulating that Principal Lang was pressuring his daughter and laowai into marriage. She claimed the principal was fixated on the idea of them relocating to America, viewing it as their only viable path forward. She noted that Lang had made his daughter a church member the same month the laowai began attending, a timing many found suspicious.
+According to her, rumors had been circulating that Principal Shi was pressuring his daughter and laowai into marriage. She claimed Principal Shi was fixated on the idea of them relocating to America, viewing it as their only viable path forward. She noted that Principal Shi had made his daughter a church member the same month the laowai began attending, a timing many found suspicious.
 
-"If the laowai is missing," she added, "it's worth asking whether he was having second thoughts about the Pastor's so-called 'big plan.'"`,
+"If the laowai is missing," she added, "it's worth asking whether he was having second thoughts about Principal Shi's so-called 'big plan.'"`,
 };
 
 export const INTERVIEW_TRANSCRIPT_ESTHER = {
@@ -827,8 +827,8 @@ export const INTERVIEW_TRANSCRIPT_ESTHER = {
 
 Esther offered three observations:
 
-1. Peter had once led the English Corner before the role was taken over by the laowai, a change she believed affected him deeply.
-1. Peter and Professor L had worked on a translation rendered as Everlasting Prosperity, but the laowai later proposed a simpler alternative, causing Peter to lose face.
+1. Peter had been expected to lead the English Corner, but the role went to the laowai instead, a change she believed affected him deeply.
+1. Peter and Professor L had defended the church's old English name, Everlasting Prosperity, but the laowai's simpler alternative was adopted, causing Peter to lose face.
 1. Peter owned a HaiOu camera, but after the laowai arrived with a Nikon, Esther felt Peter once again found himself overshadowed.
 
 Esther stopped short of accusing Peter of any involvement in Bryan's disappearance. However, she stated that problems began long before Bryan vanished and identified the arrival of the "English gang" as the turning point. She declined to elaborate further and suggested investigators speak with Peter directly.
@@ -838,7 +838,7 @@ Esther stopped short of accusing Peter of any involvement in Bryan's disappearan
 export const INTERVIEW_ZHEYU_PART1 = {
   content: `Field Note: Brother Cui Yu stated that Bryan was generally associated with the English gang group. According to Cui Yu, this group drew resentment from more traditional members of the fellowship, which he called the "Glory China Group," he believed they were jealous of the attention.
 
-"It was definitely them, the pastor even stopped caring much about the old members, while giving more tolerance to the English gang." Cui Yu said. "Somehow they thought I was part of that group too."
+"It was definitely them, Principal Shi even stopped caring much about the old members, while giving more tolerance to the English gang." Cui Yu said. "Somehow they thought I was part of that group too."
 
 Cui Yu explained that he was not closely aligned with the foreigner-friendly side. "Maybe because I play guitar," he said. "I joined Professor L's English Corner, 'Bridge of Grace,' for about a month, but that was all. I'm really in neither group. You really shouldn't interview me." 
 
