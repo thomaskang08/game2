@@ -1,5 +1,6 @@
 import GamePlay from './GamePlay';
 import Sidebar from '../components/Sidebar';
+import Notebook from '../components/Notebook';
 import ZodiacColumn from '../components/ZodiacColumn';
 import usePersonStore from '../store/usePersonStore';
 import { useGameStore } from '../store/useGameStore';
@@ -26,6 +27,7 @@ function GameOrchestrator() {
     <div className="relative w-screen h-screen overflow-hidden">
       <GamePlay />
       <ZodiacColumn />
+      <Notebook />
       <Sidebar />
 
       <AnimatePresence>

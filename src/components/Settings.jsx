@@ -5,6 +5,7 @@ import { useGameStore } from '../store/useGameStore';
 import useSidebarStore from '../store/useSidebarStore';
 import { useSceneStore } from '../store/useSceneStore';
 import { useAudioStore } from '../store/useAudioStore';
+import { useNotebookStore } from '../store/useNotebookStore';
 import { Volume, VolumeX } from 'lucide-react';
 import discordLogo from '../assets/Discord-Logo-Blurple.svg';
 
@@ -55,6 +56,7 @@ function Settings() {
   const resetSceneStore = useSceneStore(state => state.resetStore);
   const setGameStage = useGameStore(state => state.setGameStage);
   const setIsVisible = useSidebarStore(state => state.setIsVisible);
+  const resetNotebook = useNotebookStore(state => state.resetStore);
 
   const handleResetGame = () => {
     setShowConfirm(true);
@@ -67,6 +69,7 @@ function Settings() {
     resetEvidences();
     resetStore();
     resetSceneStore();
+    resetNotebook();
     window.location.reload();
   };
 
