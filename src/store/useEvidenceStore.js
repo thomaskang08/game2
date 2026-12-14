@@ -45,6 +45,7 @@ import {
   HANNAH_REFLECTION,
   BAO_SUGGESTION
 } from '../constants/main';
+import { REPORTS } from '../constants/reports';
 
 // ox-demons and snake spirit: photo with text
 // Yong Xing Community Laboratory Middle School: Affiliation of BTE University. Part of the plan for middle school and elementary, however no elementary due to budget.
@@ -97,6 +98,8 @@ const initialEvidences = [
   PETER_ENGLISH_CORNER,
   WANGJIE_CHECKIN_NOTE,
   SERMON_2,
+  // Beijing's reports on the suspects, released during the ending.
+  ...Object.values(REPORTS),
 ];
 
 export const useEvidenceStore = create(
@@ -131,6 +134,28 @@ export const useEvidenceStore = create(
       }
 
       return { newTitles, foundTitles, terms: parsedQuery.terms };
+    },
+
+    revealEvidence: title => {
+      set(state => ({
+        evidences: state.evidences.map(evidence =>
+          evidence.title === title ? { ...evidence, revealed: true } : evidence
+        ),
+      }));
+    },
+
+    // Opens every document the player never found, and says how many.
+    revealAll: () => {
+      const hidden = get().evidences.filter(evidence => !evidence.revealed);
+      if (hidden.length > 0) {
+        set(state => ({
+          evidences: state.evidences.map(evidence => ({
+            ...evidence,
+            revealed: true,
+          })),
+        }));
+      }
+      return hidden.length;
     },
 
     markAsRead: title => {

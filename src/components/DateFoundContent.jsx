@@ -81,8 +81,8 @@ export default function DateFoundContent({ person }) {
         </div>
         <div className="p-4 pt-8 flex-1 min-h-0 overflow-y-auto">
           <p className="text-md text-gray-600 mb-4">
-            {person.nameEn} joined in {monthName} {person.joinYear}. He served
-            as a {positionTitle}
+            {person.nameEn} joined in {monthName} {person.joinYear} and served
+            as {/^[AEIOU]/.test(positionTitle) ? 'an' : 'a'} {positionTitle}
             {person.detailsEn && `, responsible for ${person.detailsEn}`}.
           </p>
           {extraInfo && (

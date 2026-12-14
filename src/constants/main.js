@@ -276,12 +276,12 @@ Even in small things, I notice the difference. I haven't even watched the new "T
 export const BAO_SUGGESTION = {
   keywords: ['12gracegardenroad', 'gracegardenroad'],
   date: '1998-12',
-  title: 'Suggestions from Bao',
+  title: 'Suggestions from Bao Laowai',
   revealed: false,
   isRead: false,
   content: `1998-12-11
   
-  Thank you for trusting me to prepare the English introduction for overseas publication. I am also willing for my Chinese nickname to be used as the correspondence contact for overseas inquiries, as requested.
+  Thank you for trusting me to prepare the English introduction for overseas publication. I am also willing for my Chinese nickname to be used as the correspondence contact for overseas inquiries, as requested. Since I already travel to Hong Kong every few months to renew my visa, I can collect letters and donations there in person and bring them back.
 
 I have reviewed the materials and would suggest a few adjustments before finalizing the draft.
 
@@ -374,7 +374,7 @@ export const ANNONYMOUS_REFLECTION = {
 
 First, the authority given to Professor L appears to rest heavily on his academic credentials. Yet for someone held in such high regard, surprisingly little seems to be known about where those qualifications actually came from.
 
-Second, how come the laowai became a group leader, he only attends services once or twice a month?
+Second, how come Bao Laowai became a group leader, he is away in Hong Kong half the time and only attends services once or twice a month?
 
 Also, what kind of church has an English corner right next to the altar?
 
@@ -519,9 +519,9 @@ export const SHARE_YOUR_ACCUSATION = {
   title: 'Share Your Accusation',
   revealed: false,
   isRead: false,
-  content: `So I'm naming my band Share Your Accusation. Laowai came up with it, he even wrote it down for me so I got the spelling right. I also asked him for a stage name and he gave me a list: Rex, Kurt, Milo, Adrian, Jett.
+  content: `So I'm naming my band Share Your Accusation. Bao Laowai came up with it, he even wrote it down for me so I got the spelling right. I also asked him for a stage name and he gave me a list: Rex, Kurt, Milo, Adrian, Jett.
 
-I showed Peter the note. He hated the band name. Said it was too aggressive, didn't reflect the spirit of a Christian or whatever. Then I told him laowai suggested it and he got all offended, said I was setting a trap. I don't even know what that means.
+I showed Peter the note. He hated the band name. Said it was too aggressive, didn't reflect the spirit of a Christian or whatever. Then I told him the laowai suggested it and he got all offended, said I was setting a trap. I don't even know what that means.
 
 Anyway I'm going with Kurt.
 `,
@@ -613,7 +613,7 @@ export const DOCTOR_Z = {
   revealed: false,
   title: 'Accusation',
   isRead: false,
-  content: `There was something between Hannah and the laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not join. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
+  content: `There was something between Hannah and Bao Laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not join. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
 `,
 };
 
@@ -627,7 +627,7 @@ export const LUKE_TO_KURT = {
 
 When you chose a secular code name for our ministry work instead of a biblical one, it already stood out as somewhat detached from the spirit we are trying to maintain. The name "Kurt" doesn't carry the same weight or meaning that we usually hope for in this setting, and it has made some of us wonder where your priorities lie.
 
-There are also things people have quietly observed over time. When you first joined, you were often in the English Corner, especially around the time when laowai would bring his guitar. Lately, though, your presence there has become less consistent. Many people believed you joined the church just so you could practice guitar.
+There are also things people have quietly observed over time. When you first joined, you were often in the English Corner, especially around the time when Bao Laowai would bring his guitar. Lately, though, your presence there has become less consistent. Many people believed you joined the church just so you could practice guitar.
 
 Let's speak soon and make sure your involvement aligns clearly with the direction of the fellowship and what we are called to build together.
 `,
@@ -779,7 +779,7 @@ He further suggested that the students likely have more relevant information, as
 };
 
 export const XIAOGAO_INTERVIEW = {
-  content: `Field Note: Xiao Gao was identified as a waiter at Yong An Restaurant. During the interview, she stated that she had stopped attending the church prior to the disappearance of the laowai. She provided limited additional information relevant to the case.
+  content: `Field Note: Xiao Gao was identified as a waiter at Yong An Restaurant. During the interview, she stated that she had stopped attending the church prior to the disappearance of Bao Laowai. She provided limited additional information relevant to the case.
 
 When asked whether she was aware of any internal conflict or "drama" within the church, she referred to her employer, the owner of Yong An Restaurant. According to Xiao Gao, the owner believed that the lamb skewer stall operator had issues with him. The stall operator was frequently referred to as the "lamb seller."
 
@@ -799,7 +799,7 @@ He also described the church environment as heavily mixed with business activity
 export const INTERVIEW_WU_GE = {
   content: `Field Note: Brother Wu Ge, a longtime church member who assists with janitorial duties and various odd jobs, was interviewed near the university's west gate, where he sells lamb skewers in the evenings. He stated that he has never had any conflicts with other church members and that he originally joined the church seeking God's help with ongoing health problems.
 
-Wu also noted that church members frequently pass by his cart with the laowai.
+Wu also noted that church members frequently pass by his cart with Bao Laowai.
 
 > "They used to ignore me," he said. "Then one day they took a photo of me. I was happy. They said I was doing great 'God's work.' I still don't know whether they were serious or making fun of me."
 
@@ -817,7 +817,7 @@ She expressed that the laowai can be "overly forward" in social settings and lac
 
 She said she had absolutely nothing to do with the laowai. And suggested looking into Principal Shi and his daughter. 
 
-According to her, rumors had been circulating that Principal Shi was pressuring his daughter and laowai into marriage. She claimed Principal Shi was fixated on the idea of them relocating to America, viewing it as their only viable path forward. She noted that Principal Shi had made his daughter a church member the same month the laowai began attending, a timing many found suspicious.
+According to her, rumors had been circulating that Principal Shi was pressuring his daughter and the laowai into marriage. She claimed Principal Shi was fixated on the idea of them relocating to America, viewing it as their only viable path forward. She noted that Principal Shi had made his daughter a church member the same month the laowai began attending, a timing many found suspicious.
 
 "If the laowai is missing," she added, "it's worth asking whether he was having second thoughts about Principal Shi's so-called 'big plan.'"`,
 };
@@ -827,7 +827,7 @@ export const INTERVIEW_TRANSCRIPT_ESTHER = {
 
 Esther offered three observations:
 
-1. Peter had been expected to lead the English Corner, but the role went to the laowai instead, a change she believed affected him deeply.
+1. Peter had been expected to lead the English Corner, but the role went to Bao Laowai instead, a change she believed affected him deeply.
 1. Peter and Professor L had defended the church's old English name, Everlasting Prosperity, but the laowai's simpler alternative was adopted, causing Peter to lose face.
 1. Peter owned a HaiOu camera, but after the laowai arrived with a Nikon, Esther felt Peter once again found himself overshadowed.
 

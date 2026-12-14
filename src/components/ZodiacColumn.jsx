@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { useCaseStore } from '../store/useCaseStore';
 import zodiac0 from '../assets/zodiacs/0.png';
 import zodiac1 from '../assets/zodiacs/1.png';
 import zodiac2 from '../assets/zodiacs/2.png';
@@ -45,13 +46,15 @@ const zodiacData = [
 
 export default function ZodiacColumn() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
-
+  // Once the chart is marked, the ox shows in its own red and blinks.
+  const chartMarked = useCaseStore(state => state.chartMarked);
 
   return (
     <div className="absolute top-0 left-0 w-[40px] flex flex-col h-screen justify-between py-4 gap-4">
       {zodiacImages.map((zodiacImg, index) => {
         const zodiac = zodiacData[index];
         const showTooltip = hoveredIndex === index;
+        const isOxAlert = chartMarked && zodiac.name === 'Ox';
 
         return (
           <div
@@ -67,13 +70,15 @@ export default function ZodiacColumn() {
               className="w-[30px] h-full opacity-50 mx-auto"
               style={{
                 objectFit: 'contain',
-                filter: 'grayscale(100%)',
+                filter: isOxAlert ? 'none' : 'grayscale(100%)',
               }}
               initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{
-                duration: 5,
-              }}
+              animate={{ opacity: isOxAlert ? [1, 0.15, 1] : 1 }}
+              transition={
+                isOxAlert
+                  ? { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+                  : { duration: 5 }
+              }
             />
             {showTooltip && (
               <motion.div

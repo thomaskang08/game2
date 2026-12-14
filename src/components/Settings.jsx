@@ -6,6 +6,8 @@ import useSidebarStore from '../store/useSidebarStore';
 import { useSceneStore } from '../store/useSceneStore';
 import { useAudioStore } from '../store/useAudioStore';
 import { useNotebookStore } from '../store/useNotebookStore';
+import { useCaseStore } from '../store/useCaseStore';
+import { SUSPECT_IDS } from '../constants/reports';
 import { Volume, VolumeX } from 'lucide-react';
 import discordLogo from '../assets/Discord-Logo-Blurple.svg';
 
@@ -57,6 +59,8 @@ function Settings() {
   const setGameStage = useGameStore(state => state.setGameStage);
   const setIsVisible = useSidebarStore(state => state.setIsVisible);
   const resetNotebook = useNotebookStore(state => state.resetStore);
+  const resetCase = useCaseStore(state => state.resetStore);
+  const skipToFinale = useCaseStore(state => state.skipToFinale);
 
   const handleResetGame = () => {
     setShowConfirm(true);
@@ -70,6 +74,7 @@ function Settings() {
     resetStore();
     resetSceneStore();
     resetNotebook();
+    resetCase();
     window.location.reload();
   };
 
@@ -110,6 +115,41 @@ function Settings() {
           Reset All Game Progress
         </button>
       </div>
+
+      {/* Development only: never shown in the built game. */}
+      {import.meta.env.DEV && (
+        <div className="mt-8">
+          <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+            Developer
+          </h2>
+          <div className="flex flex-col gap-2 items-start">
+            <button
+              onClick={revealAllDates}
+              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+            >
+              Verify all join dates
+            </button>
+            <button
+              onClick={() => {
+                revealAllDates();
+                resetCase();
+              }}
+              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+            >
+              Restart the ending (four suspects, no reports)
+            </button>
+            <button
+              onClick={() => {
+                revealAllDates();
+                skipToFinale(SUSPECT_IDS);
+              }}
+              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+            >
+              Play the closing sequence
+            </button>
+          </div>
+        </div>
+      )}
 
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4">
