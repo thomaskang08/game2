@@ -96,7 +96,7 @@ const GamePlay = () => {
     setTimeout(() => {
       openPopup(
         'message',
-        `The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records. Note that a joining date is the date a person was formally received as a member; some attended gatherings long before joining.
+        `The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. Keep a timeline in the notebook at the bottom right of the chart.
 `
       );
     }, 5000);

@@ -244,9 +244,11 @@ function Notebook() {
             </div>
 
             <div className="flex-1 min-h-0 overflow-y-auto" style={paperStyle}>
-              <div className="flex px-3 leading-8 text-gray-500 italic">
-                <span className="w-[116px] shrink-0">Date</span>
-                <span className="pl-3">
+              <div className="flex items-center h-8 px-3 border-b-2 border-gray-700 text-sm">
+                <span className="w-[116px] shrink-0 font-bold uppercase tracking-widest">
+                  Date
+                </span>
+                <span className="pl-3 italic text-gray-600">
                   Write any notes below. Give a note a date or leave it as ??.
                   Click a note to change it.
                 </span>

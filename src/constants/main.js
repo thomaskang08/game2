@@ -11,7 +11,7 @@ export const ANONYMOUS_LETTER = `
 这叫，牛鬼蛇神!`;
 
 export const INTERNAL_NOTICE_PAUSE = {
-  keywords: ['tongzhou', 'pastorfeng'],
+  keywords: ['tongzhou', 'pastorfeng', 'everlastingprosperity'],
   date: '1989-10',
   title: 'Internal Notice - Fellowship Pause',
   revealed: false,
@@ -41,7 +41,7 @@ export const ESTHER_TESTIMONY = {
 };
 
 export const FELLOWSHIP_SURVEY = {
-  keywords: ['pastorfeng'],
+  keywords: ['pastorfeng', 'everlastingprosperity'],
   date: '1993-09',
   title: 'Fellowship Survey - September 1993',
   revealed: false,
@@ -749,7 +749,7 @@ This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cu
 
 ---
 
-Note from Beijing: The lead has been assessed as credible and merits further investigation. Follow up on the lead by determining the joining dates of all members through available records. Use any identifying information you can find, including names, addresses and other relevant clues, to locate matching records. Note that a joining date is the date a person was formally received as a member; some attended gatherings long before joining.`,
+Note from Beijing: The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. Keep a timeline in the notebook at the bottom right of the chart.`,
 };
 
 // ---- no date: kept at the bottom, original relative order preserved ----
