@@ -16,7 +16,7 @@ export const INTERNAL_NOTICE_PAUSE = {
   title: 'Internal Notice - Fellowship Pause',
   revealed: false,
   isRead: false,
-  content: `## Beijing Eternal Joy House Church
+  content: `## Beijing Everlasting Prosperity House Church
 ### Internal Notice – For Trusted Members Only
 ### October 1989
 
@@ -46,7 +46,7 @@ export const FELLOWSHIP_SURVEY = {
   title: 'Fellowship Survey - September 1993',
   revealed: false,
   isRead: false,
-  content: `## Beijing Eternal Joy House Church
+  content: `## Beijing Everlasting Prosperity House Church
 ### September 1993
 
 By the Lord's mercy, conditions in Beijing have become more stable, Pastor Feng has been released, and regular fellowship gatherings have resumed.
