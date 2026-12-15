@@ -191,7 +191,7 @@ export const ACCUSE_NOTE = `Note from Beijing: Four members joined in the Year o
 // back. Three of them name something to search for.
 export const NOTES = {
   'volunteer-008': `Note from Beijing: Song Changning, also known as Isaac, was a former university student. His death was recorded as a suicide in August 1997. He lived in River Oak Dorm 373.`,
-  'volunteer-002': `Note from Beijing: Cui Yu was arrested in March 2002 outside the massage clinic where Ruth works, after striking a customer who had asked for her by name. He told the officers she was to have married him. He was held at a detention centre in Tongzhou until May 2002.`,
+  'volunteer-002': `Note from Beijing: Cui Yu was arrested in March 2002 outside the massage clinic where Ruth works, after striking a customer who had asked for her by name. He told the officers, "From now on she has one customer." He was held at a detention centre in Tongzhou until May 2002.`,
   'volunteer-001': `Note from Beijing: It was rumoured that Principal Shi meant his daughter to marry Bryan Stenburg and leave with him for America. Wang Can took a post in Shanghai early in 2002 and told no one at the church. Her employer's attendance book there is signed by her on every working day of April 2002.`,
   'groupleader-004': `Note from Beijing: Zhang FengDi shared River Oak Dorm 373 with Song Changning. His laptop, an Acer W3D-416, has been seized.`,
 };
