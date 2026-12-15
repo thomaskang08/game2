@@ -701,16 +701,11 @@ export const RELEASE_SLIP = {
 
 export const TRAIN_TICKET = {
   keywords: ['t14'],
-  title: 'Train Ticket',
+  title: 'Postcard from Shanghai',
   date: '2002-04',
   revealed: false,
   isRead: false,
-  content: `| | |
-|---|---|
-| Train | T14, Shanghai to Beijing |
-| Date | 4 April 2002 |
-| Berth | Hard sleeper, car 9 |
-| Condition | [Not punched](<A ticket was punched at the station gate before boarding. One that was never punched was never used.>) |`,
+  content: `![postcard](./assets/postcard.png)`,
 };
 
 export const NEWS_STAND = {
