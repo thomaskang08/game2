@@ -145,7 +145,7 @@ const GamePlay = () => {
     setTimeout(() => {
       openPopup(
         'message',
-        `The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. Keep a timeline in the notebook at the bottom right of the chart.
+        `The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. It would be helpful to keep a timeline in the notebook at the bottom right of the chart. Select any words in a document to search for them or add them to your notes.
 `
       );
     }, 5000);

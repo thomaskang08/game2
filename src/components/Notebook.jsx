@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { NotebookPen, XIcon, Trash2 } from 'lucide-react';
+import { ChartGantt, NotebookPen, XIcon, Trash2 } from 'lucide-react';
 import { useNotebookStore } from '../store/useNotebookStore';
 import usePersonStore from '../store/usePersonStore';
 import useSidebarStore from '../store/useSidebarStore';
@@ -141,6 +141,17 @@ function EntryForm({ initial, submitLabel, onSubmit, onCancel, onDelete }) {
   );
 }
 
+// The free-form page: ruled lines, no margin, anything can be written.
+const notesStyle = {
+  backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${LINE - 1}px, rgba(30, 64, 175, 0.22) ${LINE - 1}px, rgba(30, 64, 175, 0.22) ${LINE}px)`,
+  backgroundAttachment: 'local',
+};
+
+const TABS = [
+  { id: 'timeline', label: 'Timeline', Icon: ChartGantt },
+  { id: 'notes', label: 'Notes', Icon: NotebookPen },
+];
+
 function Entry({ entry }) {
   const [isEditing, setIsEditing] = useState(false);
   const updateEntry = useNotebookStore(state => state.updateEntry);
@@ -183,6 +194,10 @@ function Notebook() {
   const entries = useNotebookStore(state => state.entries);
   const addEntry = useNotebookStore(state => state.addEntry);
   const persons = usePersonStore(state => state.persons);
+  const tab = useNotebookStore(state => state.tab);
+  const setTab = useNotebookStore(state => state.setTab);
+  const notes = useNotebookStore(state => state.notes);
+  const setNotes = useNotebookStore(state => state.setNotes);
 
   if (!isSidebarVisible) return null;
 
@@ -213,8 +228,8 @@ function Notebook() {
       <button
         type="button"
         onClick={() => setOpen(!isOpen)}
-        aria-label={isOpen ? 'Close timeline' : 'Open timeline'}
-        title="Timeline"
+        aria-label={isOpen ? 'Close notebook' : 'Open notebook'}
+        title="Notebook"
         className={`absolute bottom-4 right-[620px] z-[60] w-10 h-10 rounded border-hand-drawn flex items-center justify-center hover:bg-amber-300 transition-colors ${isOpen ? 'bg-amber-300' : 'bg-white/50'}`}
       >
         <NotebookPen className="w-5 h-5 opacity-60" />
@@ -231,19 +246,42 @@ function Notebook() {
             className="absolute bottom-[64px] right-[620px] w-[calc(100vw-680px)] max-w-[900px] h-[50%] z-[60] flex flex-col bg-amber-50 border-hand-drawn font-newspaper shadow-lg"
           >
             <div className="h-8 shrink-0 flex items-center gap-4 px-3 border-b border-blue-800/20">
-              <NotebookPen className="w-4 h-4 opacity-60" />
+              {TABS.map(({ id, label, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setTab(id)}
+                  className={`h-8 flex items-center gap-1.5 text-sm transition-opacity ${tab === id ? 'font-bold border-b-2 border-gray-700' : 'opacity-50 hover:opacity-100'}`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {label}
+                </button>
+              ))}
               <div className="flex-1" />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close timeline"
+                aria-label="Close notebook"
                 className="opacity-60 hover:opacity-100 transition-opacity"
               >
                 <XIcon size={16} />
               </button>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto" style={paperStyle}>
+            {tab === 'notes' && (
+              <textarea
+                value={notes}
+                onChange={e => setNotes(e.target.value)}
+                placeholder="Write anything..."
+                aria-label="Notes"
+                className="flex-1 min-h-0 w-full resize-none bg-transparent border-0 px-3 py-0 leading-8 focus:outline-none placeholder:text-gray-400 placeholder:italic"
+                style={notesStyle}
+              />
+            )}
+            <div
+              className={`flex-1 min-h-0 overflow-y-auto ${tab === 'notes' ? 'hidden' : ''}`}
+              style={paperStyle}
+            >
               <div className="flex items-center h-8 px-3 border-b-2 border-gray-700 text-sm">
                 <span className="w-[116px] shrink-0 font-bold uppercase tracking-widest">
                   Date

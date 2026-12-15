@@ -29,9 +29,11 @@ const zodiacImages = [
   zodiac11,
 ];
 
+// The ox goes back to 1949, the oldest member's birth year, and the snake to
+// 1977; the rest show only the years of the church.
 const zodiacData = [
   { name: 'Rat', years: [1984, 1996] },
-  { name: 'Ox', years: [1985, 1997] },
+  { name: 'Ox', years: [1949, 1961, 1973, 1985, 1997] },
   { name: 'Tiger', years: [1986, 1998] },
   { name: 'Rabbit', years: [1987, 1999] },
   { name: 'Dragon', years: [1988, 2000] },

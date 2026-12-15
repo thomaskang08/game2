@@ -8,6 +8,22 @@ export const useNotebookStore = create(
     set => ({
       isOpen: false,
       entries: [],
+      // The notebook has two pages: the timeline and free-form notes.
+      tab: 'timeline',
+      notes: '',
+
+      setTab: tab => set({ tab }),
+      setNotes: notes => set({ notes }),
+      // Adds words picked from a document as a new line of the notes.
+      appendNote: text =>
+        set(state => ({
+          // Opened on the notes page, so the player sees where it went.
+          isOpen: true,
+          tab: 'notes',
+          notes: state.notes.trim()
+            ? `${state.notes.trimEnd()}\n${text}`
+            : text,
+        })),
 
       setOpen: isOpen => set({ isOpen }),
 
@@ -43,7 +59,8 @@ export const useNotebookStore = create(
           entries: state.entries.filter(entry => entry.id !== id),
         })),
 
-      resetStore: () => set({ isOpen: false, entries: [] }),
+      resetStore: () =>
+        set({ isOpen: false, entries: [], tab: 'timeline', notes: '' }),
     }),
     {
       name: 'notebook-storage',

@@ -449,7 +449,7 @@ export const LUKE_TO_DOCTOR = {
 
   It's a new millennium, and I have been praying and finally God's time has arrived. He has gifted me the missing knowledge, which is to combine ancient wisdom with the power of the cross.
 
-I joined the church on [Qingming](<Qingming (清明), or Tomb-Sweeping Day, falls on April 4th or 5th each year>) at 40 years old, and now, I find myself confused by what has changed. I had believed my kidney condition would not progress to failure before I turned fifty, yet things are not as I expected. 
+I joined the church on [Qingming](<Qingming (清明), or Tomb-Sweeping Day, falls on April 4th or 5th each year>) at 41 years old, and now, I find myself confused by what has changed. I had believed my kidney condition would not progress to failure before I turned fifty, yet things are not as I expected. 
 
 Still, I hold onto the sense that I've found something meaningful, something I can only describe as a convergence of Chinese medicine and prayer, a kind of secret I believe points toward heaven.
 
@@ -552,7 +552,7 @@ export const HANNAH_BRIDGE_OF_GRACE = {
   title: 'New Sister Joins Bridge of Grace',
   revealed: false,
   isRead: false,
-  content: `I love the name *Bridge of Grace*. It is so poetic and captures the essence of what we're trying to do.
+  content: `I love the name *Bridge of Grace*. ~~It is so poetic and captures the essence of what we're trying to do.~~
 
 Today marks exactly five years since I joined the church. Reaching this milestone has prompted me to reflect on how far God has brought me, and it feels like the right moment to take a new step in my spiritual journey. In many ways, joining the Bridge of Grace group is my way of celebrating this occasion and embracing the next chapter ahead.
 
@@ -582,10 +582,11 @@ export const HANNAH_REFLECTION = {
   title: 'Grateful of Bridge of Grace',
   revealed: false,
   isRead: false,
-  content: `I have led the Unit 2 Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. It is so poetic and captures the essence of what we're trying to do. We are bringing eternal joy to this place.
+  content: `I have led the Unit 2 Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. ~~It is so poetic and captures the essence of what we're trying to do.~~ We are bringing eternal joy to this place.
 
 I cannot speak about the English corner without speaking about Bao Laowai. Through every English conversation practice, his consistency and patience left a quiet but lasting mark on the way I see and understand my faith. He is someone I have come to trust deeply.
-&nbsp;  
+&nbsp;
+  
 Hannah`,
 };
 
@@ -613,7 +614,7 @@ export const DOCTOR_Z = {
   revealed: false,
   title: 'Accusation',
   isRead: false,
-  content: `There was something between Hannah and Bao Laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not join. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
+  content: `There was something between Hannah and Bao Laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not officially join the church as a member. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
 `,
 };
 
@@ -773,7 +774,7 @@ This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cu
 
 ---
 
-Note from Beijing: The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. Keep a timeline in the notebook at the bottom right of the chart.`,
+Note from Beijing: The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. It would be helpful to keep a timeline in the notebook at the bottom right of the chart. Select any words in a document to search for them or add them to your notes.`,
 };
 
 // ---- no date: kept at the bottom, original relative order preserved ----
@@ -803,11 +804,11 @@ He further suggested that the students likely have more relevant information, as
 };
 
 export const XIAOGAO_INTERVIEW = {
-  content: `Field Note: Xiao Gao was identified as a waiter at Yong An Restaurant. During the interview, she stated that she had stopped attending the church prior to the disappearance of Bao Laowai. She provided limited additional information relevant to the case.
+  content: `Field Note: Gao Linan was identified as a waiter at Yong An Restaurant. During the interview, she stated that she had stopped attending the church prior to the disappearance of Bao Laowai. She provided limited additional information relevant to the case.
 
-When asked whether she was aware of any internal conflict or "drama" within the church, she referred to her employer, the owner of Yong An Restaurant. According to Xiao Gao, the owner believed that the lamb skewer stall operator had issues with him. The stall operator was frequently referred to as the "lamb seller."
+When asked whether she was aware of any internal conflict or "drama" within the church, she referred to her employer, the owner of Yong An Restaurant. According to Gao Linan, the owner believed that the lamb skewer stall operator had issues with him. The stall operator was frequently referred to as the "lamb seller."
 
-Xiao Gao further reported that the "lamb seller" previously experienced strong business during Sunday noon gatherings and Friday evening Bible study periods, when church attendees would congregate nearby. However, after the owner of Yong An Restaurant began attending the church, she observed a shift, with attendees increasingly choosing to dine at Yong An Restaurant instead. She noted that, as a result, the lamb seller's business appeared to decline.
+Gao Linan further reported that the "lamb seller" previously experienced strong business during Sunday noon gatherings and Friday evening Bible study periods, when church attendees would congregate nearby. However, after the owner of Yong An Restaurant began attending the church, she observed a shift, with attendees increasingly choosing to dine at Yong An Restaurant instead. She noted that, as a result, the lamb seller's business appeared to decline.
 
 No further substantive information was provided.
 `,

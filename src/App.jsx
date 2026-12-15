@@ -3,6 +3,7 @@ import { useSceneStore } from './store/useSceneStore';
 import CutscenePlayer from './cutscene/CutscenePlayer';
 import GameOrchestrator from './gameplay/GameOrchestrator';
 import PopupContainer from './components/PopupContainer';
+import SelectionMenu from './components/SelectionMenu';
 
 export default function App() {
   const stage = useSceneStore(s => s.stage);
@@ -14,6 +15,7 @@ export default function App() {
         {stage === 'game' && <GameOrchestrator key="game" />}
       </AnimatePresence>
       <PopupContainer />
+      <SelectionMenu />
     </div>
   );
 }
