@@ -152,7 +152,7 @@ export const WELCOME_LETTER_PROF_LI = {
 
 Dear Brothers and Sisters,
 
-We thank the Lord for the start of a new semester, and that Professor L has graciously agreed to serve as an elder among us.
+We thank the Lord for the start of a new school year, and that Professor L has graciously agreed to serve as an elder among us.
 
 For safety reasons, his full name cannot yet be disclosed, but he is a professor who graduated from Midwestern International University and, after returning to China, served for many years as a lecturer in Beijing Telecommunications and English University. He has recently been transferred to the middle school as a senior teacher.
 
@@ -336,7 +336,7 @@ Peace be with you.
 
 During the welcoming segment in the Zhenjiu event hosted by Doctor Z, the "zodiac game" activity may have been intended as lighthearted interaction, but it caused discomfort and concern for several participants.
 
-Especially for one of our hospitality volunteers, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to almost falsely join the Year of the Horse group, given she joined in January (as January still belongs to the prior year's cycle). Sadly, she eventually did not participate and left.
+Especially for one of our hospitality volunteers, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to almost falsely join the Year of the Horse group, given she joined in January (as January still belongs to the prior year's cycle). Sadly, she eventually did not participate and left. She was later seen leaving with Bao Laowai.
 
 Let us instead build an atmosphere where all who come, regardless of background, personality, or interpretation, can feel welcomed and at peace.
 
@@ -352,7 +352,7 @@ export const LUKE_PETER = {
   isRead: false,
   content: `Dear Peter,
 
-I recently heard your criticism of the Zhenjiu gathering hosted by Doctor Z, which surprised me. I remember you kindly volunteered to lead the welcoming game. While most assumed good intentions, several attendees felt the way it unfolded worked against the spirit of the gathering.
+I recently heard your criticism of the Zhenjiu gathering hosted by Doctor Z, which surprised me. As a deacon, your criticism carries weight. I remember you kindly volunteered to lead the welcoming game. While most assumed good intentions, several attendees felt the way it unfolded worked against the spirit of the gathering.
 
 I also recall that during the opening session, interactions between Bao Laowai and Hannah were noticed by several attendees. Some found the posture and proximity uncomfortable or unclear in intent, yet we chose to extend the benefit of the doubt, recognizing possible cultural differences.
 
@@ -561,7 +561,13 @@ I'm excited to learn, grow, and walk alongside everyone in the group, and I look
 };
 
 export const POLICY_MEMO = {
-  keywords: ['chartofservants'],
+  keywords: [
+    'chartofservants',
+    'chartsofservants',
+    'servants',
+    'realnames',
+    'realname',
+  ],
   date: '2001-11',
   title: 'Policy Memo - Real Names',
   revealed: false,
@@ -582,7 +588,7 @@ export const HANNAH_REFLECTION = {
   title: 'Grateful of Bridge of Grace',
   revealed: false,
   isRead: false,
-  content: `I have led the Unit 2 Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. ~~It is so poetic and captures the essence of what we're trying to do.~~ We are bringing eternal joy to this place.
+  content: `I have led a Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. ~~It is so poetic and captures the essence of what we're trying to do.~~ We are bringing eternal joy to this place.
 
 I cannot speak about the English corner without speaking about Bao Laowai. Through every English conversation practice, his consistency and patience left a quiet but lasting mark on the way I see and understand my faith. He is someone I have come to trust deeply.
 &nbsp;
@@ -628,7 +634,7 @@ export const LUKE_TO_KURT = {
 
 When you chose a secular code name for our ministry work instead of a biblical one, it already stood out as somewhat detached from the spirit we are trying to maintain. The name "Kurt" doesn't carry the same weight or meaning that we usually hope for in this setting, and it has made some of us wonder where your priorities lie.
 
-There are also things people have quietly observed over time. When you first joined, you were often in the English Corner, especially around the time when Bao Laowai would bring his guitar. Lately, though, your presence there has become less consistent. Many people believed you joined the church just so you could practice guitar.
+There are also things people have quietly observed over time. When you first joined, you were often in the English Corner, especially around the time when Bao Laowai would bring his guitar. Lately, though, your presence there has become less consistent. Many people believed you joined the church just so you could practice guitar. You asked to be listed as a worship volunteer in the Chart of Servants, yet you rarely attend.
 
 Let's speak soon and make sure your involvement aligns clearly with the direction of the fellowship and what we are called to build together.
 `,
@@ -713,7 +719,7 @@ export const NEWS_STAND = {
   revealed: false,
   title: 'Newspaper Stand Owner',
   isRead: false,
-  content: `Yes, every Sunday there were two students who came by, one with long hair and the other with short hair. They would stand beside my stand, read magazines for a while, and then buy some drinks. At first, it was always the two of them together, but later only one of them started coming.
+  content: `Yes, every Sunday there were two students who came by, one with long hair down to his shoulders, the other with glasses. They would stand beside my stand, read magazines for a while, and then buy some drinks. At first, it was always the two of them together, but later only one of them started coming.
 
 They mentioned the church once as well. They even tried inviting me, but I told them I'm not religious.
 
@@ -875,7 +881,7 @@ In a second interview, Brother Cui Yu appeared more agitated.
 
 Cui Yu stated: "It's none of these educated fools. They don't have the balls."
 
-When pressed to clarify, he shifted suspicion toward David.
+When pressed to clarify, he shifted suspicion toward David. "And they let David lead a Bible study," he said. "The man never even finished high school."
 
 Cui Yu claimed that David's wife, Ruth, works in a massage clinic and that a photograph exists showing her with the laowai. "That could get you killed," he said.
 

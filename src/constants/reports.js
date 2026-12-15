@@ -88,7 +88,7 @@ They said Hong Kong. Professor L said Hong Kong needs proof, to show their own p
 
 I don't have the courage to tell the truth, like my friend in River Oak Dorm 373. I no longer have faith.`,
   {
-    keywords: ['riveroakdorm373', 'riveroak373', 'dorm373', 'riveroakdorm'],
+    keywords: ['riveroakdorm373', 'riveroak373'],
     date: '1997-08',
   }
 );
