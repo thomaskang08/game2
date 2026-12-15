@@ -18,7 +18,6 @@ import {
   SECOND_LETTER_TITLE,
   SECOND_LETTER,
   SECOND_LETTER_ENGLISH,
-  SUSPECT_IDS,
 } from '../constants/reports';
 const Controls = () => {
   const { zoomIn, zoomOut, resetTransform } = useControls();
@@ -89,7 +88,7 @@ const GamePlay = () => {
 
   // The ending. When the last date is found and its popup is closed, the
   // chart is marked (red borders and ox stamps on the four Ox members), the
-  // view moves to hold all four, and Beijing asks for an accusation. Once
+  // view pulls back to the whole chart, and Beijing asks for an accusation. Once
   // the killer has been accused with proof, a second letter slides in the
   // way the first did, and its ">" opens the last puzzle.
   const chartMarked = useCaseStore(state => state.chartMarked);
@@ -105,63 +104,14 @@ const GamePlay = () => {
   const [isSecondLetterExpanded, setIsSecondLetterExpanded] = useState(false);
   const showSecondLetter = accused && !letterRead && !isPopupOpen;
 
-  const frameSuspects = () => {
-    const controls = transformRef.current;
-    const wrapper = controls?.instance?.wrapperComponent;
-    if (!wrapper) return;
-    const view = controls.state ?? controls.instance?.state;
-    if (!view) return;
-    const { scale, positionX, positionY } = view;
-    const frame = wrapper.getBoundingClientRect();
-    // Each card's box in the chart's own coordinates.
-    const boxes = SUSPECT_IDS.map(id =>
-      document.querySelector(`[data-person-id="${id}"]`)
-    )
-      .filter(Boolean)
-      .map(card => {
-        const rect = card.getBoundingClientRect();
-        return {
-          left: (rect.left - frame.left - positionX) / scale,
-          top: (rect.top - frame.top - positionY) / scale,
-          right: (rect.right - frame.left - positionX) / scale,
-          bottom: (rect.bottom - frame.top - positionY) / scale,
-        };
-      });
-    if (boxes.length === 0) return;
-    const left = Math.min(...boxes.map(box => box.left));
-    const top = Math.min(...boxes.map(box => box.top));
-    const right = Math.max(...boxes.map(box => box.right));
-    const bottom = Math.max(...boxes.map(box => box.bottom));
-    // The documents panel covers the right of the screen, and the tray of
-    // characters the foot of it.
-    const freeWidth = frame.width - 640;
-    const freeHeight = frame.height - 160;
-    // Room around the cards for their borders and stamps.
-    const margin = 260;
-    const nextScale = Math.min(
-      1,
-      Math.max(
-        0.2,
-        Math.min(
-          freeWidth / (right - left + margin * 2),
-          freeHeight / (bottom - top + margin * 2)
-        )
-      )
-    );
-    controls.setTransform(
-      40 + freeWidth / 2 - ((left + right) / 2) * nextScale,
-      freeHeight / 2 - ((top + bottom) / 2) * nextScale,
-      nextScale,
-      1500
-    );
-  };
-
   const shouldMarkChart =
     isSidebarVisible && allDatesGuessed && !chartMarked && !isPopupOpen;
   useEffect(() => {
     if (!shouldMarkChart) return;
     markChart();
-    frameSuspects();
+    // Pull back to the whole chart, so all four stamps are in view on any
+    // screen.
+    transformRef.current?.resetTransform(1500);
     // After the view has moved and the stamps have landed.
     setTimeout(() => {
       openPopup('message', ACCUSE_NOTE);

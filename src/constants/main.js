@@ -640,21 +640,7 @@ export const RECEIPT_HONG_KONG = {
   isRead: false,
   content: `A letter from Li Yingqiang to Hong Kong, provided by Hong Kong:
   
-  Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review: quarterly totals through 2000, and the monthly ledger for 2001. I believe the figures speak for themselves.
-
-| Quarter beginning | Donation |
-| ------- | -------------: |
-| 1998-04 |            ¥303 |
-| 1998-07 |            ¥311 |
-| 1998-10 |            ¥298 |
-| 1999-01 |            ¥982 |
-| 1999-04 |            ¥733 |
-| 1999-07 |            ¥517 |
-| 1999-10 |            ¥825 |
-| 2000-01 |            ¥839 |
-| 2000-04 |          ¥11021 |
-| 2000-07 |          ¥17935 |
-| 2000-10 |          ¥18743 |
+  Further to your assertion that no decrease in funding has occurred, I have enclosed the requested donation summary for your review: the monthly ledger for 2001. I believe the figures speak for themselves.
 
 | Month   | Donation |
 | ------- | -------------: |

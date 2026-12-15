@@ -29,12 +29,13 @@ const EXTRA_INFO_MAP = {
     'Field note: Zhou Zhe refused to comment. A note was found in his office with just three words, "Share your accusations."',
   'groupleader-003': 'Field note: Yong Xing Road Unit 3.',
   'volunteer-003': INTERVIEW_WU_GE.content,
-  'groupleader-004':
-    'Field note:  Zhang FengDi only asked me to look into the [Zhenjiu](<Zhenjiu: Chinese term for "acupuncture.">) Event. No further comments.',
+  'groupleader-004': `Field Note: Zhang FengDi shared River Oak Dorm 373 with Song Changning. His laptop, an Acer W3D-416, was seized. He only asked me to look into the [Zhenjiu](<Zhenjiu: Chinese term for "acupuncture.">) Event. No further comments.`,
   'volunteer-006': RESTAURANT_OWNER_INTERVIEW.content,
   'volunteer-009': XIAOGAO_INTERVIEW.content,
   'volunteer-010': QIAO_INTERVIEW.content,
   'volunteer-007': DIVORCE_LADY_STATEMENT.content,
+  'volunteer-008':
+    'Field Note: Song Changning, also known as Isaac. A former university student. He lived in River Oak Dorm 373.',
   'volunteer-001':
     'Field Note: Wang Can. Not interviewed. A volunteer schedule lists her with a note beside her name: arriving T14.',
   'volunteer-002': INTERVIEW_ZHEYU_PART1.content,

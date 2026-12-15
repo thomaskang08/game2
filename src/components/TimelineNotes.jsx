@@ -1,11 +1,20 @@
 import { BookIcon, SearchIcon, SettingsIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchStore } from '../store/useSearchStore';
 import AllEvidence from './AllEvidence';
 import SearchEvidence from './SearchEvidence';
 import Settings from './Settings';
 
 function TimelineNotes() {
   const [activeTab, setActiveTab] = useState('evidence');
+  // A search asked for from the chart opens the search tab.
+  useEffect(
+    () =>
+      useSearchStore.subscribe(state => {
+        if (state.request) setActiveTab('search');
+      }),
+    []
+  );
 
   return (
     <div className="flex flex-col h-full">

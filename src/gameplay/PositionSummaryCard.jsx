@@ -7,12 +7,17 @@ import inkIcon from '../assets/plus-symbol-brush-stroke-typography-vector.png';
 import { useGameStore } from '../store/useGameStore';
 import { useCaseStore } from '../store/useCaseStore';
 import {
+  CROSS_TITLES,
+  crossNote,
   FOUR,
   MOTIVES,
-  NOTES,
+  SECRET_QUERY,
   STAMP_SPOTS,
   SUSPECT_IDS,
 } from '../constants/reports';
+import { useSearchStore } from '../store/useSearchStore';
+
+const PASTOR_ID = 'pastor-001';
 import oxImage from '../assets/zodiacs/1.png';
 
 const PositionSummaryCard = ({ person, id }) => {
@@ -36,10 +41,8 @@ const PositionSummaryCard = ({ person, id }) => {
   const { guessDate } = usePersonStore();
 
   // Once the chart is marked, the members who joined in the Year of the Ox
-  // get a red border and a red ox stamp. Clicking a stamp shows that
-  // suspect's note.
+  // get a red border and a red ox stamp.
   const chartMarked = useCaseStore(state => state.chartMarked);
-  const stamp = useCaseStore(state => state.stamp);
   const isSuspect = chartMarked && SUSPECT_IDS.includes(person.id);
   const stampSpot = STAMP_SPOTS[person.id];
   const stampColor = 'rgb(185, 28, 28)';
@@ -58,12 +61,12 @@ const PositionSummaryCard = ({ person, id }) => {
   );
   const { openPopup } = usePopupStore();
 
-  // Clicking a stamp orders further investigation of that suspect, and a
-  // note comes back. The suspect is answered for with the 凶 mark.
-  // The 凶 mark shows the player's own answer, not whether it is right: red
-  // for "the killer", struck through for "ruled out". It can be changed until
-  // all four answers are right.
+  // Clicking a stamp asks for the player's answer on that suspect. The answer
+  // is then brushed over the photo: a red 凶 for "the killer", a black cross
+  // for "ruled out". It can be changed until all four answers are right.
   const verdict = useCaseStore(state => state.verdicts[person.id]);
+  const isAccused = MOTIVES.includes(verdict);
+  const isCleared = Boolean(verdict) && !isAccused;
   const accused = useCaseStore(state => state.accused);
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
@@ -107,6 +110,68 @@ const PositionSummaryCard = ({ person, id }) => {
     >
       {/* A character put on this person, brushed over the photo. While the
           puzzle is open, clicking it takes it back. */}
+      {/* The player's verdict, brushed over the photo. It gives way to a
+          character of the last puzzle put on the same person. */}
+      <AnimatePresence>
+        {isSuspect && isAccused && !placedChar && (
+          <motion.div
+            key="accused"
+            initial={{ opacity: 0, scale: 1.3 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="absolute inset-x-0 top-0 h-[470px] z-30 flex items-center justify-center pointer-events-none"
+          >
+            <span className="font-chinese-handwritten text-[480px] leading-none text-red-600 select-none -rotate-12">
+              凶
+            </span>
+          </motion.div>
+        )}
+        {isSuspect && isCleared && !placedChar && (
+          <motion.div
+            key="cleared"
+            initial={{ opacity: 0, scale: 1.3 }}
+            animate={{ opacity: 0.85, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="absolute inset-x-0 top-0 h-[470px] z-30 flex items-center justify-center pointer-events-none"
+          >
+            <img
+              src={inkIcon}
+              alt=""
+              className="w-[720px] h-[720px] max-w-none rotate-45"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {/* Once the second letter is read, a small red cross stands above the
+          pastor. Clicking it brings out what was hidden in it: the first time
+          with a note, and every time as a search in the documents panel. */}
+      {person.id === PASTOR_ID && letterRead && (
+        <motion.button
+          type="button"
+          aria-label="Look in the cross"
+          onClick={e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const { crossOpened, openCross } = useCaseStore.getState();
+            if (!crossOpened) {
+              openCross();
+              openPopup('message', crossNote(CROSS_TITLES.length));
+            }
+            useSearchStore.getState().requestSearch(SECRET_QUERY);
+          }}
+          onMouseDown={e => e.stopPropagation()}
+          onTouchStart={e => e.stopPropagation()}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.5 }}
+          className="absolute left-1/2 -top-[190px] -translate-x-1/2 w-[90px] h-[140px] z-40 cursor-pointer hover:scale-110 transition-transform"
+        >
+          <span className="absolute left-1/2 top-0 -translate-x-1/2 w-[18px] h-full bg-red-700" />
+          <span className="absolute left-0 top-[36px] w-full h-[18px] bg-red-700" />
+        </motion.button>
+      )}
       {placedChar && (
         <motion.button
           key={placedChar}
@@ -154,12 +219,11 @@ const PositionSummaryCard = ({ person, id }) => {
           />
           <motion.button
             type="button"
-            aria-label={`Mark ${nameEn}`}
+            aria-label={`Answer for ${nameEn}`}
             onClick={e => {
               e.preventDefault();
               e.stopPropagation();
-              stamp(person.id);
-              openPopup('message', NOTES[person.id]);
+              if (!accused) openPopup('verdict', person);
             }}
             onMouseDown={e => e.stopPropagation()}
             onTouchStart={e => e.stopPropagation()}
@@ -200,29 +264,6 @@ const PositionSummaryCard = ({ person, id }) => {
             />
           </motion.button>
         </>
-      )}
-      {isSuspect && (
-        <button
-          type="button"
-          aria-label={`Accuse ${nameEn}`}
-          disabled={accused}
-          className={`absolute bottom-[-30px] left-[84px] w-20 h-20 z-50 flex items-center justify-center font-chinese-handwritten text-7xl leading-none select-none transition-opacity ${
-            MOTIVES.includes(verdict)
-              ? 'text-red-700 opacity-100'
-              : verdict
-                ? 'text-black opacity-25 line-through'
-                : 'text-black opacity-60 hover:opacity-100'
-          } ${accused ? '' : 'cursor-pointer'}`}
-          onClick={e => {
-            e.preventDefault();
-            e.stopPropagation();
-            openPopup('verdict', person);
-          }}
-          onMouseDown={e => e.stopPropagation()}
-          onTouchStart={e => e.stopPropagation()}
-        >
-          凶
-        </button>
       )}
       {guessedDate && (
         <button

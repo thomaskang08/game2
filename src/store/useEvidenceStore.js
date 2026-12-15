@@ -121,11 +121,8 @@ export const useEvidenceStore = create(
 
         // A document of the ending cannot be found before it is
         // unlocked: see the locks in constants/reports.
-        const { stamped, letterRead } = useCaseStore.getState();
-        const isOpen = lock =>
-          !lock ||
-          (lock === 'letter' && letterRead) ||
-          (lock.startsWith('stamp:') && stamped.includes(lock.slice(6)));
+        const { crossOpened } = useCaseStore.getState();
+        const isOpen = lock => !lock || (lock === 'cross' && crossOpened);
         get().evidences.forEach(evidence => {
           const isLocked = !isOpen(evidence.lockedBy);
           const unlocks = !isLocked && unlocksEvidence(evidence, parsedQuery);
@@ -147,6 +144,20 @@ export const useEvidenceStore = create(
         }
 
         return { newTitles, foundTitles, terms: parsedQuery.terms };
+      },
+
+      // Development: puts documents back to not found, so a part of the ending
+
+      // can be played again from before they were released.
+
+      hideEvidence: titles => {
+        set(state => ({
+          evidences: state.evidences.map(evidence =>
+            titles.includes(evidence.title)
+              ? { ...evidence, revealed: false, isRead: false }
+              : evidence
+          ),
+        }));
       },
 
       revealEvidence: title => {

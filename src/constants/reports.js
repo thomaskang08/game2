@@ -38,6 +38,9 @@ export const STAMP_SPOTS = {
 // case file, each with where it came from on its first line. Each file tells
 // one part of the story.
 
+// The search that the cross above the pastor runs: "secret".
+export const SECRET_QUERY = '秘密';
+
 const doc = (title, content, extra = {}) => ({
   keywords: [],
   date: '2006-09',
@@ -65,7 +68,7 @@ The school says I can't go there anymore. They are rich kids. I guess it's a goo
 I have a best friend now.`,
   {
     keywords: ['riveroakdorm373', 'riveroak373'],
-    lockedBy: 'stamp:volunteer-008',
+    date: '1995-01',
   }
 );
 
@@ -73,7 +76,7 @@ const SONG_NOTEBOOK = doc(
   'Journal II',
   `**1997.08**
 
-My English is getting better now, how ironic.
+I am twenty this year. My English is getting better now, how ironic.
 
 Tonight, I stayed late at the church to put away the chairs after the meeting.
 
@@ -86,7 +89,7 @@ They said Hong Kong. Professor L said Hong Kong needs proof, to show their own p
 I don't have the courage to tell the truth, like my friend in River Oak Dorm 373. I no longer have faith.`,
   {
     keywords: ['riveroakdorm373', 'riveroak373', 'dorm373', 'riveroakdorm'],
-    lockedBy: 'stamp:volunteer-008',
+    date: '1997-08',
   }
 );
 
@@ -94,11 +97,11 @@ I don't have the courage to tell the truth, like my friend in River Oak Dorm 373
 
 const SHI_TO_PROFESSOR = doc(
   'Letter to Professor L',
-  `December 1995
+  `March 1996
 
 Dear Professor L,
 
-Peace to you this Christmas.
+Peace to you this Easter.
 
 The Lord has been patient with us. Since 1989 our doors have been nearly shut, and a shut door lets in neither wind nor blessing. I believe the season is changing. The mainland is building its faith brick by brick, and it cannot build alone. It needs God's help, and God, in my experience, sends His help through people who can write a good letter. The Apostle Paul built half the church with letters, and he was never too proud to mention a collection in them.
 
@@ -110,6 +113,8 @@ I hear that you may not be staying at the university much longer. I was sorry to
 
 I had the pleasure of seeing your certificate when I visited your department. It is a handsome piece of paper, and I have never understood the modern habit of writing to America to ask about such things. The principal of a small school has no such habits. I look at a man's certificate once, with admiration, and then I hang it on the wall.
 
+That reminds me. A letter for you came to my school last month, from San Francisco. I am afraid it was opened before anyone noticed the name. I have put it away with my own papers, where it is safe. You need not trouble yourself to collect it.
+
 There is a place for you at my school when you need one, and a place among our elders when the new school year begins.
 
 Let us open the door together, Professor L, and see what prosperity the Lord sends through it. What He sends, we will steward quietly, as shepherds should.
@@ -117,29 +122,29 @@ Let us open the door together, Professor L, and see what prosperity the Lord sen
 In His service,  
 Principal Shi`,
   {
-    keywords: ['41planetreeroad', 'planetreeroad'],
-    lockedBy: 'letter',
+    keywords: [SECRET_QUERY],
+    lockedBy: 'cross',
+    date: '1996-03',
   }
 );
 
-const FOUR_CHARACTERS = doc(
-  'Four Characters',
-  `*A page in Principal Shi's hand, found with his papers*
+const CHINATOWN_REPLY = doc(
+  'Letter from Chinatown',
+  `February 1996
 
-**牛** The ox.
+Professor L,
 
-The killer. The true one. To "[blow the ox](<吹牛 (chuī niú): literally "to blow the ox". To boast, to bluff.>)" is to boast. Ours pulled a foreigner across an ocean to stand beside it, so that two lies would look like one truth. Whoever carries the knife into the house is the killer, whatever hand is on it at the end.
+I have a man for you. A [gweilo](<鬼佬 (gweilo): Cantonese, literally "demon man" or "ghost man". A common word for a Westerner.>), Bryan Stenburg. He needs to be out of the country and he does not ask questions.
 
-**鬼** The demon. Also, the ghost.
+Same university, same seal, same signatures as yours. A photograph of his is enclosed so you can see for yourself. He will come to you as an English teacher, as you asked.
 
-Every outsider is called a [ghost](<鬼佬 (gweilo): Cantonese, literally "ghost man". A common word for a Westerner in Hong Kong.>). Ours came with nothing and was believed by everyone. It can't be trusted. It is a ghost in fact now.
+The fee is as before.
 
-**蛇** The snake.
-
-The victim. The true one. It is no demon. It keeps still. It hears through the floor and understands more than anyone thinks.`,
+![diploma](./assets/diploma.png)`,
   {
-    keywords: ['41planetreeroad', 'planetreeroad'],
-    lockedBy: 'letter',
+    keywords: [SECRET_QUERY],
+    lockedBy: 'cross',
+    date: '1996-02',
   }
 );
 
@@ -159,7 +164,7 @@ I always knew there was more to it than the massage clinic. I just didn't know w
 
 I wish I had understood sooner.
 
-In January, he was translating the church membership chart for some foreigners. He used the real names this time. He stopped at one and asked me who Song Changning was.
+In January, the [foreign devil](<洋鬼子 (yáng guǐzi): literally "foreign demon". An old insult for a Westerner, also translated "foreign devil".>) was translating the church membership chart for some foreigners. He used the real names this time. He stopped at one and asked me who Song Changning was.
 
 I told him.
 
@@ -169,32 +174,23 @@ That's when I have decided.
 
 I'm not going to burn this letter at your grave on Qingming. I don't believe in that anymore. I'll read it there, then delete it. You'll hear it.
 `,
-  { keywords: ['acerw3d416', 'w3d416'], lockedBy: 'stamp:groupleader-004' }
+  { keywords: ['acerw3d416', 'w3d416'], date: '2002-04' }
 );
 
 // Each suspect's file, in reading order.
 export const FILES = {
   'volunteer-008': [SONG_WINTER, SONG_NOTEBOOK],
   'volunteer-002': [],
-  'volunteer-001': [SHI_TO_PROFESSOR, FOUR_CHARACTERS],
+  'volunteer-001': [SHI_TO_PROFESSOR, CHINATOWN_REPLY],
   'groupleader-004': [GRAVE_LETTER],
 };
 
-// How the ending's documents are locked:
-//   'stamp:<id>'  the suspect's stamp has been clicked
-//   'letter'      the second letter has been read
+// The documents of the tray part carry lockedBy: 'cross', and cannot be
+// found until the red cross above the pastor has been clicked. That cross
+// appears once the second letter has been read.
 
 // Shown once the chart is marked.
-export const ACCUSE_NOTE = `Note from Beijing: Four members joined in the Year of the Ox. One of them killed Bryan Stenburg. Click a stamp to investigate that member further. Then give your answer for each with the 凶 mark.`;
-
-// Clicking a stamp orders further investigation, and this is what comes
-// back. Three of them name something to search for.
-export const NOTES = {
-  'volunteer-008': `Note from Beijing: Song Changning, also known as Isaac, was a former university student. He lived in River Oak Dorm 373.`,
-  'volunteer-002': `Note from Beijing: Cui Yu refused a further interview. We hold nothing more on him.`,
-  'volunteer-001': `Note from Beijing: Wang Can has not answered our letters. We hold nothing more on her.`,
-  'groupleader-004': `Note from Beijing: Zhang FengDi shared River Oak Dorm 373 with Song Changning. His laptop, an Acer W3D-416, has been seized.`,
-};
+export const ACCUSE_NOTE = `Four members joined in the Year of the Ox. Click a stamp to give your verdict.`;
 
 // The accusation. For each suspect the player answers either with what
 // rules them out or, for the killer, with why they did it. The two lists
@@ -232,52 +228,72 @@ export const VERDICTS = {
 
 // The second letter, which arrives once all four suspects have been judged
 // rightly. It
-// gives the last address and the fourth of the four characters.
+// names the true killer as the ox that boasts, says who the god was, and
+// says where the proof is.
 export const SECOND_LETTER = `
 
-你们找到了那只手。
-手，不是凶手。
+你们找到了杀人的牛。
+他只是那只手。
 
-我留下的，在我女儿那里：
-上海，梧桐路41号。
+但真的牛，是吹牛的牛。
+他才是真凶，因为鬼是他请进来的。
+
+蛇死了，是被害的。
+不是人们看见的那个，是人们忘记的那个。
+他才是真的蛇，他生来就是。
 
 我曾是那家里的神。
-一切由我而起。牛，是我请进来的。
+真的牛，是我请进来的。
 
-再问：谁是真的牛，鬼，蛇，神？
+「他从起初是杀人的，不守真理，因他心里没有真理。」
+——约翰福音 8:44
 
-这叫，牛鬼蛇神!`;
+看我头上的十字架！`;
 
 export const SECOND_LETTER_ENGLISH = `
 
-You have found the hand.
-The hand is not the killer.
+You have found the ox that killed.
+He is only the hand.
 
-What I kept is with my daughter:
-41 Plane Tree Road, Shanghai.
+But the true ox is the boasting ox. He blows the ox.
+That ox is the true killer, since he brought in the demon.
 
-I was the god of that house.
-I started all of it. I brought in the ox.
+The snake is dead. Not the one people notice, the one people forget.
+He is the true snake. He was born as one.
 
-Now ask: who is the true ox, the true demon, the true snake, the true spirit?
+I was the spirit of that house. Its god.
+I brought the true ox in.
 
-This is called, Ox-demons and snake-spirits!`;
+"He was a murderer from the beginning, not holding to the truth, for there is no truth in him." — John 8:44
+
+See the cross above me!`;
+
+// Shown the first time the cross is clicked.
+const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+export const crossNote = count =>
+  `Note from Beijing: The church was demolished and its cross was taken down. ${COUNT_WORDS[count] ?? count} ${count === 1 ? 'document was' : 'documents were'} found inside it.`;
 
 // Beijing's request for an accusation and the second letter are also kept as
 // documents, added to the player's own when each is first shown, since
-// neither can be called up again. A stamp's note can: click the stamp.
+// neither can be called up again.
 export const ACCUSE_NOTE_TITLE = 'Note on the Four Suspects';
 export const SECOND_LETTER_TITLE = 'The Second Letter';
 const KEPT = [
   doc(ACCUSE_NOTE_TITLE, ACCUSE_NOTE),
+  // English only, like the first letter in the documents.
   doc(
     SECOND_LETTER_TITLE,
-    `${SECOND_LETTER.trim()}\n\n---\n\n${SECOND_LETTER_ENGLISH.trim()}`.replace(
-      /\n(?!\n)/g,
-      '  \n'
+    SECOND_LETTER_ENGLISH.trim().replace(
+      'blows the ox',
+      '[blows the ox](<吹牛 (chuī niú): literally "to blow the ox". To boast, to bluff.>)'
     )
   ),
 ];
 
 // Every document of the ending, for the documents panel.
 export const REPORTS = [...Object.values(FILES).flat(), ...KEPT];
+
+// The documents hidden in the cross.
+export const CROSS_TITLES = REPORTS.filter(
+  report => report.lockedBy === 'cross'
+).map(report => report.title);

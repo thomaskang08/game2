@@ -11,25 +11,16 @@ export const useCaseStore = create(
   persist(
     set => ({
       chartMarked: false,
-      stamped: [],
       verdicts: {},
       accused: false,
       letterRead: false,
+      crossOpened: false,
       placed: {},
       picked: null,
       sceneOpen: false,
       finaleSeen: false,
 
       markChart: () => set({ chartMarked: true }),
-      // Clicking a stamp shows that suspect's note and unlocks their
-      // documents for searching.
-      stamp: id =>
-        set(state => ({
-          stamped: state.stamped.includes(id)
-            ? state.stamped
-            : [...state.stamped, id],
-        })),
-
       // The player's answer for a suspect: 'killer', or what rules them
       // out. Nothing says whether one answer is right. Only when every
       // answer matches is the accusation complete.
@@ -45,6 +36,8 @@ export const useCaseStore = create(
         }),
       // The second letter has been read; the last puzzle opens.
       readLetter: () => set({ letterRead: true }),
+      // The cross above the pastor has been clicked; its documents are out.
+      openCross: () => set({ crossOpened: true }),
 
       // The last puzzle: pick up a character, then put it on a person.
       pick: char =>
@@ -80,24 +73,39 @@ export const useCaseStore = create(
 
       // Development shortcut: every note read, closing sequence not yet
       // played, so it starts at once.
-      skipToFinale: ids =>
+      skipToFinale: () =>
         set({
           chartMarked: true,
-          stamped: ids,
           accused: true,
           letterRead: true,
+          crossOpened: true,
           picked: null,
           sceneOpen: true,
+          finaleSeen: false,
+        }),
+
+      // Development shortcut: the accusation answered rightly, so the second
+      // letter slides in and the last puzzle follows.
+      skipToTray: answers =>
+        set({
+          chartMarked: true,
+          verdicts: answers,
+          accused: true,
+          letterRead: false,
+          crossOpened: false,
+          placed: {},
+          picked: null,
+          sceneOpen: false,
           finaleSeen: false,
         }),
 
       resetStore: () =>
         set({
           chartMarked: false,
-          stamped: [],
           verdicts: {},
           accused: false,
           letterRead: false,
+          crossOpened: false,
           placed: {},
           picked: null,
           sceneOpen: false,
@@ -108,26 +116,26 @@ export const useCaseStore = create(
       name: 'case-storage',
       partialize: ({
         chartMarked,
-        stamped,
         verdicts,
         accused,
         letterRead,
+        crossOpened,
         placed,
         sceneOpen,
         finaleSeen,
       }) => ({
         chartMarked,
-        stamped,
         verdicts,
         accused,
         letterRead,
+        crossOpened,
         placed,
         sceneOpen,
         finaleSeen,
       }),
       // Ending progress saved by an earlier build has a different shape and
       // is dropped, so a half-finished old ending cannot block the new one.
-      version: 8,
+      version: 10,
       migrate: () => ({}),
     }
   )

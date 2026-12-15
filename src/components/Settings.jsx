@@ -7,9 +7,20 @@ import { useSceneStore } from '../store/useSceneStore';
 import { useAudioStore } from '../store/useAudioStore';
 import { useNotebookStore } from '../store/useNotebookStore';
 import { useCaseStore } from '../store/useCaseStore';
-import { SUSPECT_IDS } from '../constants/reports';
 import { Volume, VolumeX } from 'lucide-react';
 import discordLogo from '../assets/Discord-Logo-Blurple.svg';
+import {
+  ACCUSE_NOTE_TITLE,
+  CROSS_TITLES,
+  SECOND_LETTER_TITLE,
+  VERDICTS,
+} from '../constants/reports';
+
+// What the tray part releases, and what the whole ending does. The dev
+// buttons put these back to not found, since an earlier run through the
+// closing sequence hands every document over.
+const TRAY_TITLES = [SECOND_LETTER_TITLE, ...CROSS_TITLES];
+const ENDING_TITLES = [ACCUSE_NOTE_TITLE, ...TRAY_TITLES];
 
 function AudioControls() {
   const musicVolume = useAudioStore(state => state.musicVolume);
@@ -58,9 +69,15 @@ function Settings() {
   const resetSceneStore = useSceneStore(state => state.resetStore);
   const setGameStage = useGameStore(state => state.setGameStage);
   const setIsVisible = useSidebarStore(state => state.setIsVisible);
+  const showDocumentCount = useSidebarStore(state => state.showDocumentCount);
+  const toggleDocumentCount = useSidebarStore(
+    state => state.toggleDocumentCount
+  );
   const resetNotebook = useNotebookStore(state => state.resetStore);
   const resetCase = useCaseStore(state => state.resetStore);
   const skipToFinale = useCaseStore(state => state.skipToFinale);
+  const skipToTray = useCaseStore(state => state.skipToTray);
+  const hideEvidence = useEvidenceStore(state => state.hideEvidence);
 
   const handleResetGame = () => {
     setShowConfirm(true);
@@ -85,15 +102,36 @@ function Settings() {
   return (
     <div className="p-4 relative">
       <div className="mb-8">
-        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">Music</h2>
+        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+          Music
+        </h2>
         <AudioControls />
       </div>
-      <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">Community</h2>
+      <div className="mb-8">
+        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+          Documents
+        </h2>
+        <label className="flex items-center gap-3 text-sm cursor-pointer">
+          <input
+            type="checkbox"
+            checked={showDocumentCount}
+            onChange={toggleDocumentCount}
+            className="accent-black w-4 h-4 cursor-pointer"
+          />
+          Show document counter
+        </label>
+        <p className="font-newspaper text-gray-800 mt-2 text-xs">
+          Shows how many documents you have found, out of how many there are.
+        </p>
+      </div>
+      <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+        Community
+      </h2>
       <p className="font-newspaper text-gray-800 mb-2 text-xs">
-        Join Discord to share your thoughts, discuss your findings, and provide feedback.
+        Join Discord to share your thoughts, discuss your findings, and provide
+        feedback.
       </p>
       <div className="flex items-center mb-8">
-
         <a
           href="https://discord.gg/mQTVCgmABg"
           target="_blank"
@@ -103,9 +141,12 @@ function Settings() {
           <img src={discordLogo} alt="Discord logo" className="h-4" />
         </a>
       </div>
-      <h2 className="text-lg font-medium text-red-500 mb-4 border-b border-red-500">Reset</h2>
+      <h2 className="text-lg font-medium text-red-500 mb-4 border-b border-red-500">
+        Reset
+      </h2>
       <p className="font-newspaper text-gray-800 mb-2 text-xs">
-        Resetting the game will clear all your progress and start you from the beginning.
+        Resetting the game will clear all your progress and start you from the
+        beginning.
       </p>
       <div>
         <button
@@ -132,6 +173,7 @@ function Settings() {
             <button
               onClick={() => {
                 revealAllDates();
+                hideEvidence(ENDING_TITLES);
                 resetCase();
               }}
               className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
@@ -141,7 +183,17 @@ function Settings() {
             <button
               onClick={() => {
                 revealAllDates();
-                skipToFinale(SUSPECT_IDS);
+                hideEvidence(TRAY_TITLES);
+                skipToTray(VERDICTS);
+              }}
+              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+            >
+              Start the tray part (second letter slides in)
+            </button>
+            <button
+              onClick={() => {
+                revealAllDates();
+                skipToFinale();
               }}
               className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
             >
@@ -154,10 +206,12 @@ function Settings() {
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4">
           <div className="w-full max-w-lg rounded border border-black bg-amber-100 p-6 shadow-2xl">
-            <h3 className="text-lg font-bold text-gray-900 mb-3">Confirm Reset</h3>
+            <h3 className="text-lg font-bold text-gray-900 mb-3">
+              Confirm Reset
+            </h3>
             <p className="text-sm text-gray-800 mb-6">
-              Resetting the game will clear all your progress and start you from the beginning.
-              Are you sure you want to proceed?
+              Resetting the game will clear all your progress and start you from
+              the beginning. Are you sure you want to proceed?
             </p>
             <div className="flex flex-wrap gap-3 justify-end">
               <button

@@ -35,7 +35,7 @@ const zodiacData = [
   { name: 'Tiger', years: [1986, 1998] },
   { name: 'Rabbit', years: [1987, 1999] },
   { name: 'Dragon', years: [1988, 2000] },
-  { name: 'Snake', years: [1989, 2001] },
+  { name: 'Snake', years: [1977, 1989, 2001] },
   { name: 'Horse', years: [1990, 2002] },
   { name: 'Goat', years: [1991] },
   { name: 'Monkey', years: [1992] },

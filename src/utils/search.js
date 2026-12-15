@@ -1,10 +1,58 @@
 // Words too common to be worth searching for on their own.
 const STOP_WORDS = new Set([
-  'a', 'an', 'the', 'of', 'and', 'or', 'to', 'in', 'on', 'at', 'for', 'by',
-  'with', 'from', 'as', 'is', 'are', 'was', 'were', 'be', 'been', 'it', 'its',
-  'this', 'that', 'these', 'those', 'i', 'me', 'my', 'we', 'our', 'you', 'your',
-  'he', 'him', 'his', 'she', 'her', 'they', 'them', 'their', 'not', 'no', 'so',
-  'but', 'if', 'do', 'did', 'has', 'have', 'had', 's',
+  'a',
+  'an',
+  'the',
+  'of',
+  'and',
+  'or',
+  'to',
+  'in',
+  'on',
+  'at',
+  'for',
+  'by',
+  'with',
+  'from',
+  'as',
+  'is',
+  'are',
+  'was',
+  'were',
+  'be',
+  'been',
+  'it',
+  'its',
+  'this',
+  'that',
+  'these',
+  'those',
+  'i',
+  'me',
+  'my',
+  'we',
+  'our',
+  'you',
+  'your',
+  'he',
+  'him',
+  'his',
+  'she',
+  'her',
+  'they',
+  'them',
+  'their',
+  'not',
+  'no',
+  'so',
+  'but',
+  'if',
+  'do',
+  'did',
+  'has',
+  'have',
+  'had',
+  's',
 ]);
 
 const MAX_RUN_LENGTH = 8;
@@ -12,7 +60,8 @@ const MAX_RUN_LENGTH = 8;
 export const tokenize = text =>
   text
     .toLowerCase()
-    .split(/[^a-z0-9]+/)
+    // Latin letters, digits and Chinese characters make up words.
+    .split(/[^a-z0-9\u4e00-\u9fff]+/)
     .filter(Boolean);
 
 // Every run of consecutive words, joined without spaces, so "Yong An" and

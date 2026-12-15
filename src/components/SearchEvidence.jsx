@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchStore } from '../store/useSearchStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { useEvidenceStore } from '../store/useEvidenceStore';
@@ -10,9 +11,8 @@ function SearchEvidence() {
   const searchEvidence = useEvidenceStore(state => state.searchEvidence);
   const evidences = useEvidenceStore(state => state.evidences);
 
-  const handleSubmit = e => {
-    e.preventDefault();
-    const trimmed = query.trim();
+  const runSearch = text => {
+    const trimmed = text.trim();
     if (!trimmed) {
       setResult(null);
       return;
@@ -23,6 +23,23 @@ function SearchEvidence() {
       ...searchEvidence(trimmed),
     }));
   };
+
+  const handleSubmit = e => {
+    e.preventDefault();
+    runSearch(query);
+  };
+
+  // A search asked for from the chart is typed in and run.
+  useEffect(
+    () =>
+      useSearchStore.subscribe(({ request }) => {
+        if (!request) return;
+        setQuery(request.query);
+        runSearch(request.query);
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
 
   // Read the documents from the store so "read" marks stay up to date.
   const documents = result
