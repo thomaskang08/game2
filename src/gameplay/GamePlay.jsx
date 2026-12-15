@@ -17,7 +17,7 @@ import {
   ACCUSE_NOTE_TITLE,
   SECOND_LETTER_TITLE,
   SECOND_LETTER,
-  SECOND_LETTER_ENGLISH,
+  SECOND_LETTER_ENGLISH_HINTED,
 } from '../constants/reports';
 const Controls = () => {
   const { zoomIn, zoomOut, resetTransform } = useControls();
@@ -356,7 +356,7 @@ const GamePlay = () => {
             onExpand={() => setIsSecondLetterExpanded(true)}
             onButtonClick={handleSecondLetterClick}
             chinese={SECOND_LETTER}
-            english={SECOND_LETTER_ENGLISH}
+            english={SECOND_LETTER_ENGLISH_HINTED}
           />
         )}
       </AnimatePresence>

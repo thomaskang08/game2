@@ -1,16 +1,45 @@
 import { motion } from 'framer-motion';
+import { Tooltip } from 'react-tooltip';
 import paperTexture from '../assets/white-sheet-folded-paper-texture.jpg';
 import {
   ANONYMOUS_LETTER,
   ANONYMOUS_LETTER_ENGLISH_NO_NOTE,
 } from '../constants/main';
 
+// The opening letter with the same hover hint it has in the documents.
+const OPENING_ENGLISH = ANONYMOUS_LETTER_ENGLISH_NO_NOTE.content.replace(
+  'Ox-demons and snake-spirits',
+  '[Ox-demons and snake-spirits](<A Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.>)'
+);
+
+// Splits a letter's text at its hints, written [words](<hint>) as in the
+// documents, and gives the words a hover hint. Everything else is left as
+// plain text so the letter keeps its own line breaks.
+const HINT_PATTERN = /\[([^\]]+)\]\(<([^>]*)>\)/g;
+function withHints(text) {
+  const parts = text.split(HINT_PATTERN);
+  return parts.map((part, index) => {
+    if (index % 3 === 0) return part;
+    if (index % 3 === 2) return null;
+    return (
+      <span
+        key={index}
+        className="underline decoration-dashed decoration-gray-500 decoration-1 cursor-help"
+        data-tooltip-id="letter-tooltip"
+        data-tooltip-content={parts[index + 1]}
+      >
+        {part}
+      </span>
+    );
+  });
+}
+
 const NewTip = ({
   isExpanded,
   onExpand,
   onButtonClick,
   chinese = ANONYMOUS_LETTER,
-  english = ANONYMOUS_LETTER_ENGLISH_NO_NOTE.content,
+  english = OPENING_ENGLISH,
 }) => {
   // Folded, the letter is sized to the screen so it is as noticeable on a
   // large one: three quarters of it show, and that part is at least 30% of
@@ -71,6 +100,10 @@ const NewTip = ({
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
+              <Tooltip
+                id="letter-tooltip"
+                style={{ maxWidth: '320px', zIndex: 100 }}
+              />
               {/* Top section with Chinese and English */}
               <div className="flex w-full flex-1 min-h-0 overflow-y-auto">
                 <div className="w-1/2 p-8">
@@ -80,7 +113,7 @@ const NewTip = ({
                 </div>
                 <div className="w-1/2 p-8">
                   <div className="whitespace-pre-wrap text-gray-800 text-sm font-newspaper">
-                    {english}
+                    {withHints(english)}
                   </div>
                 </div>
               </div>

@@ -255,7 +255,7 @@ export const SECOND_LETTER_ENGLISH = `
 You have found the ox that killed.
 He is only the hand.
 
-But the true ox is the boasting ox. He blows the ox.
+But the true ox is the boasting ox. He puffs up the ox.
 That ox is the true killer, since he brought in the demon.
 
 The snake is dead. Not the one people notice, the one people forget.
@@ -273,6 +273,13 @@ const COUNT_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
 export const crossNote = count =>
   `Note from Beijing: The church was demolished and its cross was taken down. ${COUNT_WORDS[count] ?? count} ${count === 1 ? 'document was' : 'documents were'} found inside it.`;
 
+// The English of the second letter with its hover hint, for the paper and
+// for the documents.
+export const SECOND_LETTER_ENGLISH_HINTED = SECOND_LETTER_ENGLISH.replace(
+  'puffs up the ox',
+  '[puffs up the ox](<吹牛 (chuī niú): literally "to blow up the ox". To boast, to bluff.>)'
+);
+
 // Beijing's request for an accusation and the second letter are also kept as
 // documents, added to the player's own when each is first shown, since
 // neither can be called up again.
@@ -281,13 +288,7 @@ export const SECOND_LETTER_TITLE = 'The Second Letter';
 const KEPT = [
   doc(ACCUSE_NOTE_TITLE, ACCUSE_NOTE),
   // English only, like the first letter in the documents.
-  doc(
-    SECOND_LETTER_TITLE,
-    SECOND_LETTER_ENGLISH.trim().replace(
-      'blows the ox',
-      '[blows the ox](<吹牛 (chuī niú): literally "to blow the ox". To boast, to bluff.>)'
-    )
-  ),
+  doc(SECOND_LETTER_TITLE, SECOND_LETTER_ENGLISH_HINTED.trim()),
 ];
 
 // Every document of the ending, for the documents panel.
