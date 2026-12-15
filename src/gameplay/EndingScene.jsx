@@ -212,8 +212,8 @@ function EndingScene() {
             transition={{ duration: 0.8 }}
             className="fixed left-[40px] right-[600px] bottom-5 z-[55] flex justify-center pointer-events-none font-newspaper"
           >
-            <div className="pointer-events-auto flex flex-col items-center gap-2 bg-amber-100 border-hand-drawn px-8 py-3">
-              <div className="flex gap-4">
+            <div className="pointer-events-auto flex flex-col items-center gap-1 bg-amber-100 border-hand-drawn px-5 py-2">
+              <div className="flex gap-2">
                 {FOUR.map(({ char, gloss }) => (
                   <button
                     key={char}
@@ -224,7 +224,7 @@ function EndingScene() {
                       pick(char);
                     }}
                     aria-label={`Pick up ${char}`}
-                    className={`group relative w-20 h-20 font-chinese-handwritten text-6xl leading-none text-red-700 transition-all disabled:opacity-15 disabled:cursor-default ${
+                    className={`group relative w-12 h-12 font-chinese-handwritten text-4xl leading-none text-red-700 transition-all disabled:opacity-15 disabled:cursor-default ${
                       picked === char
                         ? 'bg-red-700 text-amber-100 scale-110'
                         : 'hover:bg-red-700/10'
@@ -237,7 +237,7 @@ function EndingScene() {
                   </button>
                 ))}
               </div>
-              <p className="text-sm text-black">
+              <p className="text-xs text-black">
                 {isWrong
                   ? 'Not all four are right. The wrong ones have come back.'
                   : picked

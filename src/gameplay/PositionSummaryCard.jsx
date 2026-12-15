@@ -6,17 +6,12 @@ import { usePopupStore } from '../store/usePopupStore';
 import inkIcon from '../assets/plus-symbol-brush-stroke-typography-vector.png';
 import { useGameStore } from '../store/useGameStore';
 import { useCaseStore } from '../store/useCaseStore';
-import { useEvidenceStore } from '../store/useEvidenceStore';
 import {
   FOUR,
-  KILLER_ID,
-  KILLER_LEAD_TITLE,
-  KILLER_NOTES,
-  KILLER_PROOF_TITLE,
+  MOTIVES,
   NOTES,
   STAMP_SPOTS,
   SUSPECT_IDS,
-  TRAY_IDS,
 } from '../constants/reports';
 import oxImage from '../assets/zodiacs/1.png';
 
@@ -58,37 +53,18 @@ const PositionSummaryCard = ({ person, id }) => {
   const takeBack = useCaseStore(state => state.takeBack);
   const letterRead = useCaseStore(state => state.letterRead);
   const isNaming = chartMarked && letterRead && !sceneOpen;
-  // Only the people the ending's documents are about can take a character.
-  const canTake = TRAY_IDS.includes(person.id);
   const placedChar = FOUR.map(entry => entry.char).find(
     char => placed[char] === person.id
   );
   const { openPopup } = usePopupStore();
 
-  // Clicking a stamp accuses that suspect, and Beijing answers. The killer's
-  // answer depends on what has been found: nothing, then the laptop once the
-  // journals show who the friend was, then enough once its letter is read.
-  const accuseSuspect = () => {
-    stamp(person.id);
-    if (person.id !== KILLER_ID) {
-      openPopup('message', NOTES[person.id]);
-      return;
-    }
-    const isFound = title =>
-      useEvidenceStore
-        .getState()
-        .evidences.some(
-          evidence => evidence.title === title && evidence.revealed
-        );
-    if (isFound(KILLER_PROOF_TITLE)) {
-      useCaseStore.getState().accuse();
-      openPopup('message', KILLER_NOTES.proof);
-    } else if (isFound(KILLER_LEAD_TITLE)) {
-      openPopup('message', KILLER_NOTES.lead);
-    } else {
-      openPopup('message', KILLER_NOTES.nothing);
-    }
-  };
+  // Clicking a stamp orders further investigation of that suspect, and a
+  // note comes back. The suspect is answered for with the 凶 mark.
+  // The 凶 mark shows the player's own answer, not whether it is right: red
+  // for "the killer", struck through for "ruled out". It can be changed until
+  // all four answers are right.
+  const verdict = useCaseStore(state => state.verdicts[person.id]);
+  const accused = useCaseStore(state => state.accused);
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
 
@@ -127,7 +103,7 @@ const PositionSummaryCard = ({ person, id }) => {
     <div
       id={id}
       data-person-id={person.id}
-      className={`w-[570px] min-w-[450px] h-[650px] min-h-[640px] bg-amber-200 relative transition-opacity duration-700 ${isNaming && !canTake ? 'opacity-40' : ''}`}
+      className={`w-[570px] min-w-[450px] h-[650px] min-h-[640px] bg-amber-200 relative`}
     >
       {/* A character put on this person, brushed over the photo. While the
           puzzle is open, clicking it takes it back. */}
@@ -153,7 +129,7 @@ const PositionSummaryCard = ({ person, id }) => {
         </motion.button>
       )}
       {/* With a character in hand, the whole card takes the click. */}
-      {isNaming && picked && canTake && (
+      {isNaming && picked && (
         <button
           type="button"
           aria-label={`Put ${picked} on ${nameEn}`}
@@ -182,7 +158,8 @@ const PositionSummaryCard = ({ person, id }) => {
             onClick={e => {
               e.preventDefault();
               e.stopPropagation();
-              accuseSuspect();
+              stamp(person.id);
+              openPopup('message', NOTES[person.id]);
             }}
             onMouseDown={e => e.stopPropagation()}
             onTouchStart={e => e.stopPropagation()}
@@ -194,18 +171,18 @@ const PositionSummaryCard = ({ person, id }) => {
               delay: 1.7,
               ease: 'easeIn',
             }}
-            className="absolute z-40 w-[300px] h-[300px] rounded-full flex items-center justify-center cursor-pointer mix-blend-multiply"
+            className="absolute z-40 w-[210px] h-[210px] rounded-full flex items-center justify-center cursor-pointer mix-blend-multiply"
             style={{
               top: stampSpot.top,
               left: stampSpot.left,
               rotate: stampSpot.rotate,
               filter: 'url(#stamp-worn)',
-              border: `14px solid ${stampColor}`,
+              border: `10px solid ${stampColor}`,
             }}
           >
             <span
-              className="absolute inset-[12px] rounded-full"
-              style={{ border: `4px solid ${stampColor}` }}
+              className="absolute inset-[8px] rounded-full"
+              style={{ border: `3px solid ${stampColor}` }}
             />
             <span
               className="w-[66%] h-[66%]"
@@ -223,6 +200,29 @@ const PositionSummaryCard = ({ person, id }) => {
             />
           </motion.button>
         </>
+      )}
+      {isSuspect && (
+        <button
+          type="button"
+          aria-label={`Accuse ${nameEn}`}
+          disabled={accused}
+          className={`absolute bottom-[-30px] left-[84px] w-20 h-20 z-50 flex items-center justify-center font-chinese-handwritten text-7xl leading-none select-none transition-opacity ${
+            MOTIVES.includes(verdict)
+              ? 'text-red-700 opacity-100'
+              : verdict
+                ? 'text-black opacity-25 line-through'
+                : 'text-black opacity-60 hover:opacity-100'
+          } ${accused ? '' : 'cursor-pointer'}`}
+          onClick={e => {
+            e.preventDefault();
+            e.stopPropagation();
+            openPopup('verdict', person);
+          }}
+          onMouseDown={e => e.stopPropagation()}
+          onTouchStart={e => e.stopPropagation()}
+        >
+          凶
+        </button>
       )}
       {guessedDate && (
         <button

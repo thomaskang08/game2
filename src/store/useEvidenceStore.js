@@ -115,19 +115,13 @@ export const useEvidenceStore = create(
         const newTitles = [];
         const foundTitles = [];
 
-        // A document of the ending cannot be found before its step of the
-        // trail: see the locks in constants/reports.
+        // A document of the ending cannot be found before it is
+        // unlocked: see the locks in constants/reports.
         const { stamped, letterRead } = useCaseStore.getState();
-        const found = new Set(
-          get()
-            .evidences.filter(evidence => evidence.revealed)
-            .map(evidence => evidence.title)
-        );
         const isOpen = lock =>
           !lock ||
           (lock === 'letter' && letterRead) ||
-          (lock.startsWith('stamp:') && stamped.includes(lock.slice(6))) ||
-          (lock.startsWith('doc:') && found.has(lock.slice(4)));
+          (lock.startsWith('stamp:') && stamped.includes(lock.slice(6)));
         get().evidences.forEach(evidence => {
           const isLocked = !isOpen(evidence.lockedBy);
           const unlocks = !isLocked && unlocksEvidence(evidence, parsedQuery);

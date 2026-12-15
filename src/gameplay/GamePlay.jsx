@@ -106,7 +106,9 @@ const GamePlay = () => {
     const controls = transformRef.current;
     const wrapper = controls?.instance?.wrapperComponent;
     if (!wrapper) return;
-    const { scale, positionX, positionY } = controls.instance.transformState;
+    const view = controls.state ?? controls.instance?.state;
+    if (!view) return;
+    const { scale, positionX, positionY } = view;
     const frame = wrapper.getBoundingClientRect();
     // Each card's box in the chart's own coordinates.
     const boxes = SUSPECT_IDS.map(id =>

@@ -1,6 +1,7 @@
 import { XIcon } from 'lucide-react';
 import { usePopupStore } from '../store/usePopupStore';
 import DateFoundContent from './DateFoundContent';
+import VerdictContent from './VerdictContent';
 
 export default function PopupContainer() {
   const { isOpen, type, data, closePopup } = usePopupStore();
@@ -11,6 +12,8 @@ export default function PopupContainer() {
     switch (type) {
       case 'date-found':
         return <DateFoundContent person={data} />;
+      case 'verdict':
+        return <VerdictContent person={data} />;
       default:
         return <p className="font-chinese p-4">{data}</p>;
     }
@@ -28,7 +31,11 @@ export default function PopupContainer() {
             <XIcon size={20} />
           </button>
           <p className="text-md font-bold text-center mx-auto">
-            {type === 'date-found' ? `${data.nameEn} Join Date Found` : 'Information'}
+            {type === 'date-found'
+              ? `${data.nameEn} Join Date Found`
+              : type === 'verdict'
+                ? `Accusation: ${data.nameEn}`
+                : 'Information'}
           </p>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto">{renderContent()}</div>

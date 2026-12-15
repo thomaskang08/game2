@@ -27,10 +27,10 @@ export const FOUR = [
 // card's own pixels (a card is 570 by 650), and how it is tilted. The spots
 // are fixed but chosen to look as if someone stamped the chart by hand.
 export const STAMP_SPOTS = {
-  'groupleader-004': { top: -120, left: 410, rotate: -14 },
-  'volunteer-008': { top: 190, left: -190, rotate: 9 },
-  'volunteer-001': { top: 300, left: 430, rotate: -7 },
-  'volunteer-002': { top: -140, left: -130, rotate: 17 },
+  'groupleader-004': { top: -75, left: 455, rotate: -14 },
+  'volunteer-008': { top: 235, left: -145, rotate: 9 },
+  'volunteer-001': { top: 345, left: 475, rotate: -7 },
+  'volunteer-002': { top: -95, left: -85, rotate: 17 },
 };
 
 // Each suspect merits further investigation, and the investigation turns up a
@@ -169,7 +169,7 @@ That's when I have decided.
 
 I'm not going to burn this letter at your grave on Qingming. I don't believe in that anymore. I'll read it there, then delete it. You'll hear it.
 `,
-  { keywords: ['acerw3d416', 'w3d416'], lockedBy: 'doc:Journal I' }
+  { keywords: ['acerw3d416', 'w3d416'], lockedBy: 'stamp:groupleader-004' }
 );
 
 // Each suspect's file, in reading order.
@@ -180,36 +180,58 @@ export const FILES = {
   'groupleader-004': [GRAVE_LETTER],
 };
 
-// The ending is one trail, and each lock below is a step of it:
+// How the ending's documents are locked:
 //   'stamp:<id>'  the suspect's stamp has been clicked
-//   'doc:<title>' that document has been found
 //   'letter'      the second letter has been read
-// Accusing Song Changning gives his dorm; the journals found there show who
-// his friend was; accusing that friend then gives his laptop; the letter on
-// the laptop makes the accusation stick; and the second letter gives the
-// address where the pastor's papers are.
-export const KILLER_ID = 'groupleader-004';
-export const KILLER_LEAD_TITLE = 'Journal I';
-export const KILLER_PROOF_TITLE = 'Letter to Isaac';
 
 // Shown once the chart is marked.
-export const ACCUSE_NOTE = `Note from Beijing: Four members joined in the Year of the Ox. One of them killed Bryan Stenburg. Click a stamp to accuse.`;
+export const ACCUSE_NOTE = `Note from Beijing: Four members joined in the Year of the Ox. One of them killed Bryan Stenburg. Click a stamp to investigate that member further. Then give your answer for each with the 凶 mark.`;
 
-// What Beijing answers to each accusation.
+// Clicking a stamp orders further investigation, and this is what comes
+// back. Three of them name something to search for.
 export const NOTES = {
-  'volunteer-008': `Note from Beijing: Song Changning, also known as Isaac, was a former university student. His death was recorded as a suicide in August 1997, years before the disappearance. He is ruled out. He lived in River Oak Dorm 373.`,
-  'volunteer-002': `Note from Beijing: The massage clinic leads nowhere. David had no knowledge of it and Cui Yu had no part in it. Cui Yu is ruled out.`,
-  'volunteer-001': `Note from Beijing: Wang Can was in Shanghai during the month Bryan disappeared. She is ruled out.`,
+  'volunteer-008': `Note from Beijing: Song Changning, also known as Isaac, was a former university student. His death was recorded as a suicide in August 1997. He lived in River Oak Dorm 373.`,
+  'volunteer-002': `Note from Beijing: Cui Yu was arrested in March 2002 outside the massage clinic where Ruth works, after striking a customer who had asked for her by name. He told the officers she was to have married him. He was held at a detention centre in Tongzhou until May 2002.`,
+  'volunteer-001': `Note from Beijing: It was rumoured that Principal Shi meant his daughter to marry Bryan Stenburg and leave with him for America. Wang Can took a post in Shanghai early in 2002 and told no one at the church. Her employer's attendance book there is signed by her on every working day of April 2002.`,
+  'groupleader-004': `Note from Beijing: Zhang FengDi shared River Oak Dorm 373 with Song Changning. His laptop, an Acer W3D-416, has been seized.`,
 };
 
-// The killer's answer depends on what has been found.
-export const KILLER_NOTES = {
-  nothing: `Note from Beijing: Zhang FengDi joined in September 1997. Nothing we hold ties him to the foreigner. A join date is not evidence.`,
-  lead: `Note from Beijing: Zhang FengDi shared River Oak Dorm 373 with Song Changning. His laptop, an Acer W3D-416, has been seized.`,
-  proof: `Note from Beijing: The letter recovered from Zhang FengDi's laptop is enough. He has been detained.`,
+// The accusation. For each suspect the player answers either with what
+// rules them out or, for the killer, with why they did it. The two lists
+// share no entry, so an answer also says which kind it is.
+export const ALIBIS = [
+  'Was abroad at the time',
+  'Was in hospital at the time',
+  'Died before the disappearance',
+  'Had not yet joined the church',
+  'Was in custody at the time',
+  'Had already left the church',
+  'Was in another city that month',
+  'Never met the victim',
+  'Was a child at the time',
+  'Was seen elsewhere by witnesses',
+];
+export const MOTIVES = [
+  'Jealousy over a woman',
+  'To escape a marriage',
+  'To take the overseas money',
+  'To stop him exposing the money',
+  'To hide a false diploma',
+  "Revenge for a friend's death",
+  'He was blackmailing them',
+  'A quarrel over leading the English corner',
+  'To protect the church from the authorities',
+  'Hatred of foreigners',
+];
+export const VERDICTS = {
+  'volunteer-008': 'Died before the disappearance',
+  'volunteer-002': 'Was in custody at the time',
+  'volunteer-001': 'Was in another city that month',
+  'groupleader-004': "Revenge for a friend's death",
 };
 
-// The second letter, which arrives once the killer has been accused. It
+// The second letter, which arrives once all four suspects have been judged
+// rightly. It
 // gives the last address and the fourth of the four characters.
 export const SECOND_LETTER = `
 
@@ -240,15 +262,6 @@ I started all of it. I brought in the ox.
 Now ask: who is the true ox, the true demon, the true snake, the true spirit?
 
 This is called, Ox-demons and snake-spirits!`;
-
-// The people a character can be put on: the four it belongs to, and the
-// three other suspects.
-export const TRAY_IDS = [
-  ...FOUR.map(entry => entry.id),
-  'groupleader-004',
-  'volunteer-001',
-  'volunteer-002',
-];
 
 // Every document of every file, for the documents panel.
 export const REPORTS = Object.values(FILES).flat();

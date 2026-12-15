@@ -12,6 +12,7 @@ export const useCaseStore = create(
     set => ({
       chartMarked: false,
       stamped: [],
+      verdicts: {},
       accused: false,
       letterRead: false,
       placed: {},
@@ -29,8 +30,19 @@ export const useCaseStore = create(
             : [...state.stamped, id],
         })),
 
-      // The killer has been accused with the proof in hand.
-      accuse: () => set({ accused: true }),
+      // The player's answer for a suspect: 'killer', or what rules them
+      // out. Nothing says whether one answer is right. Only when every
+      // answer matches is the accusation complete.
+      judge: (id, answer, answers) =>
+        set(state => {
+          const verdicts = { ...state.verdicts, [id]: answer };
+          return {
+            verdicts,
+            accused: Object.entries(answers).every(
+              ([each, right]) => verdicts[each] === right
+            ),
+          };
+        }),
       // The second letter has been read; the last puzzle opens.
       readLetter: () => set({ letterRead: true }),
 
@@ -83,6 +95,7 @@ export const useCaseStore = create(
         set({
           chartMarked: false,
           stamped: [],
+          verdicts: {},
           accused: false,
           letterRead: false,
           placed: {},
@@ -96,6 +109,7 @@ export const useCaseStore = create(
       partialize: ({
         chartMarked,
         stamped,
+        verdicts,
         accused,
         letterRead,
         placed,
@@ -104,6 +118,7 @@ export const useCaseStore = create(
       }) => ({
         chartMarked,
         stamped,
+        verdicts,
         accused,
         letterRead,
         placed,
@@ -112,7 +127,7 @@ export const useCaseStore = create(
       }),
       // Ending progress saved by an earlier build has a different shape and
       // is dropped, so a half-finished old ending cannot block the new one.
-      version: 6,
+      version: 8,
       migrate: () => ({}),
     }
   )
