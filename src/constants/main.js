@@ -706,6 +706,20 @@ export const RELEASE_SLIP = {
 | Remarks | Number to be kept on file for any return |`,
 };
 
+export const TRAIN_TICKET = {
+  keywords: ['t14'],
+  title: 'Train Ticket',
+  date: '2002-04',
+  revealed: false,
+  isRead: false,
+  content: `| | |
+|---|---|
+| Train | T14, Shanghai to Beijing |
+| Date | 4 April 2002 |
+| Berth | Hard sleeper, car 9 |
+| Condition | [Not punched](<A ticket was punched at the station gate before boarding. One that was never punched was never used.>) |`,
+};
+
 export const NEWS_STAND = {
   date: '2002-09',
   keywords: ['chengfeng'],
@@ -843,7 +857,7 @@ She said she had absolutely nothing to do with the laowai. And suggested looking
 
 According to her, rumors had been circulating that Principal Shi was pressuring his daughter and the laowai into marriage. She claimed Principal Shi was fixated on the idea of them relocating to America, viewing it as their only viable path forward. She noted that Principal Shi had made his daughter a church member the same month the laowai began attending, a timing many found suspicious.
 
-"If the laowai is missing," she added, "it's worth asking whether he was having second thoughts about Principal Shi's so-called 'big plan.'"`,
+"And then the daughter leaves for Shanghai, just like that," she said. "It makes you wonder."`,
 };
 
 export const INTERVIEW_TRANSCRIPT_ESTHER = {

@@ -35,10 +35,11 @@ const EXTRA_INFO_MAP = {
   'volunteer-009': XIAOGAO_INTERVIEW.content,
   'volunteer-010': QIAO_INTERVIEW.content,
   'volunteer-007': DIVORCE_LADY_STATEMENT.content,
+  'volunteer-001':
+    'Field Note: Wang Can. Not interviewed. A volunteer schedule lists her with a note beside her name: arriving T14.',
   'volunteer-002': INTERVIEW_ZHEYU_PART1.content,
   'groupleader-002': HANNAH_INTERVIEW.content,
-  'elder-001':
-    'Field note: Xu Haibo passed away from cancer.',
+  'elder-001': 'Field note: Xu Haibo passed away from cancer.',
 };
 
 const getTitleFromId = id => {
