@@ -253,6 +253,9 @@ function Notebook() {
                   Click a note to change it.
                 </span>
               </div>
+              {/* A blank row to write in at the top as well as at the end, so a
+                  long timeline does not have to be scrolled to add a note. */}
+              <EntryForm submitLabel="Add" onSubmit={addEntry} />
               {timeline.map(entry =>
                 entry.fixed ? (
                   <div key={entry.id} className="flex px-3 leading-8">

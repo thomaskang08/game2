@@ -682,6 +682,30 @@ export const MISSING_POSTER = {
   content: '![Missing Poster](./assets/missing_poster.png)',
 };
 
+export const RELEASE_SLIP = {
+  keywords: [
+    'liuzhuangdetentioncentre',
+    'liuzhuangdetentioncenter',
+    'liuzhuang',
+  ],
+  title: 'Release Slip',
+  date: '2002-05',
+  revealed: false,
+  isRead: false,
+  content: `## Liuzhuang Detention Centre
+
+### Release Slip
+
+| | |
+|---|---|
+| Detainee | No. 34 |
+| Admitted | 9 March 2002 |
+| Released | 21 May 2002 |
+| Held for | Striking a customer outside a massage clinic |
+| Said on admission | "From now on she has one customer." |
+| Remarks | Number to be kept on file for any return |`,
+};
+
 export const NEWS_STAND = {
   date: '2002-09',
   keywords: ['chengfeng'],
@@ -836,7 +860,9 @@ Esther stopped short of accusing Peter of any involvement in Bryan's disappearan
 };
 
 export const INTERVIEW_ZHEYU_PART1 = {
-  content: `Field Note: Brother Cui Yu stated that Bryan was generally associated with the English gang group. According to Cui Yu, this group drew resentment from more traditional members of the fellowship, which he called the "Glory China Group," he believed they were jealous of the attention.
+  content: `Field Note: Interviewed at Liuzhuang Detention Centre, where he is held as No. 34.
+
+Brother Cui Yu stated that Bryan was generally associated with the English gang group. According to Cui Yu, this group drew resentment from more traditional members of the fellowship, which he called the "Glory China Group," he believed they were jealous of the attention.
 
 "It was definitely them, Principal Shi even stopped caring much about the old members, while giving more tolerance to the English gang." Cui Yu said. "Somehow they thought I was part of that group too."
 

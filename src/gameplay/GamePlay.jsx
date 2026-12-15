@@ -11,8 +11,11 @@ import useSidebarStore from '../store/useSidebarStore';
 import { useAudioStore } from '../store/useAudioStore';
 import { usePopupStore } from '../store/usePopupStore';
 import { useCaseStore } from '../store/useCaseStore';
+import { useEvidenceStore } from '../store/useEvidenceStore';
 import {
   ACCUSE_NOTE,
+  ACCUSE_NOTE_TITLE,
+  SECOND_LETTER_TITLE,
   SECOND_LETTER,
   SECOND_LETTER_ENGLISH,
   SUSPECT_IDS,
@@ -160,13 +163,17 @@ const GamePlay = () => {
     markChart();
     frameSuspects();
     // After the view has moved and the stamps have landed.
-    setTimeout(() => openPopup('message', ACCUSE_NOTE), 2800);
+    setTimeout(() => {
+      openPopup('message', ACCUSE_NOTE);
+      useEvidenceStore.getState().revealEvidence(ACCUSE_NOTE_TITLE);
+    }, 2800);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldMarkChart]);
 
   const handleSecondLetterClick = () => {
     setIsSecondLetterExpanded(false);
     readLetter();
+    useEvidenceStore.getState().revealEvidence(SECOND_LETTER_TITLE);
   };
 
   const handlePaperClick = () => {

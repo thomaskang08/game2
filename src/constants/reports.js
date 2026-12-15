@@ -60,11 +60,11 @@ I have a best friend now. He told the teacher they cheated in the exam. Then eve
 
 There was fight in the dorm. I punched one. I remember falling.
 
-The school says I can't go there anymore. They are rich kids.
+The school says I can't go there anymore. They are rich kids. I guess it's a good thing. No more River Oak Dorm 373.
 
 I have a best friend now.`,
   {
-    keywords: ['riveroakdorm373', 'riveroak373', 'dorm373', 'riveroakdorm'],
+    keywords: ['riveroakdorm373', 'riveroak373'],
     lockedBy: 'stamp:volunteer-008',
   }
 );
@@ -81,9 +81,9 @@ Laowai and professor L were still talking near the front of the room. They were 
 
 But I could understand every word.
 
-This is something else. 
+They said Hong Kong. Professor L said Hong Kong needs proof, to show their own people that the work here is real. Give them something to show so they will send money back. Laowai said then we send pictures of Bibles. He said he is good at pictures.
 
-They were talking about Hong Kong. Professor L said Hong Kong also needs proof, to show their own people that the work here is real. If we give them something to show, they will send money back. Laowai said then we send them pictures of Bibles. He said he is good at pictures.`,
+I don't have the courage to tell the truth, like my friend in River Oak Dorm 373. I no longer have faith.`,
   {
     keywords: ['riveroakdorm373', 'riveroak373', 'dorm373', 'riveroakdorm'],
     lockedBy: 'stamp:volunteer-008',
@@ -190,8 +190,8 @@ export const ACCUSE_NOTE = `Note from Beijing: Four members joined in the Year o
 // Clicking a stamp orders further investigation, and this is what comes
 // back. Three of them name something to search for.
 export const NOTES = {
-  'volunteer-008': `Note from Beijing: Song Changning, also known as Isaac, was a former university student. His death was recorded as a suicide in August 1997. He lived in River Oak Dorm 373.`,
-  'volunteer-002': `Note from Beijing: Cui Yu was arrested in March 2002 outside the massage clinic where Ruth works, after striking a customer who had asked for her by name. He told the officers, "From now on she has one customer." He was held at a detention centre in Tongzhou until May 2002.`,
+  'volunteer-008': `Note from Beijing: Song Changning, also known as Isaac, was a former university student. He lived in River Oak Dorm 373.`,
+  'volunteer-002': `Note from Beijing: Cui Yu refused a further interview. We hold nothing more on him.`,
   'volunteer-001': `Note from Beijing: It was rumoured that Principal Shi meant his daughter to marry Bryan Stenburg and leave with him for America. Wang Can took a post in Shanghai early in 2002 and told no one at the church. Her employer's attendance book there is signed by her on every working day of April 2002.`,
   'groupleader-004': `Note from Beijing: Zhang FengDi shared River Oak Dorm 373 with Song Changning. His laptop, an Acer W3D-416, has been seized.`,
 };
@@ -263,5 +263,21 @@ Now ask: who is the true ox, the true demon, the true snake, the true spirit?
 
 This is called, Ox-demons and snake-spirits!`;
 
-// Every document of every file, for the documents panel.
-export const REPORTS = Object.values(FILES).flat();
+// Beijing's request for an accusation and the second letter are also kept as
+// documents, added to the player's own when each is first shown, since
+// neither can be called up again. A stamp's note can: click the stamp.
+export const ACCUSE_NOTE_TITLE = 'Note on the Four Suspects';
+export const SECOND_LETTER_TITLE = 'The Second Letter';
+const KEPT = [
+  doc(ACCUSE_NOTE_TITLE, ACCUSE_NOTE),
+  doc(
+    SECOND_LETTER_TITLE,
+    `${SECOND_LETTER.trim()}\n\n---\n\n${SECOND_LETTER_ENGLISH.trim()}`.replace(
+      /\n(?!\n)/g,
+      '  \n'
+    )
+  ),
+];
+
+// Every document of the ending, for the documents panel.
+export const REPORTS = [...Object.values(FILES).flat(), ...KEPT];
