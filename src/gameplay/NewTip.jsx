@@ -5,7 +5,13 @@ import {
   ANONYMOUS_LETTER_ENGLISH_NO_NOTE,
 } from '../constants/main';
 
-const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
+const NewTip = ({
+  isExpanded,
+  onExpand,
+  onButtonClick,
+  chinese = ANONYMOUS_LETTER,
+  english = ANONYMOUS_LETTER_ENGLISH_NO_NOTE.content,
+}) => {
   return (
     <motion.div
       className="fixed z-50 pointer-events-auto font-newspaper overflow-visitble"
@@ -20,23 +26,23 @@ const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
       animate={
         isExpanded
           ? {
-            width: '600px',
-            height: '500px',
-            left: '50%',
-            top: '50%',
-            x: '-50%',
-            y: '-50%',
-            rotate: 0,
-            opacity: 1,
-          }
+              width: '600px',
+              height: '500px',
+              left: '50%',
+              top: '50%',
+              x: '-50%',
+              y: '-50%',
+              rotate: 0,
+              opacity: 1,
+            }
           : {
-            width: '400px',
-            height: '300px',
-            left: 'calc(100vw - 300px)',
-            top: 'calc(100vh - 150px)',
-            rotate: 10,
-            opacity: 1,
-          }
+              width: '400px',
+              height: '300px',
+              left: 'calc(100vw - 300px)',
+              top: 'calc(100vh - 150px)',
+              rotate: 10,
+              opacity: 1,
+            }
       }
       exit={{
         opacity: 0,
@@ -64,12 +70,12 @@ const NewTip = ({ isExpanded, onExpand, onButtonClick }) => {
               <div className="flex w-full flex-1">
                 <div className="w-1/2 p-8">
                   <div className="whitespace-pre-wrap text-gray-800 text-sm font-chinese">
-                    {ANONYMOUS_LETTER}
+                    {chinese}
                   </div>
                 </div>
                 <div className="w-1/2 p-8">
                   <div className="whitespace-pre-wrap text-gray-800 text-sm font-newspaper">
-                    {ANONYMOUS_LETTER_ENGLISH_NO_NOTE.content}
+                    {english}
                   </div>
                 </div>
               </div>

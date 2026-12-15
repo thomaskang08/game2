@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { parseQuery, unlocksEvidence, mentionsQuery } from '../utils/search';
+import { useCaseStore } from './useCaseStore';
 import {
   LUKE_TO_KURT,
   HANNAH_BRIDGE_OF_GRACE,
@@ -43,7 +44,7 @@ import {
   WANGJIE_CHECKIN_NOTE,
   SERMON_2,
   HANNAH_REFLECTION,
-  BAO_SUGGESTION
+  BAO_SUGGESTION,
 } from '../constants/main';
 import { REPORTS } from '../constants/reports';
 
@@ -104,87 +105,106 @@ const initialEvidences = [
 
 export const useEvidenceStore = create(
   persist(
-  (set, get) => ({
-    evidences: initialEvidences,
+    (set, get) => ({
+      evidences: initialEvidences,
 
-    // Unlocks documents whose keyword was searched, and reports which
-    // already-found documents mention the query.
-    searchEvidence: query => {
-      const parsedQuery = parseQuery(query);
-      const newTitles = [];
-      const foundTitles = [];
+      // Unlocks documents whose keyword was searched, and reports which
+      // already-found documents mention the query.
+      searchEvidence: query => {
+        const parsedQuery = parseQuery(query);
+        const newTitles = [];
+        const foundTitles = [];
 
-      get().evidences.forEach(evidence => {
-        const unlocks = unlocksEvidence(evidence, parsedQuery);
-        if (!evidence.revealed) {
-          if (unlocks) newTitles.push(evidence.title);
-        } else if (unlocks || mentionsQuery(evidence, parsedQuery)) {
-          foundTitles.push(evidence.title);
+        // A document of the ending cannot be found before its step of the
+        // trail: see the locks in constants/reports.
+        const { stamped, letterRead } = useCaseStore.getState();
+        const found = new Set(
+          get()
+            .evidences.filter(evidence => evidence.revealed)
+            .map(evidence => evidence.title)
+        );
+        const isOpen = lock =>
+          !lock ||
+          (lock === 'letter' && letterRead) ||
+          (lock.startsWith('stamp:') && stamped.includes(lock.slice(6))) ||
+          (lock.startsWith('doc:') && found.has(lock.slice(4)));
+        get().evidences.forEach(evidence => {
+          const isLocked = !isOpen(evidence.lockedBy);
+          const unlocks = !isLocked && unlocksEvidence(evidence, parsedQuery);
+          if (!evidence.revealed) {
+            if (unlocks) newTitles.push(evidence.title);
+          } else if (unlocks || mentionsQuery(evidence, parsedQuery)) {
+            foundTitles.push(evidence.title);
+          }
+        });
+
+        if (newTitles.length > 0) {
+          set(state => ({
+            evidences: state.evidences.map(evidence =>
+              newTitles.includes(evidence.title)
+                ? { ...evidence, revealed: true }
+                : evidence
+            ),
+          }));
         }
-      });
 
-      if (newTitles.length > 0) {
+        return { newTitles, foundTitles, terms: parsedQuery.terms };
+      },
+
+      revealEvidence: title => {
         set(state => ({
           evidences: state.evidences.map(evidence =>
-            newTitles.includes(evidence.title)
+            evidence.title === title
               ? { ...evidence, revealed: true }
               : evidence
           ),
         }));
-      }
+      },
 
-      return { newTitles, foundTitles, terms: parsedQuery.terms };
-    },
+      // Opens every document the player never found, and says how many.
+      revealAll: () => {
+        const hidden = get().evidences.filter(evidence => !evidence.revealed);
+        if (hidden.length > 0) {
+          set(state => ({
+            evidences: state.evidences.map(evidence => ({
+              ...evidence,
+              revealed: true,
+            })),
+          }));
+        }
+        return hidden.length;
+      },
 
-    revealEvidence: title => {
-      set(state => ({
-        evidences: state.evidences.map(evidence =>
-          evidence.title === title ? { ...evidence, revealed: true } : evidence
-        ),
-      }));
-    },
-
-    // Opens every document the player never found, and says how many.
-    revealAll: () => {
-      const hidden = get().evidences.filter(evidence => !evidence.revealed);
-      if (hidden.length > 0) {
+      markAsRead: title => {
         set(state => ({
-          evidences: state.evidences.map(evidence => ({
-            ...evidence,
-            revealed: true,
-          })),
+          evidences: state.evidences.map(evidence =>
+            evidence.title === title ? { ...evidence, isRead: true } : evidence
+          ),
         }));
-      }
-      return hidden.length;
-    },
+      },
 
-    markAsRead: title => {
-      set(state => ({
-        evidences: state.evidences.map(evidence =>
-          evidence.title === title ? { ...evidence, isRead: true } : evidence
-        ),
-      }));
-    },
-
-    resetEvidences: () => set({ evidences: initialEvidences }),
-  }),
-  {
-    name: 'evidence-storage',
-    // Keep only the player's progress from a saved game; document text always
-    // comes from the current build so content updates show up.
-    merge: (persisted, current) => {
-      const saved = new Map(
-        (persisted?.evidences ?? []).map(evidence => [evidence.title, evidence])
-      );
-      return {
-        ...current,
-        evidences: current.evidences.map(evidence => ({
-          ...evidence,
-          revealed: saved.get(evidence.title)?.revealed ?? evidence.revealed,
-          isRead: saved.get(evidence.title)?.isRead ?? evidence.isRead,
-        })),
-      };
-    },
-  }
+      resetEvidences: () => set({ evidences: initialEvidences }),
+    }),
+    {
+      name: 'evidence-storage',
+      // Keep only the player's progress from a saved game; document text always
+      // comes from the current build so content updates show up.
+      merge: (persisted, current) => {
+        const saved = new Map(
+          (persisted?.evidences ?? []).map(evidence => [
+            evidence.title,
+            evidence,
+          ])
+        );
+        return {
+          ...current,
+          evidences: current.evidences.map(evidence => ({
+            ...evidence,
+            revealed: saved.get(evidence.title)?.revealed ?? evidence.revealed,
+            isRead: saved.get(evidence.title)?.isRead ?? evidence.isRead,
+          })),
+        };
+      },
+    }
   )
 );

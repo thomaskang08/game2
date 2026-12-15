@@ -2,48 +2,80 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
 // Progress through the ending: whether the chart has been marked (red borders
-// and ox stamps on the suspects), which stamps the player has clicked, whether
-// the full-screen ending has opened, which suspects' reports have come back,
-// whether the player has continued to the closing sequence,
-// and whether the ending has been played through to the return.
+// and ox stamps on the suspects), which suspects the player has accused,
+// whether the killer has been accused with proof, whether the second letter
+// has been read, which person each character of 牛鬼蛇神 has been put
+// on, whether the closing sequence has started, and whether it has been
+// played through to the return. picked (the character in hand) is not saved.
 export const useCaseStore = create(
   persist(
     set => ({
       chartMarked: false,
       stamped: [],
+      accused: false,
+      letterRead: false,
+      placed: {},
+      picked: null,
       sceneOpen: false,
-      closing: false,
-      sent: [],
       finaleSeen: false,
 
       markChart: () => set({ chartMarked: true }),
+      // Clicking a stamp shows that suspect's note and unlocks their
+      // documents for searching.
       stamp: id =>
         set(state => ({
           stamped: state.stamped.includes(id)
             ? state.stamped
             : [...state.stamped, id],
         })),
-      openScene: () =>
-        set({ sceneOpen: true, closing: false, finaleSeen: false }),
-      // The player continued from the last report to the closing sequence.
-      startClosing: () => set({ closing: true }),
 
-      receive: id =>
+      // The killer has been accused with the proof in hand.
+      accuse: () => set({ accused: true }),
+      // The second letter has been read; the last puzzle opens.
+      readLetter: () => set({ letterRead: true }),
+
+      // The last puzzle: pick up a character, then put it on a person.
+      pick: char =>
+        set(state => ({ picked: state.picked === char ? null : char })),
+      place: id =>
+        set(state => {
+          if (!state.picked) return {};
+          // One character to a person: whatever was there goes back.
+          const placed = Object.fromEntries(
+            Object.entries(state.placed).filter(([, there]) => there !== id)
+          );
+          placed[state.picked] = id;
+          return { placed, picked: null };
+        }),
+      takeBack: char =>
+        set(state => {
+          const placed = { ...state.placed };
+          delete placed[char];
+          return { placed };
+        }),
+      // After a wrong answer the characters on the right people stay.
+      keepRight: answers =>
         set(state => ({
-          sent: state.sent.includes(id) ? state.sent : [...state.sent, id],
+          placed: Object.fromEntries(
+            Object.entries(state.placed).filter(
+              ([char, id]) => answers[char] === id
+            )
+          ),
+          picked: null,
         })),
-
+      openScene: () => set({ sceneOpen: true, finaleSeen: false }),
       markFinaleSeen: () => set({ finaleSeen: true }),
 
-      // Development shortcut: all four reports in, closing sequence not yet
+      // Development shortcut: every note read, closing sequence not yet
       // played, so it starts at once.
       skipToFinale: ids =>
         set({
           chartMarked: true,
           stamped: ids,
+          accused: true,
+          letterRead: true,
+          picked: null,
           sceneOpen: true,
-          closing: false,
-          sent: ids,
           finaleSeen: false,
         }),
 
@@ -51,17 +83,36 @@ export const useCaseStore = create(
         set({
           chartMarked: false,
           stamped: [],
+          accused: false,
+          letterRead: false,
+          placed: {},
+          picked: null,
           sceneOpen: false,
-          closing: false,
-          sent: [],
           finaleSeen: false,
         }),
     }),
     {
       name: 'case-storage',
+      partialize: ({
+        chartMarked,
+        stamped,
+        accused,
+        letterRead,
+        placed,
+        sceneOpen,
+        finaleSeen,
+      }) => ({
+        chartMarked,
+        stamped,
+        accused,
+        letterRead,
+        placed,
+        sceneOpen,
+        finaleSeen,
+      }),
       // Ending progress saved by an earlier build has a different shape and
       // is dropped, so a half-finished old ending cannot block the new one.
-      version: 2,
+      version: 6,
       migrate: () => ({}),
     }
   )

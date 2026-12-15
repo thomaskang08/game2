@@ -6,7 +6,18 @@ import { usePopupStore } from '../store/usePopupStore';
 import inkIcon from '../assets/plus-symbol-brush-stroke-typography-vector.png';
 import { useGameStore } from '../store/useGameStore';
 import { useCaseStore } from '../store/useCaseStore';
-import { STAMP_SPOTS, SUSPECT_IDS } from '../constants/reports';
+import { useEvidenceStore } from '../store/useEvidenceStore';
+import {
+  FOUR,
+  KILLER_ID,
+  KILLER_LEAD_TITLE,
+  KILLER_NOTES,
+  KILLER_PROOF_TITLE,
+  NOTES,
+  STAMP_SPOTS,
+  SUSPECT_IDS,
+  TRAY_IDS,
+} from '../constants/reports';
 import oxImage from '../assets/zodiacs/1.png';
 
 const PositionSummaryCard = ({ person, id }) => {
@@ -30,16 +41,54 @@ const PositionSummaryCard = ({ person, id }) => {
   const { guessDate } = usePersonStore();
 
   // Once the chart is marked, the members who joined in the Year of the Ox
-  // get a red border and an ox stamp, and everyone else is dimmed a little.
-  // Clicking a stamp turns it red.
+  // get a red border and a red ox stamp. Clicking a stamp shows that
+  // suspect's note.
   const chartMarked = useCaseStore(state => state.chartMarked);
-  const stamped = useCaseStore(state => state.stamped);
   const stamp = useCaseStore(state => state.stamp);
   const isSuspect = chartMarked && SUSPECT_IDS.includes(person.id);
-  const isStamped = stamped.includes(person.id);
   const stampSpot = STAMP_SPOTS[person.id];
-  const stampColor = isStamped ? 'rgb(185, 28, 28)' : 'rgb(17, 17, 17)';
+  const stampColor = 'rgb(185, 28, 28)';
+
+  // The last puzzle, open as soon as the chart is marked: the four characters
+  // of 牛鬼蛇神 are put on four people, anyone on the chart.
+  const placed = useCaseStore(state => state.placed);
+  const picked = useCaseStore(state => state.picked);
+  const sceneOpen = useCaseStore(state => state.sceneOpen);
+  const place = useCaseStore(state => state.place);
+  const takeBack = useCaseStore(state => state.takeBack);
+  const letterRead = useCaseStore(state => state.letterRead);
+  const isNaming = chartMarked && letterRead && !sceneOpen;
+  // Only the people the ending's documents are about can take a character.
+  const canTake = TRAY_IDS.includes(person.id);
+  const placedChar = FOUR.map(entry => entry.char).find(
+    char => placed[char] === person.id
+  );
   const { openPopup } = usePopupStore();
+
+  // Clicking a stamp accuses that suspect, and Beijing answers. The killer's
+  // answer depends on what has been found: nothing, then the laptop once the
+  // journals show who the friend was, then enough once its letter is read.
+  const accuseSuspect = () => {
+    stamp(person.id);
+    if (person.id !== KILLER_ID) {
+      openPopup('message', NOTES[person.id]);
+      return;
+    }
+    const isFound = title =>
+      useEvidenceStore
+        .getState()
+        .evidences.some(
+          evidence => evidence.title === title && evidence.revealed
+        );
+    if (isFound(KILLER_PROOF_TITLE)) {
+      useCaseStore.getState().accuse();
+      openPopup('message', KILLER_NOTES.proof);
+    } else if (isFound(KILLER_LEAD_TITLE)) {
+      openPopup('message', KILLER_NOTES.lead);
+    } else {
+      openPopup('message', KILLER_NOTES.nothing);
+    }
+  };
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
 
@@ -77,8 +126,47 @@ const PositionSummaryCard = ({ person, id }) => {
   return (
     <div
       id={id}
-      className={`w-[570px] min-w-[450px] h-[650px] min-h-[640px] bg-amber-200 relative transition-opacity duration-[1500ms] ${chartMarked && !isSuspect ? 'opacity-50' : ''}`}
+      data-person-id={person.id}
+      className={`w-[570px] min-w-[450px] h-[650px] min-h-[640px] bg-amber-200 relative transition-opacity duration-700 ${isNaming && !canTake ? 'opacity-40' : ''}`}
     >
+      {/* A character put on this person, brushed over the photo. While the
+          puzzle is open, clicking it takes it back. */}
+      {placedChar && (
+        <motion.button
+          key={placedChar}
+          type="button"
+          aria-label={`Take ${placedChar} back from ${nameEn}`}
+          disabled={!isNaming}
+          onClick={e => {
+            e.preventDefault();
+            e.stopPropagation();
+            takeBack(placedChar);
+          }}
+          onMouseDown={e => e.stopPropagation()}
+          onTouchStart={e => e.stopPropagation()}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          className="absolute inset-x-0 top-0 h-[470px] z-30 flex items-center justify-center font-chinese-handwritten text-[380px] leading-none text-red-700 select-none cursor-pointer disabled:cursor-default"
+        >
+          {placedChar}
+        </motion.button>
+      )}
+      {/* With a character in hand, the whole card takes the click. */}
+      {isNaming && picked && canTake && (
+        <button
+          type="button"
+          aria-label={`Put ${picked} on ${nameEn}`}
+          onClick={e => {
+            e.preventDefault();
+            e.stopPropagation();
+            place(person.id);
+          }}
+          onMouseDown={e => e.stopPropagation()}
+          onTouchStart={e => e.stopPropagation()}
+          className="absolute inset-0 z-[45] cursor-pointer hover:bg-red-700/10 transition-colors"
+        />
+      )}
       {isSuspect && (
         <>
           <motion.div
@@ -94,7 +182,7 @@ const PositionSummaryCard = ({ person, id }) => {
             onClick={e => {
               e.preventDefault();
               e.stopPropagation();
-              stamp(person.id);
+              accuseSuspect();
             }}
             onMouseDown={e => e.stopPropagation()}
             onTouchStart={e => e.stopPropagation()}
@@ -102,10 +190,11 @@ const PositionSummaryCard = ({ person, id }) => {
             animate={{ opacity: 0.9, scale: 1 }}
             transition={{
               duration: 0.22,
-              delay: 1.2 + SUSPECT_IDS.indexOf(person.id) * 0.7,
+              // After the view has moved to hold all four.
+              delay: 1.7,
               ease: 'easeIn',
             }}
-            className="absolute z-40 w-[300px] h-[300px] rounded-full flex items-center justify-center cursor-pointer mix-blend-multiply transition-colors duration-500"
+            className="absolute z-40 w-[300px] h-[300px] rounded-full flex items-center justify-center cursor-pointer mix-blend-multiply"
             style={{
               top: stampSpot.top,
               left: stampSpot.left,
@@ -115,11 +204,11 @@ const PositionSummaryCard = ({ person, id }) => {
             }}
           >
             <span
-              className="absolute inset-[12px] rounded-full transition-colors duration-500"
+              className="absolute inset-[12px] rounded-full"
               style={{ border: `4px solid ${stampColor}` }}
             />
             <span
-              className="w-[66%] h-[66%] transition-colors duration-500"
+              className="w-[66%] h-[66%]"
               style={{
                 backgroundColor: stampColor,
                 WebkitMaskImage: `url(${oxImage})`,
