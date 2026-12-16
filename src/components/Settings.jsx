@@ -7,6 +7,7 @@ import { useSceneStore } from '../store/useSceneStore';
 import { useAudioStore } from '../store/useAudioStore';
 import { useNotebookStore } from '../store/useNotebookStore';
 import { useCaseStore } from '../store/useCaseStore';
+import { track } from '../analytics';
 import { Volume, VolumeX } from 'lucide-react';
 import discordLogo from '../assets/Discord-Logo-Blurple.svg';
 import {
@@ -36,7 +37,13 @@ function AudioControls() {
             <td className="w-2 whitespace-nowrap">
               <div className="inline-flex items-center gap-3">
                 <button
-                  onClick={toggleMusicMuted}
+                  onClick={() => {
+                    track('setting_changed', {
+                      setting: 'music',
+                      on: musicMuted,
+                    });
+                    toggleMusicMuted();
+                  }}
                   className="px-2 flex items-center"
                 >
                   {musicMuted ? <VolumeX size={16} /> : <Volume size={16} />}
@@ -115,7 +122,13 @@ function Settings() {
           <input
             type="checkbox"
             checked={showDocumentCount}
-            onChange={toggleDocumentCount}
+            onChange={() => {
+              track('setting_changed', {
+                setting: 'document_counter',
+                on: !showDocumentCount,
+              });
+              toggleDocumentCount();
+            }}
             className="accent-black w-4 h-4 cursor-pointer"
           />
           Show document counter

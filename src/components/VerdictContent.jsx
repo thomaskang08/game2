@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { usePopupStore } from '../store/usePopupStore';
 import { useCaseStore } from '../store/useCaseStore';
+import { tallied, tally, track } from '../analytics';
 import { ALIBIS, MOTIVES, VERDICTS } from '../constants/reports';
 
 const buttonClass =
@@ -62,6 +63,17 @@ export default function VerdictContent({ person }) {
               className={`${buttonClass} disabled:opacity-40`}
               onClick={() => {
                 judge(person.id, reason, VERDICTS);
+                tally('verdicts');
+                track('verdict_submitted', {
+                  suspect: person.nameEn,
+                  answer: reason,
+                  is_right: VERDICTS[person.id] === reason,
+                });
+                if (useCaseStore.getState().accused) {
+                  track('accusation_solved', {
+                    submissions_this_visit: tallied('verdicts'),
+                  });
+                }
                 closePopup();
               }}
             >

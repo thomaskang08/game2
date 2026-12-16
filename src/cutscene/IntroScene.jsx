@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useSceneStore } from '../store/useSceneStore';
+import { track } from '../analytics';
 
 const lines = [
   'In 2002, English teacher Bryan Stenburg was reported missing.',
@@ -14,6 +15,7 @@ export default function IntroScene() {
   const cutsceneDone = useSceneStore(state => state.cutsceneDone);
 
   const handleContinue = () => {
+    track('game_started', { returning: false });
     cutsceneDone();
   };
 

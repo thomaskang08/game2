@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { track } from '../analytics';
 
 // Progress through the ending: whether the chart has been marked (red borders
 // and ox stamps on the suspects), which suspects the player has accused,
@@ -35,9 +36,15 @@ export const useCaseStore = create(
           };
         }),
       // The second letter has been read; the last puzzle opens.
-      readLetter: () => set({ letterRead: true }),
+      readLetter: () => {
+        track('second_letter_read');
+        set({ letterRead: true });
+      },
       // The cross above the pastor has been clicked; its documents are out.
-      openCross: () => set({ crossOpened: true }),
+      openCross: () => {
+        track('cross_opened');
+        set({ crossOpened: true });
+      },
 
       // The last puzzle: pick up a character, then put it on a person.
       pick: char =>

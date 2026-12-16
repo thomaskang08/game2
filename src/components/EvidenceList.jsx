@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEvidenceStore } from '../store/useEvidenceStore';
+import { track } from '../analytics';
 import MarkdownRenderer from './MarkdownRenderer';
 import ink from '../assets/ink.png';
 
@@ -17,6 +18,9 @@ export default function EvidenceList({ evidences, highlightTerms }) {
   const markAsRead = useEvidenceStore(state => state.markAsRead);
 
   const toggleItem = (index, title) => {
+    if (!evidences.find(evidence => evidence.title === title)?.isRead) {
+      track('document_opened', { title });
+    }
     setExpandedIndex(prev => (prev === index ? null : index));
     markAsRead(title);
   };
@@ -69,11 +73,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
               >
                 <div className="flex items-center gap-2">
                   {!evidence.isRead && (
-                    <img
-                      src={ink}
-                      alt="unread"
-                      className="w-6"
-                    />
+                    <img src={ink} alt="unread" className="w-6" />
                   )}
                   <span>{evidence.title}</span>
                 </div>

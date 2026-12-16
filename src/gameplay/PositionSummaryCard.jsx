@@ -6,6 +6,8 @@ import { usePopupStore } from '../store/usePopupStore';
 import inkIcon from '../assets/plus-symbol-brush-stroke-typography-vector.png';
 import { useGameStore } from '../store/useGameStore';
 import { useCaseStore } from '../store/useCaseStore';
+import { useEvidenceStore } from '../store/useEvidenceStore';
+import { tallied, tally, track } from '../analytics';
 import {
   CROSS_TITLES,
   crossNote,
@@ -79,8 +81,29 @@ const PositionSummaryCard = ({ person, id }) => {
       joinYear: parseInt(join),
     });
 
+    const wrongKey = `wrong_date:${person.id}`;
     if (isCorrect) {
       openPopup('date-found', person);
+      const persons = Object.values(usePersonStore.getState().persons);
+      const datesFound = persons.filter(each => each.guessedDate).length;
+      const documentsFound = useEvidenceStore
+        .getState()
+        .evidences.filter(evidence => evidence.revealed).length;
+      track('date_found', {
+        person: person.nameEn,
+        dates_found: datesFound,
+        wrong_guesses_this_visit: tallied(wrongKey),
+        documents_found: documentsFound,
+      });
+      if (datesFound === persons.length) {
+        track('all_dates_found', { documents_found: documentsFound });
+      }
+    } else {
+      tally(wrongKey);
+      track('date_guess_wrong', {
+        person: person.nameEn,
+        guess: `${join}-${String(month).padStart(2, '0')}`,
+      });
     }
   };
 
@@ -159,7 +182,7 @@ const PositionSummaryCard = ({ person, id }) => {
               openCross();
               openPopup('message', crossNote(CROSS_TITLES.length));
             }
-            useSearchStore.getState().requestSearch(SECRET_QUERY);
+            useSearchStore.getState().requestSearch(SECRET_QUERY, 'cross');
           }}
           onMouseDown={e => e.stopPropagation()}
           onTouchStart={e => e.stopPropagation()}

@@ -3,6 +3,7 @@ import { useSearchStore } from '../store/useSearchStore';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { useEvidenceStore } from '../store/useEvidenceStore';
+import { track } from '../analytics';
 import EvidenceList from './EvidenceList';
 
 function SearchEvidence() {
@@ -11,22 +12,30 @@ function SearchEvidence() {
   const searchEvidence = useEvidenceStore(state => state.searchEvidence);
   const evidences = useEvidenceStore(state => state.evidences);
 
-  const runSearch = text => {
+  const runSearch = (text, source) => {
     const trimmed = text.trim();
     if (!trimmed) {
       setResult(null);
       return;
     }
+    const found = searchEvidence(trimmed);
+    track('search', {
+      query: trimmed.slice(0, 100),
+      source,
+      new_documents: found.newTitles,
+      new_count: found.newTitles.length,
+      known_count: found.foundTitles.length,
+    });
     setResult(previous => ({
       id: (previous?.id ?? 0) + 1,
       query: trimmed,
-      ...searchEvidence(trimmed),
+      ...found,
     }));
   };
 
   const handleSubmit = e => {
     e.preventDefault();
-    runSearch(query);
+    runSearch(query, 'typed');
   };
 
   // A search asked for from the chart is typed in and run.
@@ -35,7 +44,7 @@ function SearchEvidence() {
       useSearchStore.subscribe(({ request }) => {
         if (!request) return;
         setQuery(request.query);
-        runSearch(request.query);
+        runSearch(request.query, request.source);
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []

@@ -1,3 +1,4 @@
+import { tallied, tally, track } from '../analytics';
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import usePersonStore from '../store/usePersonStore';
@@ -164,8 +165,22 @@ function EndingScene() {
       if (isRight) {
         const { musicMuted, toggleMusicMuted } = useAudioStore.getState();
         if (!musicMuted) toggleMusicMuted();
+        track('tray_solved', {
+          failed_attempts_this_visit: tallied('tray_wrong'),
+        });
         openScene();
       } else {
+        tally('tray_wrong');
+        const { persons } = usePersonStore.getState();
+        track(
+          'tray_attempt_wrong',
+          Object.fromEntries(
+            FOUR.map(({ char, gloss }) => [
+              gloss.split(',')[0].toLowerCase(),
+              persons[placed[char]]?.nameEn,
+            ])
+          )
+        );
         keepRight(Object.fromEntries(FOUR.map(({ id, char }) => [char, id])));
         setIsWrong(true);
       }
@@ -178,6 +193,7 @@ function EndingScene() {
   const handleDone = () => {
     markFinaleSeen();
     const released = useEvidenceStore.getState().revealAll();
+    track('game_finished', { documents_never_found: released });
     const fileLine =
       released > 0
         ? `The full file is now open to you: ${released} ${released === 1 ? 'document' : 'documents'} you had not found ${released === 1 ? 'has' : 'have'} been added to your documents, marked unread.`

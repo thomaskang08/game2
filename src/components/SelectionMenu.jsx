@@ -74,7 +74,7 @@ export default function SelectionMenu() {
   };
 
   const handleSearch = () => {
-    useSearchStore.getState().requestSearch(picked.text);
+    useSearchStore.getState().requestSearch(picked.text, 'selection');
     finish();
   };
 

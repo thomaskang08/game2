@@ -1,5 +1,10 @@
+import { track } from '../analytics';
 import { useState, useEffect, useRef } from 'react';
-import { TransformWrapper, TransformComponent, useControls } from 'react-zoom-pan-pinch';
+import {
+  TransformWrapper,
+  TransformComponent,
+  useControls,
+} from 'react-zoom-pan-pinch';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ZoomIn, ZoomOut } from 'lucide-react';
 import PositionSummaryCard from './PositionSummaryCard';
@@ -24,13 +29,18 @@ const Controls = () => {
 
   return (
     <div className="flex gap-2 text-4xl font-mono">
-      <button className="w-10 h-10 rounded bg-white/50 border-hand-drawn" onClick={() => zoomIn()}>
+      <button
+        className="w-10 h-10 rounded bg-white/50 border-hand-drawn"
+        onClick={() => zoomIn()}
+      >
         <ZoomIn className="w-5 h-5 mx-auto opacity-50" />
       </button>
-      <button className="w-10 h-10 rounded bg-white/50 border-hand-drawn" onClick={() => zoomOut()}>
+      <button
+        className="w-10 h-10 rounded bg-white/50 border-hand-drawn"
+        onClick={() => zoomOut()}
+      >
         <ZoomOut className="w-5 h-5 mx-auto opacity-50" />
       </button>
-
     </div>
   );
 };
@@ -135,6 +145,7 @@ const GamePlay = () => {
   };
 
   const handleTipButtonClick = () => {
+    track('intro_finished');
     setShowPaper(false);
 
     if (transformRef.current) {
