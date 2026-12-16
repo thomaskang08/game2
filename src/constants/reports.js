@@ -113,7 +113,7 @@ I hear that you may not be staying at the university much longer. I was sorry to
 
 I had the pleasure of seeing your certificate when I visited your department. It is a handsome piece of paper, and I have never understood the modern habit of writing to America to ask about such things. The principal of a small school has no such habits. I look at a man's certificate once, with admiration, and then I hang it on the wall.
 
-That reminds me. A letter for you came to my school last month, from San Francisco. I am afraid it was opened before anyone noticed the name. I have put it away with my own papers, where it is safe. You need not trouble yourself to collect it.
+That reminds me, I owe you an apology. A letter for you came to my school last month, from San Francisco, and I opened it by accident before I noticed the name. I have left it on your desk for you to collect. If you cannot find it, please do not worry. I am careful with letters, and I always keep a copy of them.
 
 There is a place for you at my school when you need one, and a place among our elders when the new school year begins.
 
