@@ -669,7 +669,7 @@ export const RECEIPT_HONG_KONG = {
 export const MISSING_POSTER = {
   keywords: ['yongxingroadunit3'],
   title: 'Missing Poster',
-  date: '2002-08',
+  date: '2002-04',
   revealed: false,
   isRead: false,
   content: '![Missing Poster](./assets/missing_poster.png)',
