@@ -336,7 +336,7 @@ Peace be with you.
 
 During the welcoming segment in the Zhenjiu event hosted by Doctor Z, the "zodiac game" activity may have been intended as lighthearted interaction, but it caused discomfort and concern for several participants.
 
-Especially for one of our hospitality volunteers, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to almost falsely join the Year of the Horse group, given she joined in January (as January still belongs to the prior year's cycle). Sadly, she eventually did not participate and left. She was later seen leaving with Bao Laowai.
+Especially for one of our sisters, she felt the game implied she was evil because she joined in the Year of the Snake. This caused her to almost falsely join the Year of the Horse group, given she joined in January (as January still belongs to the prior year's cycle). Sadly, she eventually did not participate and left. She was later seen leaving with Bao Laowai.
 
 Let us instead build an atmosphere where all who come, regardless of background, personality, or interpretation, can feel welcomed and at peace.
 

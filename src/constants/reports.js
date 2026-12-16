@@ -54,7 +54,7 @@ const doc = (title, content, extra = {}) => ({
 // ---- Song Changning: the ghost ----
 
 const SONG_WINTER = doc(
-  'Journal I',
+  "Isaac's Journal I",
   `**1995.01**
 
 I write in English because nobody can read it.
@@ -73,7 +73,7 @@ I have a best friend now.`,
 );
 
 const SONG_NOTEBOOK = doc(
-  'Journal II',
+  "Isaac's Journal II",
   `**1997.08**
 
 I am twenty this year. My English is getting better now, how ironic.
