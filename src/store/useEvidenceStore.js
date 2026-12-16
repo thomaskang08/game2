@@ -160,11 +160,12 @@ export const useEvidenceStore = create(
         }));
       },
 
+      // Adds a document the player has just been shown, so it counts as read.
       revealEvidence: title => {
         set(state => ({
           evidences: state.evidences.map(evidence =>
             evidence.title === title
-              ? { ...evidence, revealed: true }
+              ? { ...evidence, revealed: true, isRead: true }
               : evidence
           ),
         }));
@@ -210,7 +211,9 @@ export const useEvidenceStore = create(
           evidences: current.evidences.map(evidence => ({
             ...evidence,
             revealed: saved.get(evidence.title)?.revealed ?? evidence.revealed,
-            isRead: saved.get(evidence.title)?.isRead ?? evidence.isRead,
+            isRead:
+              evidence.isRead ||
+              (saved.get(evidence.title)?.isRead ?? false),
           })),
         };
       },

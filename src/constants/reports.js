@@ -282,13 +282,16 @@ export const SECOND_LETTER_ENGLISH_HINTED = SECOND_LETTER_ENGLISH.replace(
 
 // Beijing's request for an accusation and the second letter are also kept as
 // documents, added to the player's own when each is first shown, since
-// neither can be called up again.
+// neither can be called up again. The player has just read them, so they are
+// never marked unread.
 export const ACCUSE_NOTE_TITLE = 'Note on the Four Suspects';
 export const SECOND_LETTER_TITLE = 'The Second Letter';
 const KEPT = [
-  doc(ACCUSE_NOTE_TITLE, ACCUSE_NOTE),
+  doc(ACCUSE_NOTE_TITLE, ACCUSE_NOTE, { isRead: true }),
   // English only, like the first letter in the documents.
-  doc(SECOND_LETTER_TITLE, SECOND_LETTER_ENGLISH_HINTED.trim()),
+  doc(SECOND_LETTER_TITLE, SECOND_LETTER_ENGLISH_HINTED.trim(), {
+    isRead: true,
+  }),
 ];
 
 // Every document of the ending, for the documents panel.
