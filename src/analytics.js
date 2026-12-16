@@ -2,7 +2,7 @@ import posthog from 'posthog-js';
 
 // The PostHog project key: public, safe to commit. Nothing is sent while it
 // is empty, or in development.
-const POSTHOG_KEY = '';
+const POSTHOG_KEY = 'phc_sd3FPwQaKjqAVPmMXe2uA8m2CqZtme67YkLjQfaaCfPN';
 const POSTHOG_HOST = 'https://us.i.posthog.com';
 
 const isOn = Boolean(POSTHOG_KEY) && !import.meta.env.DEV;
