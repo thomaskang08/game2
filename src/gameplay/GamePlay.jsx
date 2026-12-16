@@ -96,6 +96,18 @@ const GamePlay = () => {
     return () => clearTimeout(timer);
   }, [gameStage]);
 
+  // A saved game skips the first letter, where the music normally starts, and
+  // browsers allow no sound before a click: so it starts on the first one.
+  // Once the closing sequence has begun the music stays off.
+  useEffect(() => {
+    if (useGameStore.getState().gameStage === 'intro') return undefined;
+    const startMusic = () => {
+      if (!useCaseStore.getState().sceneOpen) playBGM();
+    };
+    window.addEventListener('click', startMusic, { once: true });
+    return () => window.removeEventListener('click', startMusic);
+  }, [playBGM]);
+
   // The ending. When the last date is found and its popup is closed, the
   // chart is marked (red borders and ox stamps on the four Ox members), the
   // view pulls back to the whole chart, and Beijing asks for an accusation. Once

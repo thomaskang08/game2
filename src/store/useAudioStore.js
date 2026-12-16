@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 import { Howl } from 'howler';
 
 const bgSound = new Howl({
@@ -7,40 +8,60 @@ const bgSound = new Howl({
   volume: 0.3,
 });
 
-export const useAudioStore = create((set, get) => {
-  const applyAudioState = () => {
-    const { musicVolume, musicMuted } = get();
+// musicMuted is whether the music is silent right now. musicOff is the
+// player's own choice in Settings: only that and the volume are saved, so the
+// silence of the ending is not mistaken for the player turning the music off.
+export const useAudioStore = create(
+  persist(
+    (set, get) => {
+      const applyAudioState = () => {
+        const { musicVolume, musicMuted } = get();
 
-    bgSound.volume(musicVolume / 100);
+        bgSound.volume(musicVolume / 100);
 
-    if (musicMuted) {
-      if (bgSound.playing()) bgSound.pause();
-    } else {
-      if (!bgSound.playing()) bgSound.play();
+        if (musicMuted) {
+          if (bgSound.playing()) bgSound.pause();
+        } else {
+          if (!bgSound.playing()) bgSound.play();
+        }
+      };
+
+      return {
+        musicVolume: 30,
+        musicMuted: true,
+        musicOff: false,
+        bgPlaying: false,
+
+        setMusicVolume: musicVolume => {
+          set({ musicVolume, musicMuted: false, musicOff: false });
+          applyAudioState();
+        },
+
+        toggleMusicMuted: () => {
+          const musicMuted = !get().musicMuted;
+          set({ musicMuted, musicOff: musicMuted });
+          applyAudioState();
+        },
+
+        // Starts the music, unless the player has turned it off.
+        playBGM: () => {
+          if (get().musicOff) return;
+          set({ musicMuted: false });
+          applyAudioState();
+        },
+
+        stopBGM: () => {
+          set({ musicMuted: true });
+          applyAudioState();
+        },
+      };
+    },
+    {
+      name: 'audio-storage',
+      partialize: ({ musicVolume, musicOff }) => ({ musicVolume, musicOff }),
     }
-  };
-
-  return {
-    musicVolume: 30,
-    musicMuted: true,
-    bgPlaying: false,
-
-    setMusicVolume: (musicVolume) => {
-      set({ musicVolume, musicMuted: false });
-      applyAudioState();
-    },
-
-    toggleMusicMuted: () => {
-      set((state) => ({ musicMuted: !state.musicMuted }));
-      applyAudioState();
-    },
-
-    playBGM: () => {
-      set({ musicMuted: false });
-      applyAudioState();
-    },
-  };
-});
+  )
+);
 
 // Wire Howler events to store state once, at module load.
 bgSound.on('play', () => useAudioStore.setState({ bgPlaying: true }));

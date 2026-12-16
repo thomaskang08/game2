@@ -171,18 +171,18 @@ export const useEvidenceStore = create(
         }));
       },
 
-      // Opens every document the player never found, and says how many.
+      // Opens every document. Says how many the player never found, and how
+      // many are unread, which is how many carry the ink mark in the list.
       revealAll: () => {
-        const hidden = get().evidences.filter(evidence => !evidence.revealed);
-        if (hidden.length > 0) {
-          set(state => ({
-            evidences: state.evidences.map(evidence => ({
-              ...evidence,
-              revealed: true,
-            })),
-          }));
-        }
-        return hidden.length;
+        const unread = get().evidences.filter(evidence => !evidence.isRead);
+        const unfound = unread.filter(evidence => !evidence.revealed);
+        set(state => ({
+          evidences: state.evidences.map(evidence => ({
+            ...evidence,
+            revealed: true,
+          })),
+        }));
+        return { unread: unread.length, unfound: unfound.length };
       },
 
       markAsRead: title => {

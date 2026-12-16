@@ -163,8 +163,7 @@ function EndingScene() {
     const isRight = FOUR.every(({ id, char }) => placed[char] === id);
     const timer = setTimeout(() => {
       if (isRight) {
-        const { musicMuted, toggleMusicMuted } = useAudioStore.getState();
-        if (!musicMuted) toggleMusicMuted();
+        useAudioStore.getState().stopBGM();
         track('tray_solved', {
           failed_attempts_this_visit: tallied('tray_wrong'),
         });
@@ -192,12 +191,12 @@ function EndingScene() {
   // document the player never found.
   const handleDone = () => {
     markFinaleSeen();
-    const released = useEvidenceStore.getState().revealAll();
-    track('game_finished', { documents_never_found: released });
+    const { unread, unfound } = useEvidenceStore.getState().revealAll();
+    track('game_finished', { documents_never_found: unfound });
     const fileLine =
-      released > 0
-        ? `The full file is now open to you: ${released} ${released === 1 ? 'document' : 'documents'} you had not found ${released === 1 ? 'has' : 'have'} been added to your documents, marked unread.`
-        : 'You found every document in the file.';
+      unread > 0
+        ? `The full file is now open to you: ${unread} ${unread === 1 ? 'document' : 'documents'} you have not read ${unread === 1 ? 'is' : 'are'} marked in your documents.`
+        : 'You have read every document in the file.';
     openPopup('message', `Note from Beijing: The case is closed. ${fileLine}`);
   };
 
