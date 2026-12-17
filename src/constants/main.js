@@ -41,7 +41,7 @@ export const ESTHER_TESTIMONY = {
 };
 
 export const FELLOWSHIP_SURVEY = {
-  keywords: ['pastorfeng', 'everlastingprosperity'],
+  keywords: ['pastorfeng', 'everlastingprosperity', 'esther'],
   date: '1993-09',
   title: 'Fellowship Survey - September 1993',
   revealed: false,
@@ -451,7 +451,7 @@ Kowloon Tong, Hong Kong
 };
 
 export const LUKE_TO_DOCTOR = {
-  keywords: ['heavensecret'],
+  keywords: ['heavensecret', 'luke'],
   date: '2000-01',
   revealed: false,
   title: 'Heaven Secret',
