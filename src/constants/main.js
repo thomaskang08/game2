@@ -74,7 +74,13 @@ Esther`,
 };
 
 export const HONG_KONG_LETTER = {
-  keywords: ['principalshi', 'shi', '12gracegardenroad', 'gracegardenroad'],
+  keywords: [
+    'principalshi',
+    'shi',
+    '12gracegardenroad',
+    'gracegardenroad',
+    'gracegarden',
+  ],
   date: '1993-11',
   title: 'Letter from Hong Kong',
   revealed: false,
@@ -274,7 +280,7 @@ Even in small things, I notice the difference. I haven't even watched the new "T
 };
 
 export const BAO_SUGGESTION = {
-  keywords: ['12gracegardenroad', 'gracegardenroad'],
+  keywords: ['12gracegardenroad', 'gracegardenroad', 'gracegarden'],
   date: '1998-12',
   title: 'Suggestions from Bao Laowai',
   revealed: false,
@@ -407,7 +413,13 @@ I'd like to report on a certain individual, who joined the church right when sch
 
 export const HOUSE_CHURCH_INTRO = {
   date: '2000-01',
-  keywords: ['eternaljoyhousechurch', 'eternaljoy', '12gracegardenroad', 'gracegardenroad'],
+  keywords: [
+    'eternaljoyhousechurch',
+    'eternaljoy',
+    '12gracegardenroad',
+    'gracegardenroad',
+    'gracegarden',
+  ],
   revealed: false,
   title: 'Overseas Missionary Jan. 2000',
   isRead: false,
@@ -528,7 +540,13 @@ Anyway I'm going with Kurt.
 };
 
 export const MOM_LETTER = {
-  keywords: ['bryanstenburg', 'bryan', 'stenburg', 'jonathanstenburg', 'jonathan'],
+  keywords: [
+    'bryanstenburg',
+    'bryan',
+    'stenburg',
+    'jonathanstenburg',
+    'jonathan',
+  ],
   date: '2001-11',
   title: 'Letter to Family',
   revealed: false,
@@ -620,7 +638,7 @@ export const DOCTOR_Z = {
   revealed: false,
   title: 'Accusation',
   isRead: false,
-  content: `There was something between Hannah and Bao Laowai, anyone paying attention could see it. He became a member right when she started participating in the English group, for four years since he first attended he did not officially join the church as a member. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
+  content: `There was something between Hannah and Bao Laowai, anyone paying attention could see it. He became a member right when she started participating in Bridge of Grace, for four years since he first attended he did not officially join the church as a member. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
 `,
 };
 
@@ -667,7 +685,7 @@ export const RECEIPT_HONG_KONG = {
 };
 
 export const MISSING_POSTER = {
-  keywords: ['yongxingroadunit3'],
+  keywords: ['yongxingroadunit3', 'yongxingunit3'],
   title: 'Missing Poster',
   date: '2002-04',
   revealed: false,
