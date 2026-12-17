@@ -109,7 +109,12 @@ export const PETER_JOIN_RESTAURANT_PHOTO = {
 
 // Bryan Stenburg
 export const REJECTION_LETTER = {
-  keywords: ['bryanstenburg', 'bryan', 'stenburg'],
+  keywords: [
+    'bryanstenburg',
+    'bryan',
+    'stenburg',
+    'beijingtelecommunicationsandenglishuniversity',
+  ],
   date: '1996-03',
   title: 'Rejection Letter',
   revealed: false,
@@ -167,7 +172,7 @@ Please pray for him as he begins this new responsibility, that the Lord would gr
 };
 
 export const DIPLOMA_REQUEST = {
-  keywords: ['communitylaboratorymiddleschool'],
+  keywords: ['communitylaboratorymiddleschool', 'bryan', 'bryanstenburg'],
   date: '1996-10',
   title: 'Diploma Display Request',
   revealed: false,
@@ -280,7 +285,14 @@ Even in small things, I notice the difference. I haven't even watched the new "T
 };
 
 export const BAO_SUGGESTION = {
-  keywords: ['12gracegardenroad', 'gracegardenroad', 'gracegarden'],
+  keywords: [
+    '12gracegardenroad',
+    'gracegardenroad',
+    'gracegarden',
+    'baolaowai',
+    'bao',
+    'laowai',
+  ],
   date: '1998-12',
   title: 'Suggestions from Bao Laowai',
   revealed: false,
@@ -331,7 +343,7 @@ I respectfully ask that the church exercise greater discernment in the activitie
 };
 
 export const ZODIAC_COMPLAINT = {
-  keywords: ['doctorz'],
+  keywords: ['doctorz', 'bodysupportministry', 'principalshi'],
   date: '1999-02',
   revealed: false,
   title: 'Zodiac Complaint',
@@ -351,7 +363,7 @@ Body Support Ministry`,
 };
 
 export const LUKE_PETER = {
-  keywords: ['bodysupportministry'],
+  keywords: ['bodysupportministry', 'peter'],
   date: '1999-04',
   revealed: false,
   title: 'Letter from BSM',
@@ -451,7 +463,7 @@ Kowloon Tong, Hong Kong
 };
 
 export const LUKE_TO_DOCTOR = {
-  keywords: ['heavensecret', 'luke'],
+  keywords: ['heavensecret', 'luke', 'doctorz'],
   date: '2000-01',
   revealed: false,
   title: 'Heaven Secret',
@@ -526,7 +538,7 @@ Peter
 };
 
 export const SHARE_YOUR_ACCUSATION = {
-  keywords: ['shareyouraccusation'],
+  keywords: ['shareyouraccusation', 'kurt'],
   date: '2001-08',
   title: 'Share Your Accusation',
   revealed: false,
@@ -743,7 +755,7 @@ That was just before summer vacation started. The next time I saw them, well, on
 };
 
 export const DETECTIVE_LETTER = {
-  keywords: ['delong'],
+  keywords: ['delong', 'jonathanstenburg', 'jonathan'],
   date: '2003-01',
   revealed: false,
   title: 'Detective Letter',
@@ -768,7 +780,7 @@ export const NEW_LEAD = {
   content: `
 I hope this letter finds you well. I recently came across some new information that may be relevant to the disappearance of your brother, Bryan Stenburg, also known as "Bao [Laowai](<laowai: a colloquial Chinese slang term for "foreigner" or "outsider">)".
 
-The case materials are now available in English for your review and are now accessible through the new search system.
+The case materials are now available in English for your review and are now accessible through the new search system. Each file is indexed under the people who wrote or received it, and under the specific names, places and terms it records. A name mentioned only in passing may not bring it up.
 
 You can find my previous letter by searching my name. As mentioned there, if you want to re-open the investigation, an additional 10,000 yuan is required to cover ongoing fieldwork and related expenses.
 
