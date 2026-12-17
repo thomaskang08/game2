@@ -114,6 +114,8 @@ export const REJECTION_LETTER = {
     'bryan',
     'stenburg',
     'beijingtelecommunicationsandenglishuniversity',
+    'everlastingprosperity',
+    'communitylaboratorymiddleschool',
   ],
   date: '1996-03',
   title: 'Rejection Letter',
@@ -237,7 +239,7 @@ export const TITNAIC_POSTER = {
 
 export const ZHENJIU_EVENT_POSTER = {
   date: '1998-10',
-  keywords: ['zhenjiuevent', 'zhenjiu'],
+  keywords: ['zhenjiuevent', 'zhenjiu', 'doctorz'],
   revealed: false,
   title: 'Zhenjiu Event Pamphlet',
   isRead: false,
@@ -272,7 +274,7 @@ export const WANGJIE_CHECKIN_NOTE = {
 };
 
 export const DAVID_TESTIMONTY = {
-  keywords: ['david'],
+  keywords: ['david', 'titanic'],
   date: '1998-10',
   title: 'David Testimony',
   revealed: false,
@@ -292,6 +294,8 @@ export const BAO_SUGGESTION = {
     'baolaowai',
     'bao',
     'laowai',
+    'eternaljoy',
+    'everlastingprosperity',
   ],
   date: '1998-12',
   title: 'Suggestions from Bao Laowai',
@@ -343,7 +347,13 @@ I respectfully ask that the church exercise greater discernment in the activitie
 };
 
 export const ZODIAC_COMPLAINT = {
-  keywords: ['doctorz', 'bodysupportministry', 'principalshi'],
+  keywords: [
+    'doctorz',
+    'bodysupportministry',
+    'principalshi',
+    'zhenjiuevent',
+    'zhenjiu',
+  ],
   date: '1999-02',
   revealed: false,
   title: 'Zodiac Complaint',
@@ -363,7 +373,7 @@ Body Support Ministry`,
 };
 
 export const LUKE_PETER = {
-  keywords: ['bodysupportministry', 'peter'],
+  keywords: ['bodysupportministry', 'peter', 'zhenjiu', 'doctorz', 'yongan'],
   date: '1999-04',
   revealed: false,
   title: 'Letter from BSM',
@@ -376,14 +386,14 @@ I also recall that during the opening session, interactions between Bao Laowai a
 
 What stands out is that when concerns involved members of your own group, there seemed to be a willingness to interpret intentions charitably. When it came to the Zhenjiu gathering, that same generosity appeared less evident.
 
-I hope you receive this in the spirit intended. I still remember the anniversary of your joining the church. We enjoyed many meaningful conversations in Yong An about faith and life. You had just bought a camera and generously shared it so we could take photos together. It was a thoughtful gesture. I hope you can find that eternal joy again.  
+I hope you receive this in the spirit intended. I still remember the anniversary of your joining the church. We enjoyed many meaningful conversations in Yong An about faith and life. You had just bought a camera and generously shared it so we could take photos together. It was a thoughtful gesture. I hope you can find that joy again.  
 &nbsp;  
 Body Support Ministry
 `,
 };
 
 export const ANNONYMOUS_REFLECTION = {
-  keywords: ['englishgang'],
+  keywords: ['englishgang', 'heavensecret'],
   date: '2001-12',
   revealed: false,
   title: 'English Gang',
@@ -515,7 +525,7 @@ Professor L`,
 };
 
 export const PETER_REFLECTION = {
-  keywords: ['peter', 'shareyourreflection'],
+  keywords: ['peter', 'shareyourreflection', 'englishgang'],
   date: '2000-07',
   revealed: false,
   title: 'Share Your Reflection II',
@@ -614,11 +624,11 @@ However, all other existing precautions remain in place:
 
 export const HANNAH_REFLECTION = {
   date: '2001-12',
-  keywords: ['hannah'],
+  keywords: ['hannah', 'bridgeofgrace'],
   title: 'Grateful of Bridge of Grace',
   revealed: false,
   isRead: false,
-  content: `I have led a Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. ~~It is so poetic and captures the essence of what we're trying to do.~~ We are bringing eternal joy to this place.
+  content: `I have led a Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. ~~It is so poetic and captures the essence of what we're trying to do.~~ We are bringing joy to this place.
 
 I cannot speak about the English corner without speaking about Bao Laowai. Through every English conversation practice, his consistency and patience left a quiet but lasting mark on the way I see and understand my faith. He is someone I have come to trust deeply.
 &nbsp;
@@ -629,7 +639,7 @@ Hannah`,
 // bao laowai
 export const TRANSLATION_NOTE = {
   date: '2002-01',
-  keywords: ['baolaowai', 'bao', 'laowai'],
+  keywords: ['baolaowai', 'bao', 'laowai', 'bridgeofgrace', 'chartofservants'],
   revealed: false,
   title: 'Translation Note',
   isRead: false,
@@ -645,7 +655,7 @@ Thank you for your understanding and assistance.`,
 };
 
 export const DOCTOR_Z = {
-  keywords: ['hannah'],
+  keywords: ['hannah', 'bridgeofgrace'],
   date: '2002-01',
   revealed: false,
   title: 'Accusation',
@@ -664,7 +674,7 @@ export const LUKE_TO_KURT = {
 
 When you chose a secular code name for our ministry work instead of a biblical one, it already stood out as somewhat detached from the spirit we are trying to maintain. The name "Kurt" doesn't carry the same weight or meaning that we usually hope for in this setting, and it has made some of us wonder where your priorities lie.
 
-There are also things people have quietly observed over time. When you first joined, you were often in the English Corner, especially around the time when Bao Laowai would bring his guitar. Lately, though, your presence there has become less consistent. Many people believed you joined the church just so you could practice guitar. You asked to be listed as a worship volunteer in the Chart of Servants, yet you rarely attend.
+There are also things people have quietly observed over time. When you first joined, you were often in the English Corner, especially around the time when Bao Laowai would bring his guitar. Lately, though, your presence there has become less consistent. Many people believed you joined the church just so you could practice guitar. You asked to be listed as a worship volunteer, yet you rarely attend.
 
 Let's speak soon and make sure your involvement aligns clearly with the direction of the fellowship and what we are called to build together.
 `,
@@ -755,7 +765,13 @@ That was just before summer vacation started. The next time I saw them, well, on
 };
 
 export const DETECTIVE_LETTER = {
-  keywords: ['delong', 'jonathanstenburg', 'jonathan'],
+  keywords: [
+    'delong',
+    'jonathanstenburg',
+    'jonathan',
+    'eternaljoyhousechurch',
+    'eternaljoy',
+  ],
   date: '2003-01',
   revealed: false,
   title: 'Detective Letter',
