@@ -796,7 +796,7 @@ export const NEW_LEAD = {
   content: `
 I hope this letter finds you well. I recently came across some new information that may be relevant to the disappearance of your brother, Bryan Stenburg, also known as "Bao [Laowai](<laowai: a colloquial Chinese slang term for "foreigner" or "outsider">)".
 
-The case materials are now available in English for your review and are now accessible through the new search system. Each file is indexed under the people who wrote or received it, and under the specific names, places and terms it records. A name mentioned only in passing may not bring it up.
+The case materials are now available in English for your review and are now accessible through the new search system. Each file is indexed under the people who wrote or received it, and under the places and terms it records. Other people it mentions may not bring it up.
 
 You can find my previous letter by searching my name. As mentioned there, if you want to re-open the investigation, an additional 10,000 yuan is required to cover ongoing fieldwork and related expenses.
 
