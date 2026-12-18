@@ -89,6 +89,13 @@ export default function MarkdownRenderer({
             h3: props => (
               <h3 className="text-sm font-bold mb-1 mt-2" {...props} />
             ),
+            // A red stamp, for the Note from Beijing.
+            h4: props => (
+              <h4
+                className="inline-block mb-3 px-2 py-0.5 border-2 border-red-700 text-red-700 font-bold uppercase tracking-widest -rotate-1"
+                {...props}
+              />
+            ),
             p: props => <p className="mb-2 text-md" {...props} />,
             ul: props => (
               <ul className="list-disc ml-6 mb-2 text-md" {...props} />

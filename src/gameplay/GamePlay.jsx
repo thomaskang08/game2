@@ -17,6 +17,7 @@ import { useAudioStore } from '../store/useAudioStore';
 import { usePopupStore } from '../store/usePopupStore';
 import { useCaseStore } from '../store/useCaseStore';
 import { useEvidenceStore } from '../store/useEvidenceStore';
+import { useChartFocusStore } from '../store/useChartFocusStore';
 import {
   ACCUSE_NOTE,
   ACCUSE_NOTE_TITLE,
@@ -24,6 +25,7 @@ import {
   SECOND_LETTER,
   SECOND_LETTER_ENGLISH_HINTED,
 } from '../constants/reports';
+import { BEIJING_NOTE } from '../constants/main';
 const Controls = () => {
   const { zoomIn, zoomOut, resetTransform } = useControls();
 
@@ -96,6 +98,52 @@ const GamePlay = () => {
     return () => clearTimeout(timer);
   }, [gameStage]);
 
+  // A member picked in the notebook is brought into view: zoomed so the whole
+  // card fits in the part of the chart the open notebook does not cover, and
+  // centred there.
+  useEffect(
+    () =>
+      useChartFocusStore.subscribe(({ request }) => {
+        const zoom = transformRef.current;
+        const wrapper = zoom?.instance.wrapperComponent;
+        const card = request
+          ? document.querySelector(`[data-person-id="${request.personId}"]`)
+          : null;
+        if (!wrapper || !card) return;
+        const { positionX, positionY, scale } = zoom.instance.state;
+        const frame = wrapper.getBoundingClientRect();
+        const box = card.getBoundingClientRect();
+        // The card's place and size on the unscaled chart.
+        const left = (box.left - frame.left - positionX) / scale;
+        const top = (box.top - frame.top - positionY) / scale;
+        const width = box.width / scale;
+        const height = box.height / scale;
+        const notebook = document.querySelector('[data-notebook-page]');
+        const visibleHeight = notebook
+          ? Math.max(notebook.getBoundingClientRect().top - frame.top, 200)
+          : frame.height;
+        const margin = 24;
+        const newScale = Math.min(
+          1,
+          Math.max(
+            0.2,
+            Math.min(
+              (visibleHeight - margin * 2) / height,
+              (frame.width - margin * 2) / width
+            )
+          )
+        );
+        zoom.setTransform(
+          frame.width / 2 - (left + width / 2) * newScale,
+          visibleHeight / 2 - (top + height / 2) * newScale,
+          newScale,
+          800,
+          'easeOut'
+        );
+      }),
+    []
+  );
+
   // A saved game skips the first letter, where the music normally starts, and
   // browsers allow no sound before a click: so it starts on the first one.
   // Once the closing sequence has begun the music stays off.
@@ -166,11 +214,7 @@ const GamePlay = () => {
     }
 
     setTimeout(() => {
-      openPopup(
-        'message',
-        `The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. It would be helpful to keep a timeline in the notebook at the bottom right of the chart. Select any words in a document to search for them or add them to your notes.
-`
-      );
+      openPopup('message', BEIJING_NOTE.content);
     }, 5000);
     setTimeout(() => {
       setGameStage('1');

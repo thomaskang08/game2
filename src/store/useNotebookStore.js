@@ -4,16 +4,28 @@ import { tally, track } from '../analytics';
 
 // The player's own notes. An entry with a year sits on the timeline in order;
 // one without is listed after them with a question mark for its date.
+
+// The members page starts with one example line.
+const MEMBER_NOTES = { 'groupleader-003': 'Alias: Bryan Stenburg' };
 export const useNotebookStore = create(
   persist(
     set => ({
       isOpen: false,
       entries: [],
-      // The notebook has two pages: the timeline and free-form notes.
+      // The notebook has three pages: the timeline, a line for each member,
+      // and free-form notes.
       tab: 'timeline',
       notes: '',
+      memberNotes: MEMBER_NOTES,
 
       setTab: tab => set({ tab }),
+      setMemberNote: (id, text) => {
+        // Counted once a visit, and what is written is never sent.
+        if (tally('member_notes_typed') === 1) {
+          track('note_added', { page: 'members', source: 'typed' });
+        }
+        set(state => ({ memberNotes: { ...state.memberNotes, [id]: text } }));
+      },
       setNotes: notes => {
         // Typing is counted once a visit, and what is written is never sent.
         if (tally('notes_typed') === 1) {
@@ -71,7 +83,13 @@ export const useNotebookStore = create(
         })),
 
       resetStore: () =>
-        set({ isOpen: false, entries: [], tab: 'timeline', notes: '' }),
+        set({
+          isOpen: false,
+          entries: [],
+          tab: 'timeline',
+          notes: '',
+          memberNotes: MEMBER_NOTES,
+        }),
     }),
     {
       name: 'notebook-storage',

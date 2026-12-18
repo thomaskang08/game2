@@ -9,6 +9,7 @@ import {
   LUKE_PETER,
   UNIT_3667,
   ANONYMOUS_LETTER_ENGLISH,
+  BEIJING_NOTE,
   DETECTIVE_LETTER,
   NEW_LEAD,
   REJECTION_LETTER,
@@ -67,6 +68,7 @@ const initialEvidences = [
   LUKE_PETER,
   UNIT_3667,
   ANONYMOUS_LETTER_ENGLISH,
+  BEIJING_NOTE,
   DETECTIVE_LETTER,
   NEW_LEAD,
   REJECTION_LETTER,
@@ -212,8 +214,7 @@ export const useEvidenceStore = create(
             ...evidence,
             revealed: saved.get(evidence.title)?.revealed ?? evidence.revealed,
             isRead:
-              evidence.isRead ||
-              (saved.get(evidence.title)?.isRead ?? false),
+              evidence.isRead || (saved.get(evidence.title)?.isRead ?? false),
           })),
         };
       },

@@ -796,8 +796,6 @@ export const NEW_LEAD = {
   content: `
 I hope this letter finds you well. I recently came across some new information that may be relevant to the disappearance of your brother, Bryan Stenburg, also known as "Bao [Laowai](<laowai: a colloquial Chinese slang term for "foreigner" or "outsider">)".
 
-The case materials are now available in English for your review and are now accessible through the new search system. Each file is indexed under the people who wrote or received it, and under the places and terms it records. Other people it mentions may not bring it up.
-
 You can find my previous letter by searching my name. As mentioned there, if you want to re-open the investigation, an additional 10,000 yuan is required to cover ongoing fieldwork and related expenses.
 
 Respectfully,  
@@ -817,11 +815,24 @@ export const ANONYMOUS_LETTER_ENGLISH = {
 The killer, joined in the Year of the Ox. The victim, joined in the Year of the Snake.
 You foreigners would not understand this. But now that I have said it, you will.
 
-This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.>)!
+This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.>)!`,
+};
 
----
+export const BEIJING_NOTE = {
+  date: '2006-09',
+  title: 'Note from Beijing',
+  revealed: true,
+  isRead: false,
+  content: `#### 重要 · Important from Beijing
 
-Note from Beijing: The lead is credible and merits further investigation. Determine the joining dates of all members through available records. Use names, addresses and other clues to locate matching records. A joining date is when a person formally joined, not when they first attended. It would be helpful to keep a timeline in the notebook at the bottom right of the chart. Select any words in a document to search for them or add them to your notes.`,
+The lead is credible and merits further investigation. Determine when each member joined the church. Note that some attended years before formally joining.
+
+The case materials are now available in English in the archive, in the panel on the right:
+- Search for records by who wrote or received them, or by the places and distinctive terms they contain.
+- Searching a name a record only mentions may not bring it up.
+- Select any words in a document to search for them or add them to your notes.
+
+As you work through them, the notebook at the bottom right of the chart may prove very useful.`,
 };
 
 // ---- no date: kept at the bottom, original relative order preserved ----

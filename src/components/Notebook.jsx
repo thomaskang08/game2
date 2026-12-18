@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChartGantt, NotebookPen, XIcon, Trash2 } from 'lucide-react';
+import { ChartGantt, NotebookPen, XIcon, Trash2, Users } from 'lucide-react';
 import { useNotebookStore } from '../store/useNotebookStore';
-import usePersonStore from '../store/usePersonStore';
+import usePersonStore, { getTitleFromId } from '../store/usePersonStore';
 import useSidebarStore from '../store/useSidebarStore';
+import { useChartFocusStore } from '../store/useChartFocusStore';
 
 const MONTHS = [
   'Jan',
@@ -48,10 +49,14 @@ const pickerClass = `${fieldClass} appearance-none text-gray-600 cursor-pointer 
 const dateClass = 'w-[116px] shrink-0 text-gray-600';
 const LINE = 32;
 // Ruled paper: a faint line under every row, and a red margin after the dates.
-const paperStyle = {
-  backgroundImage: `linear-gradient(to right, transparent 115px, rgba(185, 28, 28, 0.45) 115px, rgba(185, 28, 28, 0.45) 116px, transparent 116px), repeating-linear-gradient(to bottom, transparent 0, transparent ${LINE - 1}px, rgba(30, 64, 175, 0.22) ${LINE - 1}px, rgba(30, 64, 175, 0.22) ${LINE}px)`,
+const ruledPaper = margin => ({
+  backgroundImage: `linear-gradient(to right, transparent ${margin - 1}px, rgba(185, 28, 28, 0.45) ${margin - 1}px, rgba(185, 28, 28, 0.45) ${margin}px, transparent ${margin}px), repeating-linear-gradient(to bottom, transparent 0, transparent ${LINE - 1}px, rgba(30, 64, 175, 0.22) ${LINE - 1}px, rgba(30, 64, 175, 0.22) ${LINE}px)`,
   backgroundAttachment: 'local',
-};
+});
+const paperStyle = ruledPaper(116);
+// On the members page the margin comes after the member's name and role.
+const memberClass = 'w-[208px] shrink-0 truncate';
+const membersPaperStyle = ruledPaper(208);
 
 // One row: the note, an optional year and month. Used to add and to edit.
 function EntryForm({ initial, submitLabel, onSubmit, onCancel, onDelete }) {
@@ -149,6 +154,7 @@ const notesStyle = {
 
 const TABS = [
   { id: 'timeline', label: 'Timeline', Icon: ChartGantt },
+  { id: 'members', label: 'Members', Icon: Users },
   { id: 'notes', label: 'Notes', Icon: NotebookPen },
 ];
 
@@ -198,6 +204,8 @@ function Notebook() {
   const setTab = useNotebookStore(state => state.setTab);
   const notes = useNotebookStore(state => state.notes);
   const setNotes = useNotebookStore(state => state.setNotes);
+  const memberNotes = useNotebookStore(state => state.memberNotes);
+  const setMemberNote = useNotebookStore(state => state.setMemberNote);
 
   if (!isSidebarVisible) return null;
 
@@ -243,6 +251,7 @@ function Notebook() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
+            data-notebook-page
             className="absolute bottom-[64px] right-[620px] w-[calc(100vw-680px)] max-w-[900px] h-[50%] z-[60] flex flex-col bg-amber-50 border-hand-drawn font-newspaper shadow-lg"
           >
             <div className="h-8 shrink-0 flex items-center gap-4 px-3 border-b border-blue-800/20">
@@ -268,6 +277,46 @@ function Notebook() {
               </button>
             </div>
 
+            {tab === 'members' && (
+              <div
+                className="flex-1 min-h-0 overflow-y-auto"
+                style={membersPaperStyle}
+              >
+                <div className="flex items-center h-8 px-3 border-b-2 border-gray-700 text-sm">
+                  <span
+                    className={`${memberClass} font-bold uppercase tracking-widest`}
+                  >
+                    Member
+                  </span>
+                  <span className="pl-3 italic text-gray-600 truncate">
+                    Note what you learn about each member, such as aliases.
+                  </span>
+                </div>
+                {Object.entries(persons).map(([id, person]) => (
+                  <div key={id} className="flex px-3 leading-8">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        useChartFocusStore.getState().focusMember(id)
+                      }
+                      title="Show on the chart"
+                      className={`${memberClass} text-left hover:underline decoration-dashed decoration-gray-500`}
+                    >
+                      {person.nameEn}{' '}
+                      <span className="text-xs text-gray-500">
+                        {person.titleEn || getTitleFromId(id).titleEn}
+                      </span>
+                    </button>
+                    <input
+                      value={memberNotes?.[id] ?? ''}
+                      onChange={e => setMemberNote(id, e.target.value)}
+                      aria-label={`Note on ${person.nameEn}`}
+                      className={`${fieldClass} flex-1 min-w-0 pl-3 text-sm`}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
             {tab === 'notes' && (
               <textarea
                 value={notes}
@@ -279,7 +328,7 @@ function Notebook() {
               />
             )}
             <div
-              className={`flex-1 min-h-0 overflow-y-auto ${tab === 'notes' ? 'hidden' : ''}`}
+              className={`flex-1 min-h-0 overflow-y-auto ${tab === 'timeline' ? '' : 'hidden'}`}
               style={paperStyle}
             >
               <div className="flex items-center h-8 px-3 border-b-2 border-gray-700 text-sm">

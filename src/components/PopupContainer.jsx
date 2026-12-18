@@ -2,6 +2,7 @@ import { XIcon } from 'lucide-react';
 import { usePopupStore } from '../store/usePopupStore';
 import DateFoundContent from './DateFoundContent';
 import VerdictContent from './VerdictContent';
+import MarkdownRenderer from './MarkdownRenderer';
 
 export default function PopupContainer() {
   const { isOpen, type, data, closePopup } = usePopupStore();
@@ -15,7 +16,11 @@ export default function PopupContainer() {
       case 'verdict':
         return <VerdictContent person={data} />;
       default:
-        return <p className="font-chinese p-4">{data}</p>;
+        return (
+          <div className="font-chinese p-4">
+            <MarkdownRenderer content={data} />
+          </div>
+        );
     }
   };
 
