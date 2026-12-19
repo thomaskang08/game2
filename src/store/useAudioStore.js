@@ -2,8 +2,12 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { Howl } from 'howler';
 
+// Streamed through an audio element (html5) rather than decoded whole: the
+// track is over an hour long, and decoding it takes about 1.4 GB of memory,
+// enough to freeze an iPad.
 const bgSound = new Howl({
   src: ['./assets/bg.mp3'],
+  html5: true,
   loop: true,
   volume: 0.3,
 });
