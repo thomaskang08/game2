@@ -19,17 +19,19 @@ body {
 @font-face {
   font-family: 'Old Newspaper Types';
   src: url('/fonts/OldNewspaperTypes.ttf') format('truetype');
-  font-display: swap;
+  font-display: block;
   font-weight: normal;
   font-style: normal;
 }
 
 /* The Chinese fonts are cut down to the characters the game uses: see
-   scripts/subset_fonts.py. */
+   scripts/subset_fonts.py. All the fonts are small enough to preload during the
+   red opening screen (index.html), and font-display: block keeps text hidden
+   rather than in a stand-in font for the moment one may still be loading. */
 @font-face {
   font-family: 'CHN Types';
   src: url('/fonts/chnTypes.woff2') format('woff2');
-  font-display: swap;
+  font-display: block;
   font-weight: normal;
   font-style: normal;
 }
@@ -37,7 +39,7 @@ body {
 @font-face {
   font-family: 'Ma Shan Zheng';
   src: url('/fonts/MaShanZheng-Regular.woff2') format('woff2');
-  font-display: swap;
+  font-display: block;
   font-weight: normal;
   font-style: normal;
 }
@@ -45,7 +47,7 @@ body {
 @font-face {
   font-family: 'Zhi Mang Xing';
   src: url('/fonts/ZhiMangXing-Regular.woff2') format('woff2');
-  font-display: swap;
+  font-display: block;
   font-weight: normal;
   font-style: normal;
 }
@@ -53,7 +55,7 @@ body {
 @font-face {
   font-family: 'Liu Jian Mao Cao';
   src: url('/fonts/LiuJianMaoCao-Regular.woff2') format('woff2');
-  font-display: swap;
+  font-display: block;
   font-weight: normal;
   font-style: normal;
 }
