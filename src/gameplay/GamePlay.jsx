@@ -226,7 +226,7 @@ const GamePlay = () => {
 
   return (
     <motion.div
-      className="h-screen w-screen bg-amber-200 overflow-hidden font-newspaper relative p-2 pr-[600px] pl-[40px]"
+      className="h-screen w-screen bg-amber-200 overflow-hidden font-newspaper relative p-2 pr-[var(--panel-w)] pl-[40px]"
       initial={{ opacity: gameStage === 'intro' ? 0 : 1 }}
       animate={{ opacity: 1 }}
       transition={{

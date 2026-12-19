@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Width of the documents panel on the right: 38% of the window, from 400px
+   on a narrow screen such as an iPad held sideways to 600px on a large one,
+   so the chart keeps room on every screen. */
+:root {
+  --panel-w: clamp(400px, 38vw, 600px);
+}
+
 @font-face {
   font-family: 'Old Newspaper Types';
   src: url('/fonts/OldNewspaperTypes.ttf') format('truetype');

@@ -225,7 +225,7 @@ function EndingScene() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.8 }}
-            className="fixed left-[40px] right-[600px] bottom-5 z-[55] flex justify-center pointer-events-none font-newspaper"
+            className="fixed left-[40px] right-[var(--panel-w)] bottom-5 z-[55] flex justify-center pointer-events-none font-newspaper"
           >
             <div className="pointer-events-auto flex flex-col items-center gap-1 bg-amber-100 border-hand-drawn px-5 py-2">
               <div className="flex gap-2">

@@ -238,7 +238,7 @@ function Notebook() {
         onClick={() => setOpen(!isOpen)}
         aria-label={isOpen ? 'Close notebook' : 'Open notebook'}
         title="Notebook"
-        className={`absolute bottom-4 right-[620px] z-[60] w-10 h-10 rounded border-hand-drawn flex items-center justify-center hover:bg-amber-300 transition-colors ${isOpen ? 'bg-amber-300' : 'bg-white/50'}`}
+        className={`absolute bottom-4 right-[calc(var(--panel-w)_+_20px)] z-[60] w-10 h-10 rounded border-hand-drawn flex items-center justify-center hover:bg-amber-300 transition-colors ${isOpen ? 'bg-amber-300' : 'bg-white/50'}`}
       >
         <NotebookPen className="w-5 h-5 opacity-60" />
       </button>
@@ -252,7 +252,7 @@ function Notebook() {
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
             data-notebook-page
-            className="absolute bottom-[64px] right-[620px] w-[calc(100vw-680px)] max-w-[900px] h-[50%] z-[60] flex flex-col bg-amber-50 border-hand-drawn font-newspaper shadow-lg"
+            className="absolute bottom-[64px] right-[calc(var(--panel-w)_+_20px)] w-[calc(100vw_-_var(--panel-w)_-_80px)] max-w-[900px] h-[50%] z-[60] flex flex-col bg-amber-50 border-hand-drawn font-newspaper shadow-lg"
           >
             <div className="h-8 shrink-0 flex items-center gap-4 px-3 border-b border-blue-800/20">
               {TABS.map(({ id, label, Icon }) => (
