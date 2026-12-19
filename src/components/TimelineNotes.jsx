@@ -46,7 +46,7 @@ function TimelineNotes() {
         </button>
       </div>
       {/* Tab Content */}
-      <div className="flex-1 overflow-auto relative">
+      <div className="flex-1 overflow-auto overscroll-contain relative">
         <div className={activeTab === 'evidence' ? '' : 'hidden'}>
           <AllEvidence />
         </div>

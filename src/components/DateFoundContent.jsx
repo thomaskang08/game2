@@ -81,7 +81,7 @@ export default function DateFoundContent({ person }) {
             className="w-full h-auto"
           />
         </div>
-        <div className="p-4 pt-8 flex-1 min-h-0 overflow-y-auto">
+        <div className="p-4 pt-8 flex-1 min-h-0 overflow-y-auto overscroll-contain">
           <p className="text-md text-gray-600 mb-4">
             {person.nameEn} joined in {monthName} {person.joinYear} and served
             as {/^[AEIOU]/.test(positionTitle) ? 'an' : 'a'} {positionTitle}

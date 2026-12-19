@@ -105,7 +105,7 @@ const NewTip = ({
                 style={{ maxWidth: '320px', zIndex: 100 }}
               />
               {/* Top section with Chinese and English */}
-              <div className="flex w-full flex-1 min-h-0 overflow-y-auto">
+              <div className="flex w-full flex-1 min-h-0 overflow-y-auto overscroll-contain">
                 <div className="w-1/2 p-8">
                   <div className="whitespace-pre-wrap text-gray-800 text-sm font-chinese">
                     {chinese}

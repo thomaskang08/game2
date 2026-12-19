@@ -253,7 +253,9 @@ const GamePlay = () => {
         disabled={disabled}
         disablePadding={true}
       >
-        <TransformComponent wrapperClass="!w-full !h-full border-hand-drawn bg-amber-100">
+        {/* touch-none: a drag on the chart pans it, and is not taken by Safari
+            on an iPad as a scroll or a swipe to leave full screen. */}
+        <TransformComponent wrapperClass="!w-full !h-full border-hand-drawn bg-amber-100 touch-none">
           <div className="p-8 cursor-grab active:cursor-grabbing w-fit h-fit">
             <div className="relative w-[4500px] max-w-[4500px] text-center">
               {/* Header */}

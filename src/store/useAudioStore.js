@@ -8,6 +8,9 @@ import { Howl } from 'howler';
 const bgSound = new Howl({
   src: ['./assets/bg.mp3'],
   html5: true,
+  // Only the start of the file until it plays, so it does not compete with
+  // the images for the connection.
+  preload: 'metadata',
   loop: true,
   volume: 0.3,
 });

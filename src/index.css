@@ -9,51 +9,51 @@
   --panel-w: clamp(400px, 38vw, 600px);
 }
 
+/* The page never scrolls as a whole, so it should not bounce or pull either:
+   on an iPad that drags the game off the screen. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
 @font-face {
   font-family: 'Old Newspaper Types';
   src: url('/fonts/OldNewspaperTypes.ttf') format('truetype');
+  font-display: swap;
   font-weight: normal;
   font-style: normal;
 }
 
+/* The Chinese fonts are cut down to the characters the game uses: see
+   scripts/subset_fonts.py. */
 @font-face {
   font-family: 'CHN Types';
-  src: url('/fonts/chnTypes.ttf') format('truetype');
+  src: url('/fonts/chnTypes.woff2') format('woff2');
+  font-display: swap;
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Ma Shan Zheng';
-  src: url('/fonts/MaShanZheng-Regular.ttf') format('truetype');
+  src: url('/fonts/MaShanZheng-Regular.woff2') format('woff2');
+  font-display: swap;
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Zhi Mang Xing';
-  src: url('/fonts/ZhiMangXing-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Long Cang';
-  src: url('/fonts/LongCang-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Swanky and Moo Moo';
-  src: url('/fonts/SwankyandMooMoo-Regular.ttf') format('truetype');
+  src: url('/fonts/ZhiMangXing-Regular.woff2') format('woff2');
+  font-display: swap;
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'Liu Jian Mao Cao';
-  src: url('/fonts/LiuJianMaoCao-Regular.ttf') format('truetype');
+  src: url('/fonts/LiuJianMaoCao-Regular.woff2') format('woff2');
+  font-display: swap;
   font-weight: normal;
   font-style: normal;
 }

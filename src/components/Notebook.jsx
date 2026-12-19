@@ -279,7 +279,7 @@ function Notebook() {
 
             {tab === 'members' && (
               <div
-                className="flex-1 min-h-0 overflow-y-auto"
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain"
                 style={membersPaperStyle}
               >
                 <div className="flex items-center h-8 px-3 border-b-2 border-gray-700 text-sm">
@@ -288,7 +288,7 @@ function Notebook() {
                   >
                     Member
                   </span>
-                  <span className="pl-3 italic text-gray-600 truncate">
+                  <span className="pl-3 italic text-gray-600 leading-4">
                     Note what you learn about each member, such as aliases.
                   </span>
                 </div>
@@ -328,16 +328,16 @@ function Notebook() {
               />
             )}
             <div
-              className={`flex-1 min-h-0 overflow-y-auto ${tab === 'timeline' ? '' : 'hidden'}`}
+              className={`flex-1 min-h-0 overflow-y-auto overscroll-contain ${tab === 'timeline' ? '' : 'hidden'}`}
               style={paperStyle}
             >
               <div className="flex items-center h-8 px-3 border-b-2 border-gray-700 text-sm">
                 <span className="w-[116px] shrink-0 font-bold uppercase tracking-widest">
                   Date
                 </span>
-                <span className="pl-3 italic text-gray-600">
-                  Write any notes below. Give a note a date or leave it as ??.
-                  Click a note to change it.
+                <span className="pl-3 italic text-gray-600 leading-4">
+                  Add notes below, dated or left as ??. Click a note to change
+                  it.
                 </span>
               </div>
               {/* A blank row to write in at the top as well as at the end, so a
