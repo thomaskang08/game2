@@ -12,6 +12,15 @@ const useSidebarStore = create(
       showDocumentCount: false,
       toggleDocumentCount: () =>
         set(state => ({ showDocumentCount: !state.showDocumentCount })),
+      // An option in the settings, off by default: circle the Join Date of
+      // each member the player has the evidence to identify
+      // (constants/hints).
+      showHints: false,
+      toggleHints: () => set(state => ({ showHints: !state.showHints })),
+      // Whether a stuck player has been pointed to that option. It is only
+      // done once.
+      hintNudgeShown: false,
+      markHintNudgeShown: () => set({ hintNudgeShown: true }),
     }),
     {
       name: 'sidebar-storage',

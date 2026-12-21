@@ -12,6 +12,8 @@ import sharp from 'sharp'
 const LARGEST = [
   // The unread mark beside a document's title.
   [/^ink-/, 256],
+  // The hint's brush circle, shown about 96px wide.
+  [/^enso-/, 400],
   // The paper behind the opening letter.
   [/^white-sheet-folded-paper-texture/, 1800],
   // Document images (from public/, so without a hash), opened large.

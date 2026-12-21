@@ -18,6 +18,10 @@ import {
   SUSPECT_IDS,
 } from '../constants/reports';
 import { useSearchStore } from '../store/useSearchStore';
+import useSidebarStore from '../store/useSidebarStore';
+import { HINT_NUDGE_AFTER } from '../constants/hints';
+import { useShowHintCircle } from '../utils/useCanIdentify';
+import Enso from '../components/Enso';
 
 const PASTOR_ID = 'pastor-001';
 import oxImage from '../assets/zodiacs/1.png';
@@ -73,6 +77,11 @@ const PositionSummaryCard = ({ person, id }) => {
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
 
+  // The hint option circles the Join Date once the player has the evidence.
+  // A player stuck on this member, with the option off, is pointed to it
+  // once, in a popup.
+  const showHintCircle = useShowHintCircle(person.id);
+
   const joinYears = Array.from({ length: 21 }, (_, i) => 2002 - i);
 
   const handleSubmit = (join, month) => {
@@ -100,6 +109,19 @@ const PositionSummaryCard = ({ person, id }) => {
       }
     } else {
       tally(wrongKey);
+      const sidebar = useSidebarStore.getState();
+      if (
+        tallied(wrongKey) >= HINT_NUDGE_AFTER &&
+        !sidebar.showHints &&
+        !sidebar.hintNudgeShown
+      ) {
+        sidebar.markHintNudgeShown();
+        openPopup(
+          'message',
+          'Stuck? Check out **Hints** in Settings, the gear at the top of the panel on the right.'
+        );
+        track('hint_nudge_shown', { person: person.nameEn });
+      }
       track('date_guess_wrong', {
         person: person.nameEn,
         guess: `${join}-${String(month).padStart(2, '0')}`,
@@ -331,12 +353,17 @@ const PositionSummaryCard = ({ person, id }) => {
           <AnimatePresence>
             {gameStage === '1' && (
               <motion.div
-                className="flex justify-end mx-4 m-8 pointer-events-auto"
+                className="flex justify-end items-center mx-4 m-8 pointer-events-auto"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.8, ease: 'easeOut' }}
               >
+                <AnimatePresence>
+                  {showHintCircle && (
+                    <Enso className="relative z-10 w-16 h-16 -mr-4" />
+                  )}
+                </AnimatePresence>
                 <div className="flex gap-6 text-gray-500 items-center bg-amber-300 px-4 py-2 pointer-events-auto">
                   <div className="text-xs leading-tight">
                     <p className="font-chinese">加入日期</p>

@@ -80,6 +80,8 @@ function Settings() {
   const toggleDocumentCount = useSidebarStore(
     state => state.toggleDocumentCount
   );
+  const showHints = useSidebarStore(state => state.showHints);
+  const toggleHints = useSidebarStore(state => state.toggleHints);
   const resetNotebook = useNotebookStore(state => state.resetStore);
   const resetCase = useCaseStore(state => state.resetStore);
   const skipToFinale = useCaseStore(state => state.skipToFinale);
@@ -116,7 +118,7 @@ function Settings() {
       </div>
       <div className="mb-8">
         <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
-          Documents
+          Hints
         </h2>
         <label className="flex items-center gap-3 text-sm cursor-pointer">
           <input
@@ -135,6 +137,22 @@ function Settings() {
         </label>
         <p className="font-newspaper text-gray-800 mt-2 text-xs">
           Shows how many documents you have found, out of how many there are.
+        </p>
+        <label className="flex items-center gap-3 text-sm cursor-pointer mt-4">
+          <input
+            type="checkbox"
+            checked={showHints}
+            onChange={() => {
+              track('setting_changed', { setting: 'hints', on: !showHints });
+              toggleHints();
+            }}
+            className="accent-black w-4 h-4 cursor-pointer"
+          />
+          Mark members you can solve
+        </label>
+        <p className="font-newspaper text-gray-800 mt-2 text-xs">
+          A brush circle appears beside a member&apos;s join date once you have
+          everything needed to work it out.
         </p>
       </div>
       <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">

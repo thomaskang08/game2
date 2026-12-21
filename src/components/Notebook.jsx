@@ -5,6 +5,9 @@ import { useNotebookStore } from '../store/useNotebookStore';
 import usePersonStore, { getTitleFromId } from '../store/usePersonStore';
 import useSidebarStore from '../store/useSidebarStore';
 import { useChartFocusStore } from '../store/useChartFocusStore';
+import { useEvidenceStore } from '../store/useEvidenceStore';
+import { canIdentify } from '../constants/hints';
+import Enso from './Enso';
 
 const MONTHS = [
   'Jan',
@@ -200,6 +203,10 @@ function Notebook() {
   const entries = useNotebookStore(state => state.entries);
   const addEntry = useNotebookStore(state => state.addEntry);
   const persons = usePersonStore(state => state.persons);
+  // With the hint option on, members the player can identify are circled
+  // here as on the chart.
+  const evidences = useEvidenceStore(state => state.evidences);
+  const showHints = useSidebarStore(state => state.showHints);
   const tab = useNotebookStore(state => state.tab);
   const setTab = useNotebookStore(state => state.setTab);
   const notes = useNotebookStore(state => state.notes);
@@ -302,7 +309,16 @@ function Notebook() {
                       title="Show on the chart"
                       className={`${memberClass} text-left hover:underline decoration-dashed decoration-gray-500`}
                     >
-                      {person.nameEn}{' '}
+                      <span className="inline-flex items-center gap-1.5">
+                        {person.nameEn}
+                        <AnimatePresence>
+                          {showHints &&
+                            !person.guessedDate &&
+                            canIdentify(id, persons, evidences) && (
+                              <Enso className="w-6 h-6" />
+                            )}
+                        </AnimatePresence>
+                      </span>{' '}
                       <span className="text-xs text-gray-500">
                         {person.titleEn || getTitleFromId(id).titleEn}
                       </span>
