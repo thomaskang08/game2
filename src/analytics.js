@@ -59,14 +59,67 @@ const counts = {};
 export const tally = name => (counts[name] = (counts[name] ?? 0) + 1);
 export const tallied = name => counts[name] ?? 0;
 
+// The last event sent, so leaving the page can say how long after it.
+let lastEvent = null;
+let lastEventAt = visitStart;
+
 // Sends one event. In development it is only written to the console.
-export function track(event, properties = {}) {
+// options.beacon: sent even as the page closes.
+export function track(event, properties = {}, options = {}) {
   const data = {
     ...properties,
     visit_minutes: Math.round((Date.now() - visitStart) / 6000) / 10,
   };
   const profile = profileFor(event, properties);
   if (profile) data.$set = profile;
+  lastEvent = event;
+  lastEventAt = Date.now();
   if (import.meta.env.DEV) console.debug('[analytics]', event, data);
-  if (isOn) posthog.capture(event, data);
+  if (isOn)
+    posthog.capture(
+      event,
+      data,
+      options.beacon ? { transport: 'sendBeacon' } : undefined
+    );
 }
+
+// Leaving the page: how long after the last event, which tells a player who
+// left from one whose screen stopped responding with the tab still open.
+window.addEventListener('pagehide', () => {
+  const event = lastEvent;
+  const seconds = Math.round((Date.now() - lastEventAt) / 1000);
+  track(
+    'page_left',
+    { last_event: event, seconds_since: seconds },
+    { beacon: true }
+  );
+});
+
+// Errors in the game's code: the message and where in the code, nothing about
+// the player. At most five a visit, so one fault repeating cannot flood.
+let errorsSent = 0;
+function reportError(message, source, line, column) {
+  if (errorsSent >= 5) return;
+  errorsSent += 1;
+  track('game_error', {
+    message: String(message ?? 'unknown').slice(0, 300),
+    file: String(source ?? '')
+      .split('/')
+      .pop()
+      .split('?')[0],
+    line,
+    column,
+    after_event: lastEvent,
+  });
+}
+window.addEventListener('error', event =>
+  reportError(
+    event.error?.message ?? event.message,
+    event.filename,
+    event.lineno,
+    event.colno
+  )
+);
+window.addEventListener('unhandledrejection', event =>
+  reportError(event.reason?.message ?? event.reason, 'promise')
+);
