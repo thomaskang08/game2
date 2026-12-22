@@ -17,10 +17,6 @@ const useSidebarStore = create(
       // (constants/hints).
       showHints: false,
       toggleHints: () => set(state => ({ showHints: !state.showHints })),
-      // Whether a stuck player has been pointed to that option. It is only
-      // done once.
-      hintNudgeShown: false,
-      markHintNudgeShown: () => set({ hintNudgeShown: true }),
     }),
     {
       name: 'sidebar-storage',

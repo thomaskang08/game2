@@ -85,10 +85,6 @@ export const HINT_NEEDS = {
   [CHEN_XIN]: { solved: [SUN_LIHUA, 'elder-002'] },
 };
 
-// Wrong guesses on one member, in one visit, before the game points out the
-// hint option. It is only done once.
-export const HINT_NUDGE_AFTER = 5;
-
 export function canIdentify(id, persons, evidences) {
   const needs = HINT_NEEDS[id];
   if (!needs) return false;

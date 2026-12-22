@@ -18,8 +18,6 @@ import {
   SUSPECT_IDS,
 } from '../constants/reports';
 import { useSearchStore } from '../store/useSearchStore';
-import useSidebarStore from '../store/useSidebarStore';
-import { HINT_NUDGE_AFTER } from '../constants/hints';
 import { useShowHintCircle } from '../utils/useCanIdentify';
 import Enso from '../components/Enso';
 
@@ -77,9 +75,8 @@ const PositionSummaryCard = ({ person, id }) => {
   const [joinYear, setJoinYear] = useState('');
   const [joinMonth, setJoinMonth] = useState('');
 
-  // The hint option circles the Join Date once the player has the evidence.
-  // A player stuck on this member, with the option off, is pointed to it
-  // once, in a popup.
+  // The option in Settings marks the Join Date once the player has the
+  // evidence.
   const showHintCircle = useShowHintCircle(person.id);
 
   const joinYears = Array.from({ length: 21 }, (_, i) => 2002 - i);
@@ -109,19 +106,6 @@ const PositionSummaryCard = ({ person, id }) => {
       }
     } else {
       tally(wrongKey);
-      const sidebar = useSidebarStore.getState();
-      if (
-        tallied(wrongKey) >= HINT_NUDGE_AFTER &&
-        !sidebar.showHints &&
-        !sidebar.hintNudgeShown
-      ) {
-        sidebar.markHintNudgeShown();
-        openPopup(
-          'message',
-          'Stuck? Check out **Hints** in Settings, the gear at the top of the panel on the right.'
-        );
-        track('hint_nudge_shown', { person: person.nameEn });
-      }
       track('date_guess_wrong', {
         person: person.nameEn,
         guess: `${join}-${String(month).padStart(2, '0')}`,

@@ -832,7 +832,7 @@ The case materials are now available in English in the archive, in the panel on 
 - Searching a name a record only mentions may not bring it up.
 - Select any words in a document to search for them or add them to your notes.
 
-As you work through them, the notebook at the bottom right of the chart may prove very useful.`,
+As you work through them, the notebook at the bottom right of the chart may prove very useful. For more gameplay options, see Settings ![](icon:settings) in the panel on the right.`,
 };
 
 // ---- no date: kept at the bottom, original relative order preserved ----

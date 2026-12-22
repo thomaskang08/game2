@@ -1,6 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Tooltip } from 'react-tooltip';
+import { SettingsIcon } from 'lucide-react';
 import { isImageOnly } from './EvidenceList';
 
 // Wraps whole-word matches of the searched terms in <mark>.
@@ -63,13 +64,21 @@ export default function MarkdownRenderer({
                 </span>
               );
             },
-            img: ({ ...props }) => (
-              <img
-                {...props}
-                className={`w-full max-w-full object-contain cursor-pointer hover:opacity-80 transition-opacity ${shouldAddPadding ? 'py-2' : ''}`}
-                onClick={e => onImageClick?.(props.src, e)}
-              />
-            ),
+            // ![](icon:settings) draws the gear of the panel's Settings tab.
+            img: ({ ...props }) =>
+              props.src === 'icon:settings' ? (
+                <SettingsIcon
+                  size={16}
+                  aria-label="Settings"
+                  className="inline-block align-[-2px] mx-0.5"
+                />
+              ) : (
+                <img
+                  {...props}
+                  className={`w-full max-w-full object-contain cursor-pointer hover:opacity-80 transition-opacity ${shouldAddPadding ? 'py-2' : ''}`}
+                  onClick={e => onImageClick?.(props.src, e)}
+                />
+              ),
             // ~~words~~ marks a passage: underlined and italic.
             del: props => (
               <span

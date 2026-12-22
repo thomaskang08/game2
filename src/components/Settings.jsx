@@ -1,12 +1,12 @@
 import { useState } from 'react';
+import { BookIcon } from 'lucide-react';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import usePersonStore from '../store/usePersonStore';
-import { useGameStore } from '../store/useGameStore';
 import useSidebarStore from '../store/useSidebarStore';
-import { useSceneStore } from '../store/useSceneStore';
 import { useAudioStore } from '../store/useAudioStore';
-import { useNotebookStore } from '../store/useNotebookStore';
 import { useCaseStore } from '../store/useCaseStore';
+import { useFinalScreenStore } from '../store/useFinalScreenStore';
+import { resetGame } from '../utils/resetGame';
 import { track } from '../analytics';
 import { Volume, VolumeX } from 'lucide-react';
 import discordLogo from '../assets/Discord-Logo-Blurple.svg';
@@ -70,20 +70,15 @@ function AudioControls() {
 
 function Settings() {
   const [showConfirm, setShowConfirm] = useState(false);
-  const resetEvidences = useEvidenceStore(state => state.resetEvidences);
-  const resetStore = usePersonStore(state => state.resetStore);
   const revealAllDates = usePersonStore(state => state.revealAllDates);
-  const resetSceneStore = useSceneStore(state => state.resetStore);
-  const setGameStage = useGameStore(state => state.setGameStage);
-  const setIsVisible = useSidebarStore(state => state.setIsVisible);
   const showDocumentCount = useSidebarStore(state => state.showDocumentCount);
   const toggleDocumentCount = useSidebarStore(
     state => state.toggleDocumentCount
   );
   const showHints = useSidebarStore(state => state.showHints);
   const toggleHints = useSidebarStore(state => state.toggleHints);
-  const resetNotebook = useNotebookStore(state => state.resetStore);
   const resetCase = useCaseStore(state => state.resetStore);
+  const finaleSeen = useCaseStore(state => state.finaleSeen);
   const skipToFinale = useCaseStore(state => state.skipToFinale);
   const skipToTray = useCaseStore(state => state.skipToTray);
   const hideEvidence = useEvidenceStore(state => state.hideEvidence);
@@ -94,14 +89,7 @@ function Settings() {
 
   const confirmResetGame = () => {
     setShowConfirm(false);
-    setGameStage('intro');
-    setIsVisible(false);
-    resetEvidences();
-    resetStore();
-    resetSceneStore();
-    resetNotebook();
-    resetCase();
-    window.location.reload();
+    resetGame();
   };
 
   const cancelResetGame = () => {
@@ -118,7 +106,7 @@ function Settings() {
       </div>
       <div className="mb-8">
         <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
-          Hints
+          Gameplay
         </h2>
         <label className="flex items-center gap-3 text-sm cursor-pointer">
           <input
@@ -133,7 +121,14 @@ function Settings() {
             }}
             className="accent-black w-4 h-4 cursor-pointer"
           />
-          Show document counter
+          <span>
+            Show document counter in{' '}
+            <BookIcon
+              size={14}
+              aria-label="Documents"
+              className="inline-block align-[-2px]"
+            />
+          </span>
         </label>
         <p className="font-newspaper text-gray-800 mt-2 text-xs">
           Shows how many documents you have found, out of how many there are.
@@ -172,6 +167,24 @@ function Settings() {
           <img src={discordLogo} alt="Discord logo" className="h-4" />
         </a>
       </div>
+      {finaleSeen && (
+        <div className="mb-8">
+          <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+            Case Closed
+          </h2>
+          <p className="font-newspaper text-gray-800 mb-2 text-xs">
+            Show the ending scene again, where you can read the full timeline or
+            start the case over.
+          </p>
+          <button
+            type="button"
+            onClick={() => useFinalScreenStore.getState().setOpen(true)}
+            className="text-sm w-fit px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+          >
+            Ending Scene
+          </button>
+        </div>
+      )}
       <h2 className="text-lg font-medium text-red-500 mb-4 border-b border-red-500">
         Reset
       </h2>

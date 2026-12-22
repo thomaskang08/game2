@@ -16,6 +16,30 @@ body {
   overscroll-behavior: none;
 }
 
+/* Scrollbars take the colour of whatever they sit on: a clear track and a
+   thin bar of faded ink, rather than the system's grey (Windows draws a solid
+   light track by default). scrollbar-color is for Chrome and Firefox; the
+   -webkit- rules are for Safari, which ignores it. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 41, 55, 0.35) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(31, 41, 55, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 41, 55, 0.55);
+}
+
 @font-face {
   font-family: 'Old Newspaper Types';
   src: url('/fonts/OldNewspaperTypes.ttf') format('truetype');

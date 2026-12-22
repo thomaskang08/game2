@@ -136,7 +136,7 @@ Professor L,
 
 I have a man for you. A [gweilo](<鬼佬 (gweilo): Cantonese, literally "demon man" or "ghost man". A common word for a Westerner.>), Bryan Stenburg. He needs to be out of the country and he does not ask questions.
 
-Same university, same seal, same signatures as yours. A photograph of his is enclosed so you can see for yourself. He will come to you as an English teacher, as you asked.
+His diploma is from your university. I made it the way I made yours. A photograph is enclosed. He will come to you as an English teacher, as you asked.
 
 The fee is as before.
 

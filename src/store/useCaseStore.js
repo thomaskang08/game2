@@ -20,6 +20,9 @@ export const useCaseStore = create(
       picked: null,
       sceneOpen: false,
       finaleSeen: false,
+      // The closing sequence has played to its last screen, so a reload goes
+      // straight back there instead of playing it again.
+      finaleReached: false,
 
       markChart: () => set({ chartMarked: true }),
       // The player's answer for a suspect: 'killer', or what rules them
@@ -75,8 +78,10 @@ export const useCaseStore = create(
           ),
           picked: null,
         })),
-      openScene: () => set({ sceneOpen: true, finaleSeen: false }),
+      openScene: () =>
+        set({ sceneOpen: true, finaleSeen: false, finaleReached: false }),
       markFinaleSeen: () => set({ finaleSeen: true }),
+      markFinaleReached: () => set({ finaleReached: true }),
 
       // Development shortcut: every note read, closing sequence not yet
       // played, so it starts at once.
@@ -89,6 +94,7 @@ export const useCaseStore = create(
           picked: null,
           sceneOpen: true,
           finaleSeen: false,
+          finaleReached: false,
         }),
 
       // Development shortcut: the accusation answered rightly, so the second
@@ -104,6 +110,7 @@ export const useCaseStore = create(
           picked: null,
           sceneOpen: false,
           finaleSeen: false,
+          finaleReached: false,
         }),
 
       resetStore: () =>
@@ -117,6 +124,7 @@ export const useCaseStore = create(
           picked: null,
           sceneOpen: false,
           finaleSeen: false,
+          finaleReached: false,
         }),
     }),
     {
@@ -130,6 +138,7 @@ export const useCaseStore = create(
         placed,
         sceneOpen,
         finaleSeen,
+        finaleReached,
       }) => ({
         chartMarked,
         verdicts,
@@ -139,6 +148,7 @@ export const useCaseStore = create(
         placed,
         sceneOpen,
         finaleSeen,
+        finaleReached,
       }),
       // Ending progress saved by an earlier build has a different shape and
       // is dropped, so a half-finished old ending cannot block the new one.

@@ -1,0 +1,23 @@
+import { useEvidenceStore } from '../store/useEvidenceStore';
+import usePersonStore from '../store/usePersonStore';
+import { useGameStore } from '../store/useGameStore';
+import useSidebarStore from '../store/useSidebarStore';
+import { useSceneStore } from '../store/useSceneStore';
+import { useNotebookStore } from '../store/useNotebookStore';
+import { useCaseStore } from '../store/useCaseStore';
+import { useFinalScreenStore } from '../store/useFinalScreenStore';
+
+// Clears all progress and starts the game again from the intro. Used by
+// Settings and by the ending's "Start Over". Preferences (music, the options
+// in Settings) are kept.
+export function resetGame() {
+  useGameStore.getState().setGameStage('intro');
+  useSidebarStore.getState().setIsVisible(false);
+  useEvidenceStore.getState().resetEvidences();
+  usePersonStore.getState().resetStore();
+  useSceneStore.getState().resetStore();
+  useNotebookStore.getState().resetStore();
+  useCaseStore.getState().resetStore();
+  useFinalScreenStore.getState().setOpen(false);
+  window.location.reload();
+}

@@ -9,6 +9,9 @@ import { useAudioStore } from '../store/useAudioStore';
 import useSidebarStore from '../store/useSidebarStore';
 import discordLogo from '../assets/Discord-Logo-Blurple.svg';
 import { FOUR } from '../constants/reports';
+import FullTimeline from '../components/FullTimeline';
+import { useFinalScreenStore } from '../store/useFinalScreenStore';
+import { resetGame } from '../utils/resetGame';
 
 // The ending. Once every join date is found the chart is marked and the
 // player accuses one of the four Ox members by clicking a stamp (see GamePlay
@@ -26,8 +29,10 @@ const LAST_STEP = STEP_TIMES_MS.length - 1;
 
 const brushClass =
   'font-chinese-handwritten leading-none text-red-500 select-none';
-const linkClass =
-  'px-2 text-black text-sm font-semibold hover:bg-gray-200 transition-colors';
+const linkClass = 'px-2 text-black text-sm hover:bg-gray-200 transition-colors';
+// The last screen's choices: small underlined words on the red.
+const choiceClass =
+  'text-black text-base underline underline-offset-4 decoration-1 px-1 hover:bg-amber-300 transition-colors';
 
 // A photo printed onto the red page.
 function Portrait({ person, className = '' }) {
@@ -40,11 +45,17 @@ function Portrait({ person, className = '' }) {
   );
 }
 
-function FourPeople({ persons, onDone }) {
-  const [step, setStep] = useState(0);
+function FourPeople({ persons, onDone, onTimeline, startAtEnd }) {
+  // Opened again from Settings, the sequence starts at its last screen.
+  const [step, setStep] = useState(startAtEnd ? LAST_STEP : 0);
+  // Start Over asks once before it erases the save.
+  const [confirmingRestart, setConfirmingRestart] = useState(false);
 
   useEffect(() => {
-    if (step >= LAST_STEP) return undefined;
+    if (step >= LAST_STEP) {
+      useCaseStore.getState().markFinaleReached();
+      return undefined;
+    }
     const timer = setTimeout(
       () => setStep(step + 1),
       STEP_TIMES_MS[step + 1] - STEP_TIMES_MS[step]
@@ -117,17 +128,50 @@ function FourPeople({ persons, onDone }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: atEnd ? 1 : 0 }}
         transition={{ duration: 2 }}
-        className={`mt-24 flex flex-col items-center gap-6 ${atEnd ? '' : 'pointer-events-none'}`}
+        className={`mt-24 flex flex-col items-center gap-4 ${atEnd ? '' : 'pointer-events-none'}`}
       >
-        <button type="button" onClick={onDone} className={linkClass}>
-          Click to Return
+        <button type="button" onClick={onTimeline} className={choiceClass}>
+          Full Timeline
         </button>
+        <button type="button" onClick={onDone} className={choiceClass}>
+          Return to Archive
+        </button>
+        {confirmingRestart ? (
+          <p className="text-base">
+            Erase all progress?{' '}
+            <button
+              type="button"
+              onClick={() => {
+                track('game_restarted', { from: 'ending' });
+                resetGame();
+              }}
+              className={linkClass}
+            >
+              Yes
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmingRestart(false)}
+              className={linkClass}
+            >
+              No
+            </button>
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmingRestart(true)}
+            className={choiceClass}
+          >
+            Start Over
+          </button>
+        )}
         <a
           href="https://discord.gg/mQTVCgmABg"
           target="_blank"
           rel="noreferrer"
           onClick={e => e.stopPropagation()}
-          className="opacity-70 hover:opacity-100 transition-opacity"
+          className="mt-8 opacity-70 hover:opacity-100 transition-opacity"
         >
           <img src={discordLogo} alt="Discord" className="h-4" />
         </a>
@@ -147,8 +191,15 @@ function EndingScene() {
   const keepRight = useCaseStore(state => state.keepRight);
   // Shown after a wrong answer, until the player picks a character again.
   const [isWrong, setIsWrong] = useState(false);
+  // The full timeline, opened from the end of the closing sequence.
+  const [showTimeline, setShowTimeline] = useState(false);
+  const openTimeline = () => {
+    setShowTimeline(true);
+    track('timeline_opened', { from: 'ending' });
+  };
   const openScene = useCaseStore(state => state.openScene);
   const markFinaleSeen = useCaseStore(state => state.markFinaleSeen);
+  const finaleReached = useCaseStore(state => state.finaleReached);
   const openPopup = usePopupStore(state => state.openPopup);
   const isSidebarVisible = useSidebarStore(state => state.isVisible);
 
@@ -202,6 +253,14 @@ function EndingScene() {
 
   const isActive = isSidebarVisible && allDatesGuessed;
   const isClosing = isActive && sceneOpen && !finaleSeen;
+  // The last screen, opened again from Settings after the game is finished.
+  const isReopened = useFinalScreenStore(state => state.isOpen) && finaleSeen;
+  const closeReopened = () => {
+    useFinalScreenStore.getState().setOpen(false);
+    setShowTimeline(false);
+  };
+  const showFinal = isClosing || isReopened;
+  const onFinalDone = isReopened ? closeReopened : handleDone;
 
   // Development shortcut: Escape leaves the closing sequence at once, as if
   // it had been played to the end.
@@ -263,8 +322,15 @@ function EndingScene() {
           </motion.div>
         )}
       </AnimatePresence>
-      <AnimatePresence>
-        {isClosing && (
+      {/* initial={false}: reloaded into the closing screen, it is shown as it
+          was, without fading in again. The key starts it afresh when it is
+          opened from Settings, so it is shown at once there too, and closes
+          at once. */}
+      <AnimatePresence
+        key={isReopened ? 'reopened' : 'closing'}
+        initial={false}
+      >
+        {showFinal && (
           <motion.div
             key="closing"
             initial={{ opacity: 0 }}
@@ -273,8 +339,22 @@ function EndingScene() {
             transition={{ duration: 3, ease: 'easeInOut' }}
             className="fixed inset-0 z-[90] bg-red-800 font-newspaper text-black flex items-center justify-center"
           >
-            <FourPeople persons={persons} onDone={handleDone} />
+            <FourPeople
+              persons={persons}
+              onDone={onFinalDone}
+              onTimeline={openTimeline}
+              startAtEnd={isReopened || finaleReached}
+            />
           </motion.div>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {showFinal && showTimeline && (
+          <FullTimeline
+            key="timeline"
+            onBack={() => setShowTimeline(false)}
+            onDone={onFinalDone}
+          />
         )}
       </AnimatePresence>
     </>
