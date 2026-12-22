@@ -12,6 +12,7 @@ import { useFinalScreenStore } from '../store/useFinalScreenStore';
 // in Settings) are kept.
 export function resetGame() {
   useGameStore.getState().setGameStage('intro');
+  useGameStore.getState().setBeijingNotePending(false);
   useSidebarStore.getState().setIsVisible(false);
   useEvidenceStore.getState().resetEvidences();
   usePersonStore.getState().resetStore();

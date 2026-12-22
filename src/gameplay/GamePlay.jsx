@@ -204,8 +204,38 @@ const GamePlay = () => {
     setIsPaperExpanded(false);
   };
 
+  // The Note from Beijing, which sets the task. It counts as pending until it
+  // is closed, so a restart before then shows it again.
+  const showBeijingNote = (afterRestart = false) => {
+    useGameStore.getState().setBeijingNotePending(true);
+    openPopup('message', BEIJING_NOTE.content);
+    // How long the note stays open tells whether players read it or bounce
+    // off it. Shown without closed: they left with it still open.
+    track('beijing_note_shown', { after_restart: afterRestart });
+    const shownAt = Date.now();
+    const stop = usePopupStore.subscribe(state => {
+      if (state.isOpen && state.data === BEIJING_NOTE.content) return;
+      stop();
+      useGameStore.getState().setBeijingNotePending(false);
+      track('beijing_note_closed', {
+        seconds: Math.round((Date.now() - shownAt) / 1000),
+      });
+    });
+  };
+
+  // Restarted while the note was still open: it comes back.
+  useEffect(() => {
+    const { gameStage: stage, beijingNotePending } = useGameStore.getState();
+    if (stage === 'intro' || !beijingNotePending) return undefined;
+    const timer = setTimeout(() => showBeijingNote(true), 1000);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleTipButtonClick = () => {
     track('intro_finished');
+    // Pending from here, so a restart before it even appears still shows it.
+    useGameStore.getState().setBeijingNotePending(true);
     setShowPaper(false);
 
     if (transformRef.current) {
@@ -213,20 +243,7 @@ const GamePlay = () => {
       zoomToElement('groupleader-003', 1, 2000);
     }
 
-    setTimeout(() => {
-      openPopup('message', BEIJING_NOTE.content);
-      // How long the note stays open tells whether players read it or bounce
-      // off it. Shown without closed: they left with it still open.
-      track('beijing_note_shown');
-      const shownAt = Date.now();
-      const stop = usePopupStore.subscribe(state => {
-        if (state.isOpen && state.data === BEIJING_NOTE.content) return;
-        stop();
-        track('beijing_note_closed', {
-          seconds: Math.round((Date.now() - shownAt) / 1000),
-        });
-      });
-    }, 5000);
+    setTimeout(showBeijingNote, 5000);
     setTimeout(() => {
       setGameStage('1');
       setSidebarVisible(true);

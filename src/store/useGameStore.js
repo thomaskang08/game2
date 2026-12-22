@@ -6,6 +6,10 @@ export const useGameStore = create(
     set => ({
       gameStage: 'intro',
       setGameStage: gameStage => set({ gameStage }),
+      // The Note from Beijing has appeared but not yet been closed. Saved, so
+      // a restart in between shows it again instead of losing it.
+      beijingNotePending: false,
+      setBeijingNotePending: beijingNotePending => set({ beijingNotePending }),
     }),
     {
       name: 'game-storage',
