@@ -828,11 +828,11 @@ export const BEIJING_NOTE = {
 The lead is credible and merits further investigation. Determine when each member joined the church. Note that some attended years before formally joining.
 
 The case materials are now available in English in the archive, in the panel on the right:
-- Search for records by who wrote or received them, or by the places and distinctive terms they contain.
+- Search ![](icon:search) for records by who wrote or received them, or by the places and distinctive terms they contain.
 - Searching a name a record only mentions may not bring it up.
 - Select any words in a document to search for them or add them to your notes.
 
-As you work through them, the notebook at the bottom right of the chart may prove very useful. For more gameplay options, see Settings ![](icon:settings) in the panel on the right.`,
+As you work through them, the notebook ![](icon:notebook) at the bottom right of the chart may prove very useful. For more gameplay options, see Settings ![](icon:settings) in the panel on the right.`,
 };
 
 // ---- no date: kept at the bottom, original relative order preserved ----

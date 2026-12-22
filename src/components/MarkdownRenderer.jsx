@@ -1,8 +1,15 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Tooltip } from 'react-tooltip';
-import { SettingsIcon } from 'lucide-react';
+import { NotebookPen, SearchIcon, SettingsIcon } from 'lucide-react';
 import { isImageOnly } from './EvidenceList';
+
+// Icons a document can draw in its text, as ![](icon:name).
+const INLINE_ICONS = {
+  'icon:notebook': { Icon: NotebookPen, label: 'Notebook' },
+  'icon:search': { Icon: SearchIcon, label: 'Search' },
+  'icon:settings': { Icon: SettingsIcon, label: 'Settings' },
+};
 
 // Wraps whole-word matches of the searched terms in <mark>.
 const highlightPlugin = terms => () => tree => {
@@ -64,14 +71,20 @@ export default function MarkdownRenderer({
                 </span>
               );
             },
-            // ![](icon:settings) draws the gear of the panel's Settings tab.
+            // ![](icon:name) draws the icon of the notebook button or of the
+            // panel's Search or Settings tab.
             img: ({ ...props }) =>
-              props.src === 'icon:settings' ? (
-                <SettingsIcon
-                  size={16}
-                  aria-label="Settings"
-                  className="inline-block align-[-2px] mx-0.5"
-                />
+              INLINE_ICONS[props.src] ? (
+                (() => {
+                  const { Icon, label } = INLINE_ICONS[props.src];
+                  return (
+                    <Icon
+                      size={16}
+                      aria-label={label}
+                      className="inline-block align-[-2px] mx-0.5"
+                    />
+                  );
+                })()
               ) : (
                 <img
                   {...props}

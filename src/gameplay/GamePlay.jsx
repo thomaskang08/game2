@@ -215,6 +215,17 @@ const GamePlay = () => {
 
     setTimeout(() => {
       openPopup('message', BEIJING_NOTE.content);
+      // How long the note stays open tells whether players read it or bounce
+      // off it. Shown without closed: they left with it still open.
+      track('beijing_note_shown');
+      const shownAt = Date.now();
+      const stop = usePopupStore.subscribe(state => {
+        if (state.isOpen && state.data === BEIJING_NOTE.content) return;
+        stop();
+        track('beijing_note_closed', {
+          seconds: Math.round((Date.now() - shownAt) / 1000),
+        });
+      });
     }, 5000);
     setTimeout(() => {
       setGameStage('1');
