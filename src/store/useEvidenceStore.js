@@ -203,6 +203,15 @@ export const useEvidenceStore = create(
     }),
     {
       name: 'evidence-storage',
+      // Save only what merge reads back: which documents are found and read.
+      // The text always comes from the build.
+      partialize: ({ evidences }) => ({
+        evidences: evidences.map(({ title, revealed, isRead }) => ({
+          title,
+          revealed,
+          isRead,
+        })),
+      }),
       // Keep only the player's progress from a saved game; document text always
       // comes from the current build so content updates show up.
       merge: (persisted, current) => {

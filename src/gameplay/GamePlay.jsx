@@ -26,6 +26,7 @@ import {
   SECOND_LETTER_ENGLISH_HINTED,
 } from '../constants/reports';
 import { BEIJING_NOTE } from '../constants/main';
+import { useHintAvailableTracking } from '../utils/useHintAvailableTracking';
 const Controls = () => {
   const { zoomIn, zoomOut, resetTransform } = useControls();
 
@@ -51,6 +52,7 @@ const GamePlay = () => {
   const { gameStage, setGameStage } = useGameStore();
   const playBGM = useAudioStore(state => state.playBGM);
   const persons = usePersonStore(state => state.persons);
+  useHintAvailableTracking(gameStage !== 'intro');
   const [disabled, setDisabled] = useState(gameStage === 'intro');
   const [isPaperExpanded, setIsPaperExpanded] = useState(false);
   const [showPaper, setShowPaper] = useState(false);
