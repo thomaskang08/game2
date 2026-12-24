@@ -315,7 +315,7 @@ function Notebook() {
                           {showHints &&
                             !person.guessedDate &&
                             canIdentify(id, persons, evidences) && (
-                              <Enso className="w-6 h-6" />
+                              <Enso className="w-6 h-6" explain={false} />
                             )}
                         </AnimatePresence>
                       </span>
