@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEvidenceStore } from '../store/useEvidenceStore';
+import { useTextZoom } from '../utils/useTextZoom';
 import { track } from '../analytics';
 import MarkdownRenderer from './MarkdownRenderer';
 import ink from '../assets/ink.png';
@@ -16,6 +17,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [expandedImage, setExpandedImage] = useState(null);
   const markAsRead = useEvidenceStore(state => state.markAsRead);
+  const textZoom = useTextZoom();
 
   const toggleItem = (index, title) => {
     if (!evidences.find(evidence => evidence.title === title)?.isRead) {
@@ -59,7 +61,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
           </motion.div>,
           document.body
         )}
-      <div className="evidence-list">
+      <div className="evidence-list" style={{ zoom: textZoom }}>
         {sortedEvidences.map((evidence, index) => {
           const isExpanded = expandedIndex === index;
           return (

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChartGantt, NotebookPen, XIcon, Trash2, Users } from 'lucide-react';
 import { useNotebookStore } from '../store/useNotebookStore';
-import usePersonStore, { getTitleFromId } from '../store/usePersonStore';
+import usePersonStore from '../store/usePersonStore';
 import useSidebarStore from '../store/useSidebarStore';
 import { useChartFocusStore } from '../store/useChartFocusStore';
 import { useEvidenceStore } from '../store/useEvidenceStore';
@@ -318,9 +318,6 @@ function Notebook() {
                               <Enso className="w-6 h-6" />
                             )}
                         </AnimatePresence>
-                      </span>{' '}
-                      <span className="text-xs text-gray-500">
-                        {person.titleEn || getTitleFromId(id).titleEn}
                       </span>
                     </button>
                     <input

@@ -326,6 +326,35 @@ export const PETER_ENGLISH_CORNER = {
   content: `![](./assets/englishCorner.png)`,
 };
 
+// Xu Haibo: joins the red-belt rule in the Feedback Letter to the English
+// Corner photo, without naming him.
+export const PETER_TO_PROF_L = {
+  keywords: ['redbelt', 'peter', 'professorl', 'professorli'],
+  date: '1999-01',
+  title: 'Note to Professor L',
+  revealed: false,
+  isRead: false,
+  content: `Professor L,
+
+I am sending an anonymous letter to the serving brothers and sisters about the Zhenjiu day. It needs no name on it: I took a photograph of the red belt at the English Corner, and the print will speak for itself.
+
+Peter`,
+};
+
+// Liu Jie: places Ruth after the fellowship pause and before the elders.
+export const RUTH_REFLECTION = {
+  keywords: ['ruth', 'shareyourreflection', 'englishgang'],
+  date: '2001-12',
+  title: 'Share Your Reflection III',
+  revealed: false,
+  isRead: false,
+  content: `Of everyone who was with us before the large meetings stopped, only the pastor remains. The rest are long gone. Of all who came after, Ruth has served the longest, longer even than our elders. And she is still a volunteer.
+
+Bao Laowai has been a member for one month, and he already leads a group. Professor L was an elder from the day he arrived. Is it about education? About English? Ruth never went to university, and her hands have done more for this church than any certificate on a wall.
+
+Faith is not measured in degrees. Lately, the English Gang seems to think otherwise.`,
+};
+
 export const PETER_LETER = {
   keywords: ['zhenjiuevent', 'zhenjiu'],
   date: '1999-01',
@@ -340,7 +369,7 @@ Several members were troubled by the discussion of qi, meridians, and other trad
 
 One practical suggestion is that members who have been part of the fellowship for less than two months should not be assigned responsibility for hosting or organizing large-scale events. The recent gathering resulted in a number of issues that may have been avoided with more experienced oversight.
 
-Beyond the specific challenges of this event, there also appears to be a broader pattern of introducing or tolerating non-biblical concepts within fellowship activities. For example, I also observed one member wearing a red belt during their own zodiac year, in reference to practices associated with zodiac signs.
+Beyond the specific challenges of this event, there also appears to be a broader pattern of introducing or tolerating non-biblical concepts within fellowship activities. For example, I also observed one member wearing a red belt during [Benmingnian](<本命年: a year with the same zodiac animal as one's birth year, so it comes every 12 years: at 12, 24, 36, 48 and so on. By tradition, people wear red that year, often a red belt, to ward off bad luck.>), in reference to practices associated with zodiac signs.
 
 I respectfully ask that the church exercise greater discernment in the activities it sponsors, so that our testimony remains firmly centered on Christ and His Word.
 `,
@@ -386,7 +415,7 @@ I also recall that during the opening session, interactions between Bao Laowai a
 
 What stands out is that when concerns involved members of your own group, there seemed to be a willingness to interpret intentions charitably. When it came to the Zhenjiu gathering, that same generosity appeared less evident.
 
-I hope you receive this in the spirit intended. I still remember the anniversary of your joining the church. We enjoyed many meaningful conversations in Yong An about faith and life. You had just bought a camera and generously shared it so we could take photos together. It was a thoughtful gesture. I hope you can find that joy again.  
+I hope you receive this in the spirit intended. I still remember your first anniversary of joining the church, at Yong An. You had just bought a camera, and you handed it to the waitress so all of us could be in the picture. I believe it is the only photo of us there before the new millennium. It was a thoughtful gesture. I hope you can find that joy again.  
 &nbsp;  
 Body Support Ministry
 `,
@@ -628,7 +657,7 @@ export const HANNAH_REFLECTION = {
   title: 'Grateful of Bridge of Grace',
   revealed: false,
   isRead: false,
-  content: `I have led a Bible study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. ~~It is so poetic and captures the essence of what we're trying to do.~~ We are bringing joy to this place.
+  content: `I have led the Unit 2 Bible Study for some time now, but the English corner gave me something I did not expect. A renewed sense of purpose. The name itself, Bridge of Grace, says everything. ~~It is so poetic and captures the essence of what we're trying to do.~~ We are bringing joy to this place.
 
 I cannot speak about the English corner without speaking about Bao Laowai. Through every English conversation practice, his consistency and patience left a quiet but lasting mark on the way I see and understand my faith. He is someone I have come to trust deeply.
 &nbsp;
@@ -660,7 +689,7 @@ export const DOCTOR_Z = {
   revealed: false,
   title: 'Accusation',
   isRead: false,
-  content: `There was something between Hannah and Bao Laowai, anyone paying attention could see it. He became a member right when she started participating in Bridge of Grace, for four years since he first attended he did not officially join the church as a member. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
+  content: `There was something between Hannah and Bao Laowai, anyone paying attention could see it. Four years he had been coming without ever officially joining the church. Then, the very month Hannah joined Bridge of Grace, he finally became a member. That alone said enough, never mind everything else. The elders knew. Even Luke. And yet all it amounted to was a letter from Luke to Peter?
 `,
 };
 
@@ -794,7 +823,7 @@ export const NEW_LEAD = {
   title: 'New Lead Notice',
   isRead: false,
   content: `
-I hope this letter finds you well. I recently came across some new information that may be relevant to the disappearance of your brother, Bryan Stenburg, also known as "Bao [Laowai](<laowai: a colloquial Chinese slang term for "foreigner" or "outsider">)".
+I hope this letter finds you well. I recently came across some new information that may be relevant to the disappearance of your brother, Bryan Stenburg, also known as "Bao [Laowai](<laowai: a colloquial Chinese slang term for "foreigner" or "outsider">)". I have sufficient reason to believe that the victim referred to in this new lead is your brother.
 
 You can find my previous letter by searching my name. As mentioned there, if you want to re-open the investigation, an additional 10,000 yuan is required to cover ongoing fieldwork and related expenses.
 
@@ -812,7 +841,10 @@ export const ANONYMOUS_LETTER_ENGLISH = {
 
 "Therefore confess your sins to each other and pray for each other so that you may be healed." — James 5:16
 
-The killer, joined in the Year of the Ox. The victim, joined in the Year of the Snake.
+The killer, joined in the Year of the Ox.
+
+The victim, joined in the Year of the Snake.
+
 You foreigners would not understand this. But now that I have said it, you will.
 
 This is called, [Ox-demons and snake-spirits](<A Chinese term used during the Cultural Revolution (1966–1976) to demonize perceived enemies.>)!`,
@@ -825,7 +857,7 @@ export const BEIJING_NOTE = {
   isRead: false,
   content: `#### 重要 · Important from Beijing
 
-The lead is credible and merits further investigation. Determine when each member joined the church. Note that some attended years before formally joining.
+The lead is credible and merits further investigation. Determine when each member joined the church. Note that some attended years before formally joining. For those unfamiliar with the Chinese zodiac, the years of each animal are listed on the left of the chart.
 
 The case materials are now available in English in the archive, in the panel on the right:
 - Search ![](icon:search) for records by who wrote or received them, or by the places and distinctive terms they contain.
@@ -842,7 +874,10 @@ export const ANONYMOUS_LETTER_ENGLISH_NO_NOTE = {
 
 "Therefore confess your sins to each other and pray for each other so that you may be healed." — James 5:16
 
-The killer, joined in the Year of the Ox. The victim, joined in the Year of the Snake.
+The killer, joined in the Year of the Ox.
+
+The victim, joined in the Year of the Snake.
+
 You foreigners would not understand this. But now that I have said it, you will.
 
 This is called, Ox-demons and snake-spirits!`,

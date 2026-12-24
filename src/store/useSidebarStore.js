@@ -12,11 +12,15 @@ const useSidebarStore = create(
       showDocumentCount: false,
       toggleDocumentCount: () =>
         set(state => ({ showDocumentCount: !state.showDocumentCount })),
-      // An option in the settings, off by default: circle the Join Date of
+      // An option in the settings, on by default: circle the Join Date of
       // each member the player has the evidence to identify
       // (constants/hints).
-      showHints: false,
+      showHints: true,
       toggleHints: () => set(state => ({ showHints: !state.showHints })),
+      // An option in the settings: the size of the text players read, in
+      // the archive, popups and Settings (utils/useTextZoom).
+      textSize: 'medium',
+      setTextSize: textSize => set({ textSize }),
     }),
     {
       name: 'sidebar-storage',

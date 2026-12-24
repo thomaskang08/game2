@@ -4,6 +4,8 @@ import CutscenePlayer from './cutscene/CutscenePlayer';
 import GameOrchestrator from './gameplay/GameOrchestrator';
 import PopupContainer from './components/PopupContainer';
 import SelectionMenu from './components/SelectionMenu';
+import EnsoInfo from './components/EnsoInfo';
+import { Tooltip } from 'react-tooltip';
 
 export default function App() {
   const stage = useSceneStore(s => s.stage);
@@ -16,6 +18,15 @@ export default function App() {
       </AnimatePresence>
       <PopupContainer />
       <SelectionMenu />
+      <EnsoInfo />
+      {/* The hover notes in documents and popups, written [words](<note>).
+          Kept out here, outside the zoom of the text size option, so it is
+          placed where the words are on screen. */}
+      <Tooltip
+        id="link-tooltip"
+        positionStrategy="fixed"
+        style={{ maxWidth: 'min(32rem, 90vw)', width: 'auto', zIndex: 80 }}
+      />
     </div>
   );
 }

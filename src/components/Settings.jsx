@@ -4,6 +4,7 @@ import { useEvidenceStore } from '../store/useEvidenceStore';
 import usePersonStore from '../store/usePersonStore';
 import useSidebarStore from '../store/useSidebarStore';
 import { useAudioStore } from '../store/useAudioStore';
+import { useTextZoom } from '../utils/useTextZoom';
 import { useCaseStore } from '../store/useCaseStore';
 import { useFinalScreenStore } from '../store/useFinalScreenStore';
 import { resetGame } from '../utils/resetGame';
@@ -77,6 +78,9 @@ function Settings() {
   );
   const showHints = useSidebarStore(state => state.showHints);
   const toggleHints = useSidebarStore(state => state.toggleHints);
+  const textSize = useSidebarStore(state => state.textSize);
+  const setTextSize = useSidebarStore(state => state.setTextSize);
+  const textZoom = useTextZoom();
   const resetCase = useCaseStore(state => state.resetStore);
   const finaleSeen = useCaseStore(state => state.finaleSeen);
   const skipToFinale = useCaseStore(state => state.skipToFinale);
@@ -97,12 +101,38 @@ function Settings() {
   };
 
   return (
-    <div className="p-4 relative">
+    <div className="p-4 relative" style={{ zoom: textZoom }}>
       <div className="mb-8">
         <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
           Music
         </h2>
         <AudioControls />
+      </div>
+      <div className="mb-8">
+        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+          Text Size
+        </h2>
+        <div className="flex items-baseline gap-5">
+          {[
+            ['small', 'text-xs'],
+            ['medium', 'text-sm'],
+            ['large', 'text-base'],
+          ].map(([size, sizeClass]) => (
+            <button
+              key={size}
+              type="button"
+              aria-pressed={textSize === size}
+              onClick={() => {
+                if (textSize === size) return;
+                track('setting_changed', { setting: 'text_size', size });
+                setTextSize(size);
+              }}
+              className={`${sizeClass} capitalize underline-offset-4 decoration-1 ${textSize === size ? 'underline text-black' : 'text-gray-500 hover:text-black'}`}
+            >
+              {size}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="mb-8">
         <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">

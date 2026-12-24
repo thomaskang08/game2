@@ -1,6 +1,5 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Tooltip } from 'react-tooltip';
 import { NotebookPen, SearchIcon, SettingsIcon } from 'lucide-react';
 import { isImageOnly } from './EvidenceList';
 
@@ -47,7 +46,6 @@ export default function MarkdownRenderer({
   const shouldAddPadding = !isImageOnly(content);
   return (
     <>
-      <Tooltip id="link-tooltip" style={{ maxWidth: '100%', width: 'auto' }} />
       {/* Words selected in here can be searched or added to the notes. */}
       <div data-doc-text className="contents">
         <ReactMarkdown
@@ -61,7 +59,7 @@ export default function MarkdownRenderer({
               const decodedHref = href ? decodeURIComponent(href) : '';
               return (
                 <span
-                  className="underline decoration-dashed decoration-gray-400 decoration-1 cursor-help"
+                  className="underline decoration-dashed decoration-gray-600 decoration-[1.5px] underline-offset-2 cursor-help"
                   data-tooltip-id="link-tooltip"
                   data-tooltip-content={decodedHref}
                   onClick={e => e.preventDefault()}
@@ -103,13 +101,13 @@ export default function MarkdownRenderer({
               <mark className="bg-amber-300 rounded-sm" {...props} />
             ),
             h1: props => (
-              <h1 className="text-lg font-bold mb-2 mt-3" {...props} />
+              <h1 className="text-[1.125em] font-bold mb-2 mt-3" {...props} />
             ),
             h2: props => (
-              <h2 className="text-base font-bold mb-2 mt-2" {...props} />
+              <h2 className="text-[1em] font-bold mb-2 mt-2" {...props} />
             ),
             h3: props => (
-              <h3 className="text-sm font-bold mb-1 mt-2" {...props} />
+              <h3 className="text-[0.875em] font-bold mb-1 mt-2" {...props} />
             ),
             // A red stamp, for the Note from Beijing.
             h4: props => (
