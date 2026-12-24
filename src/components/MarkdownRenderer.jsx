@@ -2,7 +2,6 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { NotebookPen, SearchIcon, SettingsIcon } from 'lucide-react';
 import { isImageOnly } from './EvidenceList';
-
 // Icons a document can draw in its text, as ![](icon:name).
 const INLINE_ICONS = {
   'icon:notebook': { Icon: NotebookPen, label: 'Notebook' },

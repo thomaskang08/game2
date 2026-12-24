@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEvidenceStore } from '../store/useEvidenceStore';
-import { useTextZoom } from '../utils/useTextZoom';
 import { track } from '../analytics';
 import MarkdownRenderer from './MarkdownRenderer';
+import { useTextScale } from '../utils/useTextScale';
 import ink from '../assets/ink.png';
 
 export const isImageOnly = content => {
@@ -17,7 +17,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [expandedImage, setExpandedImage] = useState(null);
   const markAsRead = useEvidenceStore(state => state.markAsRead);
-  const textZoom = useTextZoom();
+  const textScale = useTextScale();
 
   const toggleItem = (index, title) => {
     if (!evidences.find(evidence => evidence.title === title)?.isRead) {
@@ -61,7 +61,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
           </motion.div>,
           document.body
         )}
-      <div className="evidence-list" style={{ zoom: textZoom }}>
+      <div className="evidence-list" style={{ fontSize: textScale }}>
         {sortedEvidences.map((evidence, index) => {
           const isExpanded = expandedIndex === index;
           return (
@@ -70,7 +70,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
               className="evidence-item mb-4 border-hand-drawn"
             >
               <div
-                className="flex items-center justify-between font-bold px-1 text-sm cursor-pointer"
+                className="flex items-center justify-between font-bold px-1 text-[0.875em] cursor-pointer"
                 onClick={() => toggleItem(index, evidence.title)}
               >
                 <div className="flex items-center gap-2">
@@ -79,7 +79,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
                   )}
                   <span>{evidence.title}</span>
                 </div>
-                <span className="text-xl">{isExpanded ? '−' : '+'}</span>
+                <span className="text-[1.25em]">{isExpanded ? '−' : '+'}</span>
               </div>
               <AnimatePresence>
                 {isExpanded && (

@@ -3,11 +3,9 @@ import { usePopupStore } from '../store/usePopupStore';
 import DateFoundContent from './DateFoundContent';
 import VerdictContent from './VerdictContent';
 import MarkdownRenderer from './MarkdownRenderer';
-import { useTextZoom } from '../utils/useTextZoom';
 
 export default function PopupContainer() {
   const { isOpen, type, data, closePopup } = usePopupStore();
-  const textZoom = useTextZoom();
 
   if (!isOpen) return null;
 
@@ -46,7 +44,7 @@ export default function PopupContainer() {
           </p>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-          <div style={{ zoom: textZoom }}>{renderContent()}</div>
+          {renderContent()}
         </div>
       </div>
     </>

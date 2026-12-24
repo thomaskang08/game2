@@ -28,7 +28,7 @@ export default function VerdictContent({ person }) {
 
   return (
     <div className="p-6 flex flex-col gap-4 font-newspaper text-black">
-      <p className="text-lg">Did {person.nameEn} kill Bryan Stenburg?</p>
+      <p className="text-[1.125em]">Did {person.nameEn} kill Bryan Stenburg?</p>
       <div className="flex gap-3">
         {['yes', 'no'].map(each => (
           <button

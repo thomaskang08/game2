@@ -4,10 +4,10 @@ import { useEvidenceStore } from '../store/useEvidenceStore';
 import usePersonStore from '../store/usePersonStore';
 import useSidebarStore from '../store/useSidebarStore';
 import { useAudioStore } from '../store/useAudioStore';
-import { useTextZoom } from '../utils/useTextZoom';
 import { useCaseStore } from '../store/useCaseStore';
 import { useFinalScreenStore } from '../store/useFinalScreenStore';
 import { resetGame } from '../utils/resetGame';
+import { useTextScale } from '../utils/useTextScale';
 import { track } from '../analytics';
 import { Volume, VolumeX } from 'lucide-react';
 import discordLogo from '../assets/Discord-Logo-Blurple.svg';
@@ -32,7 +32,7 @@ function AudioControls() {
 
   return (
     <div className="overflow-x-auto">
-      <table className="table-auto w-full text-sm">
+      <table className="table-auto w-full text-[0.875em]">
         <tbody>
           <tr className="align-middle">
             <td className="w-2 whitespace-nowrap">
@@ -80,7 +80,7 @@ function Settings() {
   const toggleHints = useSidebarStore(state => state.toggleHints);
   const textSize = useSidebarStore(state => state.textSize);
   const setTextSize = useSidebarStore(state => state.setTextSize);
-  const textZoom = useTextZoom();
+  const textScale = useTextScale();
   const resetCase = useCaseStore(state => state.resetStore);
   const finaleSeen = useCaseStore(state => state.finaleSeen);
   const skipToFinale = useCaseStore(state => state.skipToFinale);
@@ -101,22 +101,22 @@ function Settings() {
   };
 
   return (
-    <div className="p-4 relative" style={{ zoom: textZoom }}>
+    <div className="p-4 relative" style={{ fontSize: textScale }}>
       <div className="mb-8">
-        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+        <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
           Music
         </h2>
         <AudioControls />
       </div>
       <div className="mb-8">
-        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+        <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
           Text Size
         </h2>
         <div className="flex items-baseline gap-5">
           {[
-            ['small', 'text-xs'],
-            ['medium', 'text-sm'],
-            ['large', 'text-base'],
+            ['small', 'text-[0.75em]'],
+            ['medium', 'text-[0.875em]'],
+            ['large', 'text-[1em]'],
           ].map(([size, sizeClass]) => (
             <button
               key={size}
@@ -135,10 +135,10 @@ function Settings() {
         </div>
       </div>
       <div className="mb-8">
-        <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+        <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
           Gameplay
         </h2>
-        <label className="flex items-center gap-3 text-sm cursor-pointer">
+        <label className="flex items-center gap-3 text-[0.875em] cursor-pointer">
           <input
             type="checkbox"
             checked={showDocumentCount}
@@ -160,10 +160,10 @@ function Settings() {
             />
           </span>
         </label>
-        <p className="font-newspaper text-gray-800 mt-2 text-xs">
+        <p className="font-newspaper text-gray-800 mt-2 text-[0.75em]">
           Shows how many documents you have found, out of how many there are.
         </p>
-        <label className="flex items-center gap-3 text-sm cursor-pointer mt-4">
+        <label className="flex items-center gap-3 text-[0.875em] cursor-pointer mt-4">
           <input
             type="checkbox"
             checked={showHints}
@@ -175,15 +175,15 @@ function Settings() {
           />
           Mark members you can solve
         </label>
-        <p className="font-newspaper text-gray-800 mt-2 text-xs">
+        <p className="font-newspaper text-gray-800 mt-2 text-[0.75em]">
           A brush circle appears beside a member&apos;s join date once you have
           everything needed to work it out.
         </p>
       </div>
-      <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+      <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
         Community
       </h2>
-      <p className="font-newspaper text-gray-800 mb-2 text-xs">
+      <p className="font-newspaper text-gray-800 mb-2 text-[0.75em]">
         Join Discord to share your thoughts, discuss your findings, and provide
         feedback.
       </p>
@@ -192,40 +192,40 @@ function Settings() {
           href="https://discord.gg/mQTVCgmABg"
           target="_blank"
           rel="noreferrer"
-          className="w-fit px-4 py-2 text-sm font-semibold rounded transition-colors border-hand-drawn"
+          className="w-fit px-4 py-2 text-[0.875em] font-semibold rounded transition-colors border-hand-drawn"
         >
           <img src={discordLogo} alt="Discord logo" className="h-4" />
         </a>
       </div>
       {finaleSeen && (
         <div className="mb-8">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+          <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
             Case Closed
           </h2>
-          <p className="font-newspaper text-gray-800 mb-2 text-xs">
+          <p className="font-newspaper text-gray-800 mb-2 text-[0.75em]">
             Show the ending scene again, where you can read the full timeline or
             start the case over.
           </p>
           <button
             type="button"
             onClick={() => useFinalScreenStore.getState().setOpen(true)}
-            className="text-sm w-fit px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+            className="text-[0.875em] w-fit px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
           >
             Ending Scene
           </button>
         </div>
       )}
-      <h2 className="text-lg font-medium text-red-500 mb-4 border-b border-red-500">
+      <h2 className="text-[1.125em] font-medium text-red-500 mb-4 border-b border-red-500">
         Reset
       </h2>
-      <p className="font-newspaper text-gray-800 mb-2 text-xs">
+      <p className="font-newspaper text-gray-800 mb-2 text-[0.75em]">
         Resetting the game will clear all your progress and start you from the
         beginning.
       </p>
       <div>
         <button
           onClick={handleResetGame}
-          className="text-sm w-fit px-4 py-2 bg-red-100 hover:bg-red-200 text-red-800 rounded border-hand-drawn transition-colors font-medium"
+          className="text-[0.875em] w-fit px-4 py-2 bg-red-100 hover:bg-red-200 text-red-800 rounded border-hand-drawn transition-colors font-medium"
         >
           Reset All Game Progress
         </button>
@@ -234,13 +234,13 @@ function Settings() {
       {/* Development only: never shown in the built game. */}
       {import.meta.env.DEV && (
         <div className="mt-8">
-          <h2 className="text-lg font-medium text-gray-800 mb-4 border-b border-black">
+          <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
             Developer
           </h2>
           <div className="flex flex-col gap-2 items-start">
             <button
               onClick={revealAllDates}
-              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+              className="text-[0.875em] px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
             >
               Verify all join dates
             </button>
@@ -250,7 +250,7 @@ function Settings() {
                 hideEvidence(ENDING_TITLES);
                 resetCase();
               }}
-              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+              className="text-[0.875em] px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
             >
               Restart the ending (four suspects, no reports)
             </button>
@@ -260,7 +260,7 @@ function Settings() {
                 hideEvidence(TRAY_TITLES);
                 skipToTray(VERDICTS);
               }}
-              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+              className="text-[0.875em] px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
             >
               Start the tray part (second letter slides in)
             </button>
@@ -269,7 +269,7 @@ function Settings() {
                 revealAllDates();
                 skipToFinale();
               }}
-              className="text-sm px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
+              className="text-[0.875em] px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
             >
               Play the closing sequence
             </button>
@@ -280,23 +280,23 @@ function Settings() {
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4">
           <div className="w-full max-w-lg rounded border border-black bg-amber-100 p-6 shadow-2xl">
-            <h3 className="text-lg font-bold text-gray-900 mb-3">
+            <h3 className="text-[1.125em] font-bold text-gray-900 mb-3">
               Confirm Reset
             </h3>
-            <p className="text-sm text-gray-800 mb-6">
+            <p className="text-[0.875em] text-gray-800 mb-6">
               Resetting the game will clear all your progress and start you from
               the beginning. Are you sure you want to proceed?
             </p>
             <div className="flex flex-wrap gap-3 justify-end">
               <button
                 onClick={cancelResetGame}
-                className="px-4 py-2 rounded border-hand-drawn text-sm font-medium hover:bg-black/5 transition-colors"
+                className="px-4 py-2 rounded border-hand-drawn text-[0.875em] font-medium hover:bg-black/5 transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmResetGame}
-                className="px-4 py-2 border-hand-drawn bg-red-500 text-sm font-medium hover:bg-red-600 transition-colors"
+                className="px-4 py-2 border-hand-drawn bg-red-500 text-[0.875em] font-medium hover:bg-red-600 transition-colors"
               >
                 Confirm Reset
               </button>

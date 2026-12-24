@@ -17,8 +17,8 @@ const useSidebarStore = create(
       // (constants/hints).
       showHints: true,
       toggleHints: () => set(state => ({ showHints: !state.showHints })),
-      // An option in the settings: the size of the text players read, in
-      // the archive, popups and Settings (utils/useTextZoom).
+      // An option in the settings: the size of the text in the archive and
+      // in Settings (utils/useTextScale).
       textSize: 'medium',
       setTextSize: textSize => set({ textSize }),
     }),
