@@ -1,7 +1,7 @@
-import brownPaper from '../../assets/brown-paper-text-space.jpg';
-import crossInk from '../../assets/plus-symbol-brush-stroke-typography-vector.png';
-import tape from '../../assets/tape.png';
-import missingPoster from '../../assets/missing_poster.png';
+import brownPaper from '../../assets/images/brown-paper-text-space.jpg';
+import crossInk from '../../assets/images/plus-symbol-brush-stroke-typography-vector.png';
+import tape from '../../assets/images/tape.png';
+import missingPoster from '../../assets/images/missing_poster.png';
 import Book from '../../components/Book';
 import BookPage from '../../components/BookPage';
 import { motion, AnimatePresence } from 'framer-motion';

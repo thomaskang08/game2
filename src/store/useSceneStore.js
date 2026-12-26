@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 
 export const useSceneStore = create(
   persist(
@@ -19,6 +20,7 @@ export const useSceneStore = create(
     }),
     {
       name: 'scene-storage',
+      storage: safeStorage,
     }
   )
 );

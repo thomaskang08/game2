@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Tooltip } from 'react-tooltip';
-import paperTexture from '../assets/white-sheet-folded-paper-texture.jpg';
+import paperTexture from '../assets/images/white-sheet-folded-paper-texture.jpg';
 import {
   ANONYMOUS_LETTER,
   ANONYMOUS_LETTER_ENGLISH_NO_NOTE,

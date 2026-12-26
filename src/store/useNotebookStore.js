@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 import { tally, track } from '../analytics';
 
 // The player's own notes. An entry with a year sits on the timeline in order;
@@ -93,6 +94,7 @@ export const useNotebookStore = create(
     }),
     {
       name: 'notebook-storage',
+      storage: safeStorage,
     }
   )
 );

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 
 // The ending's last screen, opened again from Settings once the game is
 // finished: the timeline, return and start over. Saved, so a reload stays on
@@ -10,6 +11,6 @@ export const useFinalScreenStore = create(
       isOpen: false,
       setOpen: isOpen => set({ isOpen }),
     }),
-    { name: 'final-screen-storage' }
+    { name: 'final-screen-storage', storage: safeStorage }
   )
 );

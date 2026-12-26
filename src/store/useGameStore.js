@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 
 export const useGameStore = create(
   persist(
@@ -13,6 +14,7 @@ export const useGameStore = create(
     }),
     {
       name: 'game-storage',
+      storage: safeStorage,
     }
   )
 );

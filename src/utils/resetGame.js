@@ -6,6 +6,7 @@ import { useSceneStore } from '../store/useSceneStore';
 import { useNotebookStore } from '../store/useNotebookStore';
 import { useCaseStore } from '../store/useCaseStore';
 import { useFinalScreenStore } from '../store/useFinalScreenStore';
+import safeLocalStorage from '../store/safeStorage';
 import { HINT_AVAILABLE_KEY } from './useHintAvailableTracking';
 
 // Clears all progress and starts the game again from the intro. Used by
@@ -21,6 +22,6 @@ export function resetGame() {
   useNotebookStore.getState().resetStore();
   useCaseStore.getState().resetStore();
   useFinalScreenStore.getState().setOpen(false);
-  localStorage.removeItem(HINT_AVAILABLE_KEY);
+  safeLocalStorage.removeItem(HINT_AVAILABLE_KEY);
   window.location.reload();
 }

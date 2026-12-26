@@ -2,6 +2,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { NotebookPen, SearchIcon, SettingsIcon } from 'lucide-react';
 import { isImageOnly } from './EvidenceList';
+import { imageUrl } from '../utils/imageUrl';
 // Icons a document can draw in its text, as ![](icon:name).
 const INLINE_ICONS = {
   'icon:notebook': { Icon: NotebookPen, label: 'Notebook' },
@@ -85,8 +86,9 @@ export default function MarkdownRenderer({
               ) : (
                 <img
                   {...props}
+                  src={imageUrl(props.src)}
                   className={`w-full max-w-full object-contain cursor-pointer hover:opacity-80 transition-opacity ${shouldAddPadding ? 'py-2' : ''}`}
-                  onClick={e => onImageClick?.(props.src, e)}
+                  onClick={e => onImageClick?.(imageUrl(props.src), e)}
                 />
               ),
             // ~~words~~ marks a passage: underlined and italic.

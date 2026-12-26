@@ -5,7 +5,7 @@ import {
   useMotionValue,
   useTransform,
 } from 'framer-motion';
-import enso from '../assets/enso.png';
+import enso from '../assets/images/enso.png';
 import { track } from '../analytics';
 import { useEnsoInfoStore } from '../store/useEnsoInfoStore';
 

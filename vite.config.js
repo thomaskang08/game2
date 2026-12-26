@@ -16,11 +16,29 @@ const LARGEST = [
   [/^enso-/, 400],
   // The paper behind the opening letter.
   [/^white-sheet-folded-paper-texture/, 1800],
-  // Document images (from public/, so without a hash), opened large.
-  [/^[^-]+\.(png|jpe?g)$/i, 1600],
+  // Document images, opened large: see documentImage below.
+  [name => documentImage(name), 1600],
   // Everything else bundled from src: member photos, zodiac signs, textures.
   [/./, 1000],
 ]
+
+// The images documents and the timeline name in their text, as
+// ./assets/<file>, read from the constants at build time. A built image is one
+// of them if its name is that file's name with Vite's hash added.
+const documentStems = new Set()
+const documentImage = name =>
+  [...documentStems].some(stem =>
+    new RegExp(`^${stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}-[\\w-]{8}\\.(png|jpe?g)$`, 'i').test(name),
+  )
+
+async function readDocumentImages() {
+  for (const file of ['main.js', 'reports.js', 'timeline.js']) {
+    const text = await readFile(join('src', 'constants', file), 'utf8')
+    for (const [, stem] of text.matchAll(/\.\/assets\/([\w.-]+?)\.(?:png|jpe?g)/gi)) {
+      documentStems.add(stem)
+    }
+  }
+}
 
 function shrinkImages() {
   let outDir
@@ -31,6 +49,7 @@ function shrinkImages() {
       outDir = config.build.outDir
     },
     async closeBundle() {
+      await readDocumentImages()
       const folder = join(outDir, 'assets')
       const renamed = []
       let before = 0
@@ -39,7 +58,9 @@ function shrinkImages() {
         if (!/\.(png|jpe?g)$/i.test(name)) continue
         const path = join(folder, name)
         const original = await readFile(path)
-        const largest = LARGEST.find(([pattern]) => pattern.test(name))[1]
+        const largest = LARGEST.find(([rule]) =>
+          typeof rule === 'function' ? rule(name) : rule.test(name),
+        )[1]
         const webp = await sharp(original)
           .resize({
             width: largest,

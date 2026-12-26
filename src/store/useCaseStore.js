@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 import { track } from '../analytics';
 
 // Progress through the ending: whether the chart has been marked (red borders
@@ -129,6 +130,7 @@ export const useCaseStore = create(
     }),
     {
       name: 'case-storage',
+      storage: safeStorage,
       partialize: ({
         chartMarked,
         verdicts,

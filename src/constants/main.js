@@ -148,7 +148,7 @@ export const WU_GE_IMAGE = {
   isRead: false,
   content: `
   Today, on [Labor Day](<Labor Day in China, known as Láodòng Jié (劳动节) or May Day, is celebrated annually on May 1st>), we welcome a hard laborer, Wu Ge, also fondly known as the "lamb seller", to join the fellowship.
-  ![lambseller](./assets/lambseller.png)`,
+  ![lambseller](./assets/lambseller-labor-day.png)`,
 };
 
 export const WELCOME_LETTER_PROF_LI = {
@@ -483,7 +483,7 @@ One such congregation featured here is Beijing Eternal Joy House Church (北京�
 Attached are photos of two new members who joined during the recent Christmas fellowship event.
 
 ![bikerepair](./assets/bikerepair.png)
-![xiaogao](./assets/xiaogao.png)
+![xiaogao](./assets/xiaogao-newsletter.png)
 ----
 
 Your donations will help provide:

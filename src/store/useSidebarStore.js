@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 
 const useSidebarStore = create(
   persist(
@@ -24,6 +25,7 @@ const useSidebarStore = create(
     }),
     {
       name: 'sidebar-storage',
+      storage: safeStorage,
     }
   )
 );

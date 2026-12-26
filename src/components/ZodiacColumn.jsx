@@ -1,18 +1,18 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useCaseStore } from '../store/useCaseStore';
-import zodiac0 from '../assets/zodiacs/0.png';
-import zodiac1 from '../assets/zodiacs/1.png';
-import zodiac2 from '../assets/zodiacs/2.png';
-import zodiac3 from '../assets/zodiacs/3.png';
-import zodiac4 from '../assets/zodiacs/4.png';
-import zodiac5 from '../assets/zodiacs/5.png';
-import zodiac6 from '../assets/zodiacs/6.png';
-import zodiac7 from '../assets/zodiacs/7.png';
-import zodiac8 from '../assets/zodiacs/8.png';
-import zodiac9 from '../assets/zodiacs/9.png';
-import zodiac10 from '../assets/zodiacs/10.png';
-import zodiac11 from '../assets/zodiacs/11.png';
+import zodiac0 from '../assets/images/zodiac-0.png';
+import zodiac1 from '../assets/images/zodiac-1.png';
+import zodiac2 from '../assets/images/zodiac-2.png';
+import zodiac3 from '../assets/images/zodiac-3.png';
+import zodiac4 from '../assets/images/zodiac-4.png';
+import zodiac5 from '../assets/images/zodiac-5.png';
+import zodiac6 from '../assets/images/zodiac-6.png';
+import zodiac7 from '../assets/images/zodiac-7.png';
+import zodiac8 from '../assets/images/zodiac-8.png';
+import zodiac9 from '../assets/images/zodiac-9.png';
+import zodiac10 from '../assets/images/zodiac-10.png';
+import zodiac11 from '../assets/images/zodiac-11.png';
 
 const zodiacImages = [
   zodiac0,

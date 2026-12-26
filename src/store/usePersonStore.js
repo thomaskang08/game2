@@ -1,25 +1,26 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import pastorImage from '../assets/people/pastor.png';
-import peter from '../assets/people/peter.png';
-import liujie from '../assets/people/liujie.png';
-import bryanImage from '../assets/people/bryan.png';
-import professor from '../assets/people/professorLi.png';
-import zhangling from '../assets/people/zhangling.png';
-import doctorz from '../assets/doctorz.png';
-import renbing from '../assets/people/renbing.png';
-import song from '../assets/people/song.png';
-import wangshuya from '../assets/people/wangshuya.png';
-import zheyu from '../assets/people/zheyu.png';
-import eus from '../assets/people/eus.png';
-import qiao from '../assets/people/qiao.png';
-import lambseller from '../assets/people/lambseller.png';
-import xiaogao from '../assets/people/xiaogao.png';
-import xu from '../assets/people/xu.png';
-import boss from '../assets/people/yonganboss.png';
-import sunlihua from '../assets/people/sunlihua.png';
-import chenxin from '../assets/people/chenxin.png';
-import can from '../assets/people/woman2.png';
+import { safeStorage } from './safeStorage';
+import pastorImage from '../assets/images/pastor.png';
+import peter from '../assets/images/peter.png';
+import liujie from '../assets/images/liujie.png';
+import bryanImage from '../assets/images/bryan.png';
+import professor from '../assets/images/professorLi.png';
+import zhangling from '../assets/images/zhangling.png';
+import doctorz from '../assets/images/doctorz.png';
+import renbing from '../assets/images/renbing.png';
+import song from '../assets/images/song.png';
+import wangshuya from '../assets/images/wangshuya.png';
+import zheyu from '../assets/images/zheyu.png';
+import eus from '../assets/images/eus.png';
+import qiao from '../assets/images/qiao.png';
+import lambseller from '../assets/images/lambseller.png';
+import xiaogao from '../assets/images/xiaogao.png';
+import xu from '../assets/images/xu.png';
+import boss from '../assets/images/yonganboss.png';
+import sunlihua from '../assets/images/sunlihua.png';
+import chenxin from '../assets/images/chenxin.png';
+import can from '../assets/images/woman2.png';
 // Role mapping based on ID prefix
 const ROLE_MAP = {
   pastor: { title: '牧师', titleEn: 'Pastor' },
@@ -86,7 +87,7 @@ const INITIAL_PERSONS = {
     nameEn: 'Zhao Dehong',
     details: '主日学事工',
     detailsEn: 'Sunday School',
-    photo:  doctorz,
+    photo: doctorz,
     joinYear: 1998,
     joinMonth: 9,
   },
@@ -267,6 +268,7 @@ const usePersonStore = create(
     }),
     {
       name: 'person-store',
+      storage: safeStorage,
       // Keep only the player's progress from a saved game; names, photos and
       // dates always come from the current build so content updates show up.
       merge: (persisted, current) => ({

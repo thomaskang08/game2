@@ -7,7 +7,7 @@ import { usePopupStore } from '../store/usePopupStore';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import { useAudioStore } from '../store/useAudioStore';
 import useSidebarStore from '../store/useSidebarStore';
-import discordLogo from '../assets/Discord-Logo-Blurple.svg';
+import discordLogo from '../assets/images/Discord-Logo-Blurple.svg';
 import { FOUR } from '../constants/reports';
 import FullTimeline from '../components/FullTimeline';
 import { useFinalScreenStore } from '../store/useFinalScreenStore';

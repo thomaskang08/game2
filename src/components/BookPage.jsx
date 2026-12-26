@@ -1,4 +1,4 @@
-import notepaperBg from '../assets/yellow-notepaper.jpg';
+import notepaperBg from '../assets/images/yellow-notepaper.jpg';
 import { useBookContext } from './BookContext';
 
 /**

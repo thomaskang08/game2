@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 import { parseQuery, unlocksEvidence, mentionsQuery } from '../utils/search';
 import { useCaseStore } from './useCaseStore';
 import {
@@ -203,6 +204,7 @@ export const useEvidenceStore = create(
     }),
     {
       name: 'evidence-storage',
+      storage: safeStorage,
       // Save only what merge reads back: which documents are found and read.
       // The text always comes from the build.
       partialize: ({ evidences }) => ({

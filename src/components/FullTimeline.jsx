@@ -2,19 +2,20 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import usePersonStore from '../store/usePersonStore';
 import { FULL_TIMELINE } from '../constants/timeline';
-import discordLogo from '../assets/Discord-Logo-Blurple.svg';
-import zodiac0 from '../assets/zodiacs/0.png';
-import zodiac1 from '../assets/zodiacs/1.png';
-import zodiac2 from '../assets/zodiacs/2.png';
-import zodiac3 from '../assets/zodiacs/3.png';
-import zodiac4 from '../assets/zodiacs/4.png';
-import zodiac5 from '../assets/zodiacs/5.png';
-import zodiac6 from '../assets/zodiacs/6.png';
-import zodiac7 from '../assets/zodiacs/7.png';
-import zodiac8 from '../assets/zodiacs/8.png';
-import zodiac9 from '../assets/zodiacs/9.png';
-import zodiac10 from '../assets/zodiacs/10.png';
-import zodiac11 from '../assets/zodiacs/11.png';
+import { imageUrl } from '../utils/imageUrl';
+import discordLogo from '../assets/images/Discord-Logo-Blurple.svg';
+import zodiac0 from '../assets/images/zodiac-0.png';
+import zodiac1 from '../assets/images/zodiac-1.png';
+import zodiac2 from '../assets/images/zodiac-2.png';
+import zodiac3 from '../assets/images/zodiac-3.png';
+import zodiac4 from '../assets/images/zodiac-4.png';
+import zodiac5 from '../assets/images/zodiac-5.png';
+import zodiac6 from '../assets/images/zodiac-6.png';
+import zodiac7 from '../assets/images/zodiac-7.png';
+import zodiac8 from '../assets/images/zodiac-8.png';
+import zodiac9 from '../assets/images/zodiac-9.png';
+import zodiac10 from '../assets/images/zodiac-10.png';
+import zodiac11 from '../assets/images/zodiac-11.png';
 
 // The whole case, year by year, on the paper of the chart: shown after the
 // ending. Each year carries its animal from the chart's zodiac column, and
@@ -142,7 +143,7 @@ function FullTimeline({ onBack, onDone }) {
                           {entry.images.map(src => (
                             <img
                               key={src}
-                              src={src}
+                              src={imageUrl(src)}
                               alt=""
                               loading="lazy"
                               className="max-h-64 max-w-full w-auto object-contain mix-blend-multiply"

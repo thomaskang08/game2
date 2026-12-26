@@ -10,7 +10,7 @@ import { resetGame } from '../utils/resetGame';
 import { useTextScale } from '../utils/useTextScale';
 import { track } from '../analytics';
 import { Volume, VolumeX } from 'lucide-react';
-import discordLogo from '../assets/Discord-Logo-Blurple.svg';
+import discordLogo from '../assets/images/Discord-Logo-Blurple.svg';
 import {
   ACCUSE_NOTE_TITLE,
   CROSS_TITLES,

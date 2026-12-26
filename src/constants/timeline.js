@@ -71,7 +71,7 @@ export const FULL_TIMELINE = [
     when: 'May',
     text: 'The fellowship welcomes Wu Kang (Wu Ge) as a "hard laborer". He came for God\'s help with his health, and he stays to sweep the floors.',
     joined: [],
-    images: ['./assets/lambseller.png'],
+    images: ['./assets/lambseller-labor-day.png'],
   },
   {
     year: 1996,
@@ -232,7 +232,7 @@ export const FULL_TIMELINE = [
     when: 'Jan',
     text: 'A missionary newsletter abroad prints their photos. The church that began with teachers now has room for workers, and donors like that.',
     joined: [],
-    images: ['./assets/bikerepair.png', './assets/xiaogao.png'],
+    images: ['./assets/bikerepair.png', './assets/xiaogao-newsletter.png'],
   },
   {
     year: 2000,

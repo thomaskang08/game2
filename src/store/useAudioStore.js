@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { safeStorage } from './safeStorage';
 import { Howl } from 'howler';
 
 // Streamed through an audio element (html5) rather than decoded whole: the
@@ -65,6 +66,7 @@ export const useAudioStore = create(
     },
     {
       name: 'audio-storage',
+      storage: safeStorage,
       partialize: ({ musicVolume, musicOff }) => ({ musicVolume, musicOff }),
     }
   )

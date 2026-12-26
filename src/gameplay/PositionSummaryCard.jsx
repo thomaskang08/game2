@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getTitleFromId } from '../store/usePersonStore';
 import usePersonStore from '../store/usePersonStore';
 import { usePopupStore } from '../store/usePopupStore';
-import inkIcon from '../assets/plus-symbol-brush-stroke-typography-vector.png';
+import inkIcon from '../assets/images/plus-symbol-brush-stroke-typography-vector.png';
 import { useGameStore } from '../store/useGameStore';
 import { useCaseStore } from '../store/useCaseStore';
 import { useEvidenceStore } from '../store/useEvidenceStore';
@@ -22,7 +22,7 @@ import { useShowHintCircle } from '../utils/useCanIdentify';
 import Enso from '../components/Enso';
 
 const PASTOR_ID = 'pastor-001';
-import oxImage from '../assets/zodiacs/1.png';
+import oxImage from '../assets/images/zodiac-1.png';
 
 const PositionSummaryCard = ({ person, id }) => {
   const {

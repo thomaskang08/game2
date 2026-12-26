@@ -5,7 +5,7 @@ import { useEvidenceStore } from '../store/useEvidenceStore';
 import { track } from '../analytics';
 import MarkdownRenderer from './MarkdownRenderer';
 import { useTextScale } from '../utils/useTextScale';
-import ink from '../assets/ink.png';
+import ink from '../assets/images/ink.png';
 
 export const isImageOnly = content => {
   const trimmed = content.trim();

@@ -4,6 +4,7 @@ import { HINT_NEEDS, canIdentify } from '../constants/hints';
 import usePersonStore from '../store/usePersonStore';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import useSidebarStore from '../store/useSidebarStore';
+import safeLocalStorage from '../store/safeStorage';
 
 // Members already reported, kept so a reload does not report them again.
 // Cleared by resetGame.
@@ -11,7 +12,9 @@ export const HINT_AVAILABLE_KEY = 'hint-available-sent';
 
 const readSent = () => {
   try {
-    return new Set(JSON.parse(localStorage.getItem(HINT_AVAILABLE_KEY)) ?? []);
+    return new Set(
+      JSON.parse(safeLocalStorage.getItem(HINT_AVAILABLE_KEY)) ?? []
+    );
   } catch {
     return new Set();
   }
@@ -40,7 +43,7 @@ export function useHintAvailableTracking(active) {
         });
       }
       if (changed) {
-        localStorage.setItem(HINT_AVAILABLE_KEY, JSON.stringify([...sent]));
+        safeLocalStorage.setItem(HINT_AVAILABLE_KEY, JSON.stringify([...sent]));
       }
     };
     check();
