@@ -16,6 +16,10 @@ import zodiac8 from '../assets/images/zodiac-8.png';
 import zodiac9 from '../assets/images/zodiac-9.png';
 import zodiac10 from '../assets/images/zodiac-10.png';
 import zodiac11 from '../assets/images/zodiac-11.png';
+import { translate, useT } from '../i18n/strings';
+import { useLocaleStore } from '../store/useLocaleStore';
+import { personName } from '../i18n/names';
+import TIMELINE_ZH_TW from '../i18n/timeline.zh-TW';
 
 // The whole case, year by year, on the paper of the chart: shown after the
 // ending. Each year carries its animal from the chart's zodiac column, and
@@ -39,12 +43,35 @@ const ZODIAC = [
 ];
 const zodiacOf = year => ZODIAC[(((year - 1984) % 12) + 12) % 12];
 
-const YEARS = FULL_TIMELINE.reduce((years, entry) => {
-  const last = years[years.length - 1];
-  if (last?.year === entry.year) last.entries.push(entry);
-  else years.push({ year: entry.year, entries: [entry] });
-  return years;
-}, []);
+const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+
+// The timeline in Chinese: each entry's text from i18n/timeline.zh-TW, where
+// its year and month still match (else the English), and its month written
+// 9 月, or 4 月 5 日.
+const inChinese = (entry, index) => {
+  const translated = TIMELINE_ZH_TW[index];
+  const matches =
+    translated?.year === entry.year && translated?.when === entry.when;
+  const [month, day] = entry.when.split(' ');
+  const number = MONTHS.indexOf(month) + 1;
+  const when = !number
+    ? translate('zh-TW', 'timeline.unknown')
+    : `${number} 月${day ? ` ${day} 日` : ''}`;
+  return { ...entry, when, text: matches ? translated.text : entry.text };
+};
+
+const byYear = entries =>
+  entries.reduce((years, entry) => {
+    const last = years[years.length - 1];
+    if (last?.year === entry.year) last.entries.push(entry);
+    else years.push({ year: entry.year, entries: [entry] });
+    return years;
+  }, []);
+
+const YEARS = {
+  en: byYear(FULL_TIMELINE),
+  'zh-TW': byYear(FULL_TIMELINE.map(inChinese)),
+};
 
 const appear = {
   initial: { opacity: 0, y: 24 },
@@ -57,6 +84,21 @@ const linkClass =
   'text-black text-base underline underline-offset-4 decoration-1 px-1 hover:bg-amber-300 transition-colors';
 
 function Joiner({ person }) {
+  const locale = useLocaleStore(state => state.locale);
+  if (locale === 'zh-TW') {
+    return (
+      <figure className="w-24 shrink-0 text-center">
+        <img
+          src={person.photo}
+          alt={personName(person, locale)}
+          className="w-24 aspect-[4/5] object-cover sepia-[.35] mix-blend-multiply"
+        />
+        <figcaption className="mt-1 text-xs leading-tight text-gray-700 font-chinese">
+          {personName(person, locale)}
+        </figcaption>
+      </figure>
+    );
+  }
   return (
     <figure className="w-24 shrink-0 text-center">
       <img
@@ -74,6 +116,8 @@ function Joiner({ person }) {
 }
 
 function FullTimeline({ onBack, onDone }) {
+  const t = useT();
+  const locale = useLocaleStore(state => state.locale);
   const persons = usePersonStore(state => state.persons);
 
   useEffect(() => {
@@ -96,7 +140,7 @@ function FullTimeline({ onBack, onDone }) {
           onClick={onBack}
           className={`sticky top-4 left-4 ml-4 mt-4 z-10 ${linkClass}`}
         >
-          ← Back
+          {t('timeline.back')}
         </button>
 
         <header className="text-center pt-6 pb-16">
@@ -104,7 +148,7 @@ function FullTimeline({ onBack, onDone }) {
             北京永兴家庭教会
           </p>
           <p className="mt-3 text-lg tracking-[0.3em] uppercase">
-            Beijing Eternal Joy House Church
+            {t('timeline.church')}
           </p>
           <p className="mt-6 text-sm tracking-widest text-gray-600">
             1982 – 2006
@@ -112,7 +156,7 @@ function FullTimeline({ onBack, onDone }) {
         </header>
 
         <div className="max-w-3xl mx-auto px-8 pb-24">
-          {YEARS.map(({ year, entries }) => (
+          {(YEARS[locale] ?? YEARS.en).map(({ year, entries }) => (
             <section key={year} className="mb-14">
               <motion.div
                 {...appear}
@@ -162,9 +206,7 @@ function FullTimeline({ onBack, onDone }) {
             {...appear}
             className="mt-24 flex flex-col items-center gap-6 text-center"
           >
-            <p className="text-lg italic">
-              Not everything in this file has been told.
-            </p>
+            <p className="text-lg italic">{t('timeline.untold')}</p>
             <a
               href="https://discord.gg/mQTVCgmABg"
               target="_blank"
@@ -178,7 +220,7 @@ function FullTimeline({ onBack, onDone }) {
               onClick={onDone}
               className="text-black text-base underline underline-offset-4 decoration-1 px-1 hover:bg-amber-300 transition-colors"
             >
-              Return to Archive
+              {t('ending.returnToArchive')}
             </button>
           </motion.div>
         </div>

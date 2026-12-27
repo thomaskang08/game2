@@ -3,6 +3,7 @@ import remarkGfm from 'remark-gfm';
 import { NotebookPen, SearchIcon, SettingsIcon } from 'lucide-react';
 import { isImageOnly } from './EvidenceList';
 import { imageUrl } from '../utils/imageUrl';
+import { isChinese } from '../utils/search';
 // Icons a document can draw in its text, as ![](icon:name).
 const INLINE_ICONS = {
   'icon:notebook': { Icon: NotebookPen, label: 'Notebook' },
@@ -12,7 +13,13 @@ const INLINE_ICONS = {
 
 // Wraps whole-word matches of the searched terms in <mark>.
 const highlightPlugin = terms => () => tree => {
-  const pattern = new RegExp(`\\b(${terms.join('|')})\\b`, 'gi');
+  // Whole words in Latin text; Chinese, written without spaces, anywhere.
+  const latin = terms.filter(term => !isChinese(term));
+  const chinese = terms.filter(isChinese);
+  const pattern = new RegExp(
+    `(${[...(latin.length ? [`\\b(?:${latin.join('|')})\\b`] : []), ...chinese].join('|')})`,
+    'gi'
+  );
   const walk = node => {
     if (!node.children) return;
     node.children = node.children.flatMap(child => {

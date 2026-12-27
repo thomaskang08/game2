@@ -5,8 +5,10 @@ import { Search } from 'lucide-react';
 import { useEvidenceStore } from '../store/useEvidenceStore';
 import { track } from '../analytics';
 import EvidenceList from './EvidenceList';
+import { useT } from '../i18n/strings';
 
 function SearchEvidence() {
+  const t = useT();
   const [query, setQuery] = useState('');
   const [result, setResult] = useState(null);
   const searchEvidence = useEvidenceStore(state => state.searchEvidence);
@@ -66,13 +68,13 @@ function SearchEvidence() {
           type="text"
           value={query}
           onChange={e => setQuery(e.target.value)}
-          placeholder="Search a name, address, etc."
+          placeholder={t('search.placeholder')}
           className="flex-1 min-w-0 px-4 py-2 text-center border-hand-drawn focus:outline-none focus:ring-2 focus:ring-amber-400"
         />
         <button
           type="submit"
-          aria-label="Search"
-          title="Search (Enter)"
+          aria-label={t('search.button')}
+          title={t('search.buttonTitle')}
           className="px-3 border-hand-drawn hover:bg-amber-300 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400"
         >
           <Search size={18} />
@@ -91,7 +93,7 @@ function SearchEvidence() {
           >
             {documents.length === 0 && (
               <p className="text-sm text-center">
-                No records for "{result.query}".
+                {t('search.none', { query: result.query })}
               </p>
             )}
 

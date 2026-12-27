@@ -8,6 +8,8 @@ import { useCaseStore } from '../store/useCaseStore';
 import { useFinalScreenStore } from '../store/useFinalScreenStore';
 import { resetGame } from '../utils/resetGame';
 import { useTextScale } from '../utils/useTextScale';
+import LanguageChoice from './LanguageChoice';
+import { useT } from '../i18n/strings';
 import { track } from '../analytics';
 import { Volume, VolumeX } from 'lucide-react';
 import discordLogo from '../assets/images/Discord-Logo-Blurple.svg';
@@ -25,6 +27,7 @@ const TRAY_TITLES = [SECOND_LETTER_TITLE, ...CROSS_TITLES];
 const ENDING_TITLES = [ACCUSE_NOTE_TITLE, ...TRAY_TITLES];
 
 function AudioControls() {
+  const t = useT();
   const musicVolume = useAudioStore(state => state.musicVolume);
   const musicMuted = useAudioStore(state => state.musicMuted);
   const toggleMusicMuted = useAudioStore(state => state.toggleMusicMuted);
@@ -59,7 +62,7 @@ function AudioControls() {
                 value={musicVolume}
                 onChange={e => setMusicVolume(Number(e.target.value))}
                 className="w-full accent-black bg-black/10"
-                aria-label="Music volume"
+                aria-label={t('settings.musicVolume')}
               />
             </td>
           </tr>
@@ -81,6 +84,7 @@ function Settings() {
   const textSize = useSidebarStore(state => state.textSize);
   const setTextSize = useSidebarStore(state => state.setTextSize);
   const textScale = useTextScale();
+  const t = useT();
   const resetCase = useCaseStore(state => state.resetStore);
   const finaleSeen = useCaseStore(state => state.finaleSeen);
   const skipToFinale = useCaseStore(state => state.skipToFinale);
@@ -104,13 +108,13 @@ function Settings() {
     <div className="p-4 relative" style={{ fontSize: textScale }}>
       <div className="mb-8">
         <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
-          Music
+          {t('settings.music')}
         </h2>
         <AudioControls />
       </div>
       <div className="mb-8">
         <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
-          Text Size
+          {t('settings.textSize')}
         </h2>
         <div className="flex items-baseline gap-5">
           {[
@@ -127,16 +131,22 @@ function Settings() {
                 track('setting_changed', { setting: 'text_size', size });
                 setTextSize(size);
               }}
-              className={`${sizeClass} capitalize underline-offset-4 decoration-1 ${textSize === size ? 'underline text-black' : 'text-gray-500 hover:text-black'}`}
+              className={`${sizeClass} underline-offset-4 decoration-1 ${textSize === size ? 'underline text-black' : 'text-gray-500 hover:text-black'}`}
             >
-              {size}
+              {t(`settings.size.${size}`)}
             </button>
           ))}
         </div>
       </div>
       <div className="mb-8">
         <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
-          Gameplay
+          {t('language.heading')}
+        </h2>
+        <LanguageChoice className="text-[0.875em]" />
+      </div>
+      <div className="mb-8">
+        <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
+          {t('settings.gameplay')}
         </h2>
         <label className="flex items-center gap-3 text-[0.875em] cursor-pointer">
           <input
@@ -152,16 +162,17 @@ function Settings() {
             className="accent-black w-4 h-4 cursor-pointer"
           />
           <span>
-            Show document counter in{' '}
+            {t('settings.counterBefore')}
             <BookIcon
               size={14}
-              aria-label="Documents"
+              aria-label={t('settings.documents')}
               className="inline-block align-[-2px]"
             />
+            {t('settings.counterAfter')}
           </span>
         </label>
         <p className="font-newspaper text-gray-800 mt-2 text-[0.75em]">
-          Shows how many documents you have found, out of how many there are.
+          {t('settings.counterHelp')}
         </p>
         <label className="flex items-center gap-3 text-[0.875em] cursor-pointer mt-4">
           <input
@@ -173,19 +184,17 @@ function Settings() {
             }}
             className="accent-black w-4 h-4 cursor-pointer"
           />
-          Mark members you can solve
+          {t('settings.hints')}
         </label>
         <p className="font-newspaper text-gray-800 mt-2 text-[0.75em]">
-          A brush circle appears beside a member&apos;s join date once you have
-          everything needed to work it out.
+          {t('settings.hintsHelp')}
         </p>
       </div>
       <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
-        Community
+        {t('settings.community')}
       </h2>
       <p className="font-newspaper text-gray-800 mb-2 text-[0.75em]">
-        Join Discord to share your thoughts, discuss your findings, and provide
-        feedback.
+        {t('settings.communityHelp')}
       </p>
       <div className="flex items-center mb-8">
         <a
@@ -200,34 +209,32 @@ function Settings() {
       {finaleSeen && (
         <div className="mb-8">
           <h2 className="text-[1.125em] font-medium text-gray-800 mb-4 border-b border-black">
-            Case Closed
+            {t('settings.caseClosed')}
           </h2>
           <p className="font-newspaper text-gray-800 mb-2 text-[0.75em]">
-            Show the ending scene again, where you can read the full timeline or
-            start the case over.
+            {t('settings.caseClosedHelp')}
           </p>
           <button
             type="button"
             onClick={() => useFinalScreenStore.getState().setOpen(true)}
             className="text-[0.875em] w-fit px-4 py-2 rounded border-hand-drawn hover:bg-amber-300 transition-colors font-medium"
           >
-            Ending Scene
+            {t('settings.endingScene')}
           </button>
         </div>
       )}
       <h2 className="text-[1.125em] font-medium text-red-500 mb-4 border-b border-red-500">
-        Reset
+        {t('settings.reset')}
       </h2>
       <p className="font-newspaper text-gray-800 mb-2 text-[0.75em]">
-        Resetting the game will clear all your progress and start you from the
-        beginning.
+        {t('settings.resetHelp')}
       </p>
       <div>
         <button
           onClick={handleResetGame}
           className="text-[0.875em] w-fit px-4 py-2 bg-red-100 hover:bg-red-200 text-red-800 rounded border-hand-drawn transition-colors font-medium"
         >
-          Reset All Game Progress
+          {t('settings.resetAll')}
         </button>
       </div>
 
@@ -281,24 +288,23 @@ function Settings() {
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4">
           <div className="w-full max-w-lg rounded border border-black bg-amber-100 p-6 shadow-2xl">
             <h3 className="text-[1.125em] font-bold text-gray-900 mb-3">
-              Confirm Reset
+              {t('settings.confirmReset')}
             </h3>
             <p className="text-[0.875em] text-gray-800 mb-6">
-              Resetting the game will clear all your progress and start you from
-              the beginning. Are you sure you want to proceed?
+              {t('settings.confirmText')}
             </p>
             <div className="flex flex-wrap gap-3 justify-end">
               <button
                 onClick={cancelResetGame}
                 className="px-4 py-2 rounded border-hand-drawn text-[0.875em] font-medium hover:bg-black/5 transition-colors"
               >
-                Cancel
+                {t('settings.cancel')}
               </button>
               <button
                 onClick={confirmResetGame}
                 className="px-4 py-2 border-hand-drawn bg-red-500 text-[0.875em] font-medium hover:bg-red-600 transition-colors"
               >
-                Confirm Reset
+                {t('settings.confirmReset')}
               </button>
             </div>
           </div>

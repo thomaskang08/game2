@@ -123,3 +123,8 @@ window.addEventListener('error', event =>
 window.addEventListener('unhandledrejection', event =>
   reportError(event.reason?.message ?? event.reason, 'promise')
 );
+
+// The language the game is shown in, sent with every event from now on.
+export function setLocaleProperty(locale) {
+  if (isOn) posthog.register({ locale });
+}

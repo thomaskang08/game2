@@ -23,8 +23,15 @@ import Enso from '../components/Enso';
 
 const PASTOR_ID = 'pastor-001';
 import oxImage from '../assets/images/zodiac-1.png';
+import { useT } from '../i18n/strings';
+import { useLocaleStore } from '../store/useLocaleStore';
+import { personName } from '../i18n/names';
+import { crossNoteZh } from '../i18n/ending.zh-TW';
 
 const PositionSummaryCard = ({ person, id }) => {
+  const t = useT();
+  const locale = useLocaleStore(state => state.locale);
+  const shownName = person ? personName(person, locale) : '';
   const {
     photo,
     name,
@@ -179,14 +186,19 @@ const PositionSummaryCard = ({ person, id }) => {
       {person.id === PASTOR_ID && letterRead && (
         <motion.button
           type="button"
-          aria-label="Look in the cross"
+          aria-label={t('chart.lookInCross')}
           onClick={e => {
             e.preventDefault();
             e.stopPropagation();
             const { crossOpened, openCross } = useCaseStore.getState();
             if (!crossOpened) {
               openCross();
-              openPopup('message', crossNote(CROSS_TITLES.length));
+              openPopup(
+                'message',
+                locale === 'zh-TW'
+                  ? crossNoteZh(CROSS_TITLES.length)
+                  : crossNote(CROSS_TITLES.length)
+              );
             }
             useSearchStore.getState().requestSearch(SECRET_QUERY, 'cross');
           }}
@@ -205,7 +217,10 @@ const PositionSummaryCard = ({ person, id }) => {
         <motion.button
           key={placedChar}
           type="button"
-          aria-label={`Take ${placedChar} back from ${nameEn}`}
+          aria-label={t('chart.takeBack', {
+            char: placedChar,
+            name: shownName,
+          })}
           disabled={!isNaming}
           onClick={e => {
             e.preventDefault();
@@ -226,7 +241,7 @@ const PositionSummaryCard = ({ person, id }) => {
       {isNaming && picked && (
         <button
           type="button"
-          aria-label={`Put ${picked} on ${nameEn}`}
+          aria-label={t('chart.putOn', { char: picked, name: shownName })}
           onClick={e => {
             e.preventDefault();
             e.stopPropagation();
@@ -248,7 +263,7 @@ const PositionSummaryCard = ({ person, id }) => {
           />
           <motion.button
             type="button"
-            aria-label={`Answer for ${nameEn}`}
+            aria-label={t('chart.answerFor', { name: shownName })}
             onClick={e => {
               e.preventDefault();
               e.stopPropagation();
@@ -305,7 +320,11 @@ const PositionSummaryCard = ({ person, id }) => {
           onMouseDown={e => e.stopPropagation()}
           onTouchStart={e => e.stopPropagation()}
         >
-          <img src={inkIcon} alt="Date guessed" className="w-16 h-16 " />
+          <img
+            src={inkIcon}
+            alt={t('chart.dateGuessed')}
+            className="w-16 h-16 "
+          />
         </button>
       )}
       <div className="flex flex-col h-full pointer-events-none">

@@ -26,14 +26,22 @@ FONTS = {
     'ZhiMangXing-Regular.ttf': 'ZhiMangXing-Regular.woff2',
     'LiuJianMaoCao-Regular.ttf': 'LiuJianMaoCao-Regular.woff2',
 }
+# The handwriting fonts draw only the props (the brush characters, stamps and
+# the like), never the translation, so they leave out src/i18n: the Chinese
+# version's text would make them three times the size.
 # Latin, Latin-1, general punctuation, CJK punctuation and full-width forms.
 RANGES = [(0x20, 0x7E), (0xA0, 0xFF), (0x2000, 0x206F), (0x3000, 0x303F), (0xFF00, 0xFFEF)]
 CJK = re.compile(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]')
 
 
-def characters():
+HANDWRITING = {'MaShanZheng-Regular.ttf', 'ZhiMangXing-Regular.ttf', 'LiuJianMaoCao-Regular.ttf'}
+
+
+def characters(with_translation=True):
     found = set()
     files = [ROOT / 'index.html', *ROOT.glob('src/**/*.js'), *ROOT.glob('src/**/*.jsx'), *ROOT.glob('src/**/*.css')]
+    if not with_translation:
+        files = [path for path in files if 'i18n' not in path.relative_to(ROOT).parts]
     for path in files:
         found.update(CJK.findall(path.read_text(encoding='utf-8')))
     for start, end in RANGES:
@@ -42,9 +50,13 @@ def characters():
 
 
 def main():
-    text = ''.join(sorted(characters()))
-    print(f'{len(text)} characters')
+    texts = {
+        True: ''.join(sorted(characters())),
+        False: ''.join(sorted(characters(with_translation=False))),
+    }
+    print(f'{len(texts[True])} characters, {len(texts[False])} without the translation')
     for source, target in FONTS.items():
+        text = texts[source not in HANDWRITING]
         options = subset.Options()
         options.flavor = 'woff2'
         options.layout_features = ['*']

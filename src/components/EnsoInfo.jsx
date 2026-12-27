@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEnsoInfoStore } from '../store/useEnsoInfoStore';
+import { useT } from '../i18n/strings';
 
 // What the brush circle means, shown at the bottom of the screen when one is
 // clicked, in the dark amber of the Information popup's bar. It closes on its own after
 // a few seconds, or on any click.
 function EnsoNote() {
+  const t = useT();
   const close = useEnsoInfoStore(state => state.close);
   useEffect(() => {
     const timer = setTimeout(close, 5000);
@@ -31,7 +33,7 @@ function EnsoNote() {
       className="fixed bottom-4 left-0 right-[var(--panel-w,0px)] mx-auto z-[70] w-max max-w-[90vw] bg-amber-200 border-hand-drawn font-newspaper"
     >
       <p className="px-6 py-4 text-sm">
-        You have what you need to work out this date.
+        {t('enso.info')}
       </p>
     </motion.div>
   );

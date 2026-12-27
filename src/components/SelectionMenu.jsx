@@ -4,6 +4,7 @@ import { NotebookPen, SearchIcon } from 'lucide-react';
 import { Tooltip } from 'react-tooltip';
 import { useNotebookStore } from '../store/useNotebookStore';
 import { useSearchStore } from '../store/useSearchStore';
+import { useT } from '../i18n/strings';
 
 // Longer selections are passages, not search terms.
 const MAX_SEARCH_LENGTH = 60;
@@ -42,6 +43,7 @@ function readSelection() {
 // Selecting words in a document offers two things to do with them: search
 // for them, or add them to the free-form notes.
 export default function SelectionMenu() {
+  const t = useT();
   const [selected, setPicked] = useState(null);
   // Only a selection with a known place on the screen gets a menu.
   const picked = Number.isFinite(selected?.bottom) ? selected : null;
@@ -134,9 +136,9 @@ export default function SelectionMenu() {
               <button
                 type="button"
                 onClick={handleSearch}
-                aria-label="Search"
+                aria-label={t('selection.search')}
                 data-tooltip-id="selection-tooltip"
-                data-tooltip-content="Search"
+                data-tooltip-content={t('selection.search')}
                 className={buttonClass}
               >
                 <SearchIcon size={14} />
@@ -145,9 +147,9 @@ export default function SelectionMenu() {
             <button
               type="button"
               onClick={handleAddToNotes}
-              aria-label="Add to notes"
+              aria-label={t('selection.addToNotes')}
               data-tooltip-id="selection-tooltip"
-              data-tooltip-content="Add to notes"
+              data-tooltip-content={t('selection.addToNotes')}
               className={buttonClass}
             >
               <NotebookPen size={14} />

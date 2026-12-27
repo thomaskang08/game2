@@ -8,6 +8,7 @@ import {
 import enso from '../assets/images/enso.png';
 import { track } from '../analytics';
 import { useEnsoInfoStore } from '../store/useEnsoInfoStore';
+import { useT } from '../i18n/strings';
 
 // An ensō (圆相), a circle made in one stroke of the brush, beside something
 // the player can now work out. The first time it is on screen it is painted
@@ -17,13 +18,14 @@ import { useEnsoInfoStore } from '../store/useEnsoInfoStore';
 // as in the notebook, it is just part of what it sits in, and a click goes on
 // to that.
 function Enso({ className = '', explain = true }) {
+  const t = useT();
   const sweep = useMotionValue(0);
   const feather = useTransform(sweep, value => value + 10);
   const mask = useMotionTemplate`conic-gradient(from 215deg, #000 ${sweep}deg, transparent ${feather}deg)`;
   return (
     <motion.img
       src={enso}
-      alt={explain ? 'What this circle means' : ''}
+      alt={explain ? t('enso.alt') : ''}
       role={explain ? 'button' : undefined}
       draggable={false}
       className={`select-none ${explain ? 'cursor-pointer' : ''} ${className}`}

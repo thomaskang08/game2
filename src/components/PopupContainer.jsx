@@ -3,9 +3,14 @@ import { usePopupStore } from '../store/usePopupStore';
 import DateFoundContent from './DateFoundContent';
 import VerdictContent from './VerdictContent';
 import MarkdownRenderer from './MarkdownRenderer';
+import { useT } from '../i18n/strings';
+import { useLocaleStore } from '../store/useLocaleStore';
+import { personName } from '../i18n/names';
 
 export default function PopupContainer() {
   const { isOpen, type, data, closePopup } = usePopupStore();
+  const t = useT();
+  const locale = useLocaleStore(state => state.locale);
 
   if (!isOpen) return null;
 
@@ -37,10 +42,10 @@ export default function PopupContainer() {
           </button>
           <p className="text-md font-bold text-center mx-auto">
             {type === 'date-found'
-              ? `${data.nameEn} Join Date Found`
+              ? t('popup.dateFound', { name: personName(data, locale) })
               : type === 'verdict'
-                ? `Accusation: ${data.nameEn}`
-                : 'Information'}
+                ? t('popup.accusation', { name: personName(data, locale) })
+                : t('popup.information')}
           </p>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">

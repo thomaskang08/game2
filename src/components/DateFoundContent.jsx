@@ -10,6 +10,10 @@ import {
   XIAOGAO_INTERVIEW,
 } from '../constants/main';
 import MarkdownRenderer from './MarkdownRenderer';
+import { useT } from '../i18n/strings';
+import { useLocaleStore } from '../store/useLocaleStore';
+import { personName, roleZh, dutyZh } from '../i18n/names';
+import FIELD_NOTES_ZH_TW from '../i18n/fieldNotes.zh-TW';
 
 const ROLE_MAP = {
   pastor: { title: '牧师', titleEn: 'Pastor' },
@@ -67,9 +71,22 @@ const getMonthName = month => {
 };
 
 export default function DateFoundContent({ person }) {
+  const t = useT();
+  const locale = useLocaleStore(state => state.locale);
+  const zh = locale === 'zh-TW';
   const positionTitle = getTitleFromId(person.id).titleEn;
-  const monthName = getMonthName(person.joinMonth);
-  const extraInfo = EXTRA_INFO_MAP[person.id] || '';
+  const extraInfo =
+    (zh && FIELD_NOTES_ZH_TW[person.id]) || EXTRA_INFO_MAP[person.id] || '';
+  // Who they were, from the chart: in Chinese, in traditional characters.
+  const duty = zh ? person.details && dutyZh(person.details) : person.detailsEn;
+  const joined = t('dateFound.sentence', {
+    name: personName(person, locale),
+    month: zh ? person.joinMonth : getMonthName(person.joinMonth),
+    year: person.joinYear,
+    article: /^[AEIOU]/.test(positionTitle) ? 'an' : 'a',
+    role: zh ? roleZh(person.id) : positionTitle,
+    duty: duty ? t('dateFound.duty', { duty }) : '',
+  });
 
   return (
     <>
@@ -83,9 +100,7 @@ export default function DateFoundContent({ person }) {
         </div>
         <div className="p-4 pt-8 flex-1 min-h-0 overflow-y-auto overscroll-contain">
           <p className="text-md text-gray-600 mb-4">
-            {person.nameEn} joined in {monthName} {person.joinYear} and served
-            as {/^[AEIOU]/.test(positionTitle) ? 'an' : 'a'} {positionTitle}
-            {person.detailsEn && `, responsible for ${person.detailsEn}`}.
+            {joined}
           </p>
           {extraInfo && (
             <div className="text-md text-gray-800 mt-auto mb-4 font-chinese">

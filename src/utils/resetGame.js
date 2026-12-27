@@ -11,7 +11,7 @@ import { HINT_AVAILABLE_KEY } from './useHintAvailableTracking';
 
 // Clears all progress and starts the game again from the intro. Used by
 // Settings and by the ending's "Start Over". Preferences (music, the options
-// in Settings) are kept.
+// in Settings) are kept; the language is chosen again at the opening letter.
 export function resetGame() {
   useGameStore.getState().setGameStage('intro');
   useGameStore.getState().setBeijingNotePending(false);

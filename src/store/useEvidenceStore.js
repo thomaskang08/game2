@@ -3,6 +3,8 @@ import { persist } from 'zustand/middleware';
 import { safeStorage } from './safeStorage';
 import { parseQuery, unlocksEvidence, mentionsQuery } from '../utils/search';
 import { useCaseStore } from './useCaseStore';
+import { useLocaleStore } from './useLocaleStore';
+import { localizeEvidence, shownIn } from '../i18n/localize';
 import {
   LUKE_TO_KURT,
   HANNAH_BRIDGE_OF_GRACE,
@@ -130,7 +132,12 @@ export const useEvidenceStore = create(
         // unlocked: see the locks in constants/reports.
         const { crossOpened } = useCaseStore.getState();
         const isOpen = lock => !lock || (lock === 'cross' && crossOpened);
-        get().evidences.forEach(evidence => {
+        // Keywords of both languages unlock; what a document mentions is
+        // read in the language it is shown in.
+        const { locale } = useLocaleStore.getState();
+        get().evidences.forEach(stored => {
+          if (!shownIn(stored, locale)) return;
+          const evidence = localizeEvidence(stored, locale);
           const isLocked = !isOpen(evidence.lockedBy);
           const unlocks = !isLocked && unlocksEvidence(evidence, parsedQuery);
           if (!evidence.revealed) {
@@ -181,7 +188,10 @@ export const useEvidenceStore = create(
       // Opens every document. Says how many the player never found, and how
       // many are unread, which is how many carry the ink mark in the list.
       revealAll: () => {
-        const unread = get().evidences.filter(evidence => !evidence.isRead);
+        const { locale } = useLocaleStore.getState();
+        const unread = get().evidences.filter(
+          evidence => !evidence.isRead && shownIn(evidence, locale)
+        );
         const unfound = unread.filter(evidence => !evidence.revealed);
         set(state => ({
           evidences: state.evidences.map(evidence => ({

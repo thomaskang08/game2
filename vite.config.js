@@ -36,6 +36,8 @@ async function readDocumentImages() {
     const text = await readFile(join('src', 'constants', file), 'utf8')
     for (const [, stem] of text.matchAll(/\.\/assets\/([\w.-]+?)\.(?:png|jpe?g)/gi)) {
       documentStems.add(stem)
+      // and its Chinese version, if it has one (utils/imageUrl)
+      documentStems.add(`${stem}-zh`)
     }
   }
 }

@@ -8,7 +8,9 @@ export default {
         'chinese-handwritten': ['Ma Shan Zheng', 'serif'],
         'chinese-zhi': ['Zhi Mang Xing', 'serif'],
         'chinese-liu': ['Liu Jian Mao Cao', 'serif'],
-        newspaper: ['Old Newspaper Types', 'serif'],
+        // Old Newspaper Types has no Chinese: Chinese text in it is drawn in
+        // CHN Types.
+        newspaper: ['Old Newspaper Types', 'CHN Types', 'serif'],
         noto: ['Noto Serif SC', 'serif'],
         fell: ['IM Fell English', 'serif'],
       },

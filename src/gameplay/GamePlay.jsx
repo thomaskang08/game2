@@ -26,6 +26,8 @@ import {
   SECOND_LETTER_ENGLISH_HINTED,
 } from '../constants/reports';
 import { BEIJING_NOTE } from '../constants/main';
+import { useLocaleStore } from '../store/useLocaleStore';
+import { localizeEvidence } from '../i18n/localize';
 import { useHintAvailableTracking } from '../utils/useHintAvailableTracking';
 const Controls = () => {
   const { zoomIn, zoomOut, resetTransform } = useControls();
@@ -186,7 +188,13 @@ const GamePlay = () => {
     transformRef.current?.resetTransform(1500);
     // After the view has moved and the stamps have landed.
     setTimeout(() => {
-      openPopup('message', ACCUSE_NOTE);
+      openPopup(
+        'message',
+        localizeEvidence(
+          { title: ACCUSE_NOTE_TITLE, content: ACCUSE_NOTE },
+          useLocaleStore.getState().locale
+        ).content
+      );
       useEvidenceStore.getState().revealEvidence(ACCUSE_NOTE_TITLE);
     }, 2800);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -210,13 +218,15 @@ const GamePlay = () => {
   // is closed, so a restart before then shows it again.
   const showBeijingNote = (afterRestart = false) => {
     useGameStore.getState().setBeijingNotePending(true);
-    openPopup('message', BEIJING_NOTE.content);
+    const { locale } = useLocaleStore.getState();
+    const content = localizeEvidence(BEIJING_NOTE, locale).content;
+    openPopup('message', content);
     // How long the note stays open tells whether players read it or bounce
     // off it. Shown without closed: they left with it still open.
     track('beijing_note_shown', { after_restart: afterRestart });
     const shownAt = Date.now();
     const stop = usePopupStore.subscribe(state => {
-      if (state.isOpen && state.data === BEIJING_NOTE.content) return;
+      if (state.isOpen && state.data === content) return;
       stop();
       useGameStore.getState().setBeijingNotePending(false);
       track('beijing_note_closed', {
@@ -446,6 +456,7 @@ const GamePlay = () => {
             onExpand={handlePaperClick}
             onClose={handlePaperClose}
             onButtonClick={handleTipButtonClick}
+            chooseLanguage
           />
         )}
         {showSecondLetter && (

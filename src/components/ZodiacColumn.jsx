@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useCaseStore } from '../store/useCaseStore';
+import { useLocaleStore } from '../store/useLocaleStore';
 import zodiac0 from '../assets/images/zodiac-0.png';
 import zodiac1 from '../assets/images/zodiac-1.png';
 import zodiac2 from '../assets/images/zodiac-2.png';
@@ -29,27 +30,29 @@ const zodiacImages = [
   zodiac11,
 ];
 
-// The ox goes back to 1949, the oldest member's birth year, and the snake to
-// 1977; the rest show only the years of the church.
+// Each animal by its name in either language. The ox goes back to 1949,
+// the oldest member's birth year, and the snake to 1977; the rest show only
+// the years of the church.
 const zodiacData = [
-  { name: 'Rat', years: [1984, 1996] },
-  { name: 'Ox', years: [1949, 1961, 1973, 1985, 1997] },
-  { name: 'Tiger', years: [1986, 1998] },
-  { name: 'Rabbit', years: [1987, 1999] },
-  { name: 'Dragon', years: [1988, 2000] },
-  { name: 'Snake', years: [1977, 1989, 2001] },
-  { name: 'Horse', years: [1990, 2002] },
-  { name: 'Goat', years: [1991] },
-  { name: 'Monkey', years: [1992] },
-  { name: 'Rooster', years: [1993] },
-  { name: 'Dog', years: [1982, 1994] },
-  { name: 'Pig', years: [1983, 1995] },
+  { name: 'Rat', zh: '鼠', years: [1984, 1996] },
+  { name: 'Ox', zh: '牛', years: [1949, 1961, 1973, 1985, 1997] },
+  { name: 'Tiger', zh: '虎', years: [1986, 1998] },
+  { name: 'Rabbit', zh: '兔', years: [1987, 1999] },
+  { name: 'Dragon', zh: '龍', years: [1988, 2000] },
+  { name: 'Snake', zh: '蛇', years: [1977, 1989, 2001] },
+  { name: 'Horse', zh: '馬', years: [1990, 2002] },
+  { name: 'Goat', zh: '羊', years: [1991] },
+  { name: 'Monkey', zh: '猴', years: [1992] },
+  { name: 'Rooster', zh: '雞', years: [1993] },
+  { name: 'Dog', zh: '狗', years: [1982, 1994] },
+  { name: 'Pig', zh: '豬', years: [1983, 1995] },
 ];
 
 export default function ZodiacColumn() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
   // Once the chart is marked, the ox shows in its own red and blinks.
   const chartMarked = useCaseStore(state => state.chartMarked);
+  const zh = useLocaleStore(state => state.locale) === 'zh-TW';
 
   return (
     <div className="absolute top-0 left-0 w-[40px] flex flex-col h-screen justify-between py-4 gap-4">
@@ -57,6 +60,7 @@ export default function ZodiacColumn() {
         const zodiac = zodiacData[index];
         const showTooltip = hoveredIndex === index;
         const isOxAlert = chartMarked && zodiac.name === 'Ox';
+        const label = zh ? zodiac.zh : zodiac.name;
 
         return (
           <div
@@ -68,7 +72,7 @@ export default function ZodiacColumn() {
           >
             <motion.img
               src={zodiacImg}
-              alt={`Zodiac ${index}`}
+              alt={label}
               className="w-[30px] h-full opacity-50 mx-auto"
               style={{
                 objectFit: 'contain',
@@ -89,7 +93,7 @@ export default function ZodiacColumn() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <div className="font-bold">{zodiac.name}</div>
+                <div className="font-bold">{label}</div>
                 <div className="text-sm">{zodiac.years.join(', ')}</div>
               </motion.div>
             )}

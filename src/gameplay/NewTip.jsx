@@ -5,6 +5,9 @@ import {
   ANONYMOUS_LETTER,
   ANONYMOUS_LETTER_ENGLISH_NO_NOTE,
 } from '../constants/main';
+import { useLocaleStore } from '../store/useLocaleStore';
+import { track } from '../analytics';
+import { translate } from '../i18n/strings';
 
 // The opening letter with the same hover hint it has in the documents.
 const OPENING_ENGLISH = ANONYMOUS_LETTER_ENGLISH_NO_NOTE.content.replace(
@@ -40,7 +43,46 @@ const NewTip = ({
   onButtonClick,
   chinese = ANONYMOUS_LETTER,
   english = OPENING_ENGLISH,
+  chooseLanguage = false,
 }) => {
+  // The first letter is where the language is chosen: under each version is
+  // its language's name, and going on from one plays the game in it.
+  const continueIn = locale => {
+    if (chooseLanguage) {
+      track('language_chosen', { locale });
+      useLocaleStore.getState().setLocale(locale);
+    }
+    onButtonClick();
+  };
+  // Its language's name, under each version of the first letter.
+  const languageButton = locale => (
+    <motion.button
+      lang={locale}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1 }}
+      className="px-5 py-1.5 text-gray-800 text-base border-hand-drawn hover:bg-amber-300 transition-colors"
+      onClick={e => {
+        e.stopPropagation();
+        continueIn(locale);
+      }}
+    >
+      {translate(locale, `language.${locale}`)}
+    </motion.button>
+  );
+  const arrow = locale => (
+    <button
+      lang={locale}
+      aria-label={locale === 'zh-TW' ? '以中文繼續' : 'Continue in English'}
+      className="text-gray-800 text-4xl animate-pulse"
+      onClick={e => {
+        e.stopPropagation();
+        continueIn(locale);
+      }}
+    >
+      {'>'}
+    </button>
+  );
   // Folded, the letter is sized to the screen so it is as noticeable on a
   // large one: three quarters of it show, and that part is at least 30% of
   // the screen's width.
@@ -118,23 +160,29 @@ const NewTip = ({
                 </div>
               </div>
 
-              {/* Bottom play section */}
-              <motion.div
-                className="px-8 pb-6 pt-2 ml-auto shrink-0"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 3 }}
-              >
-                <button
-                  className="text-gray-800 text-4xl animate-pulse"
-                  onClick={e => {
-                    e.stopPropagation();
-                    onButtonClick();
-                  }}
+              {/* The first letter: each language's name at the bottom, centred
+                  under its own version. */}
+              {chooseLanguage && (
+                <div className="flex shrink-0 pb-6 pt-2">
+                  <div className="w-1/2 flex justify-center">
+                    {languageButton('zh-TW')}
+                  </div>
+                  <div className="w-1/2 flex justify-center">
+                    {languageButton('en')}
+                  </div>
+                </div>
+              )}
+              {/* The second letter goes on with a single > */}
+              {!chooseLanguage && (
+                <motion.div
+                  className="flex justify-end shrink-0 px-8 pb-6 pt-2"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 3 }}
                 >
-                  {'>'}
-                </button>
-              </motion.div>
+                  {arrow(useLocaleStore.getState().locale)}
+                </motion.div>
+              )}
             </motion.div>
           </>
         )}

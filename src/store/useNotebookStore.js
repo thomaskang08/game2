@@ -7,7 +7,8 @@ import { tally, track } from '../analytics';
 // one without is listed after them with a question mark for its date.
 
 // The members page starts with one example line.
-const MEMBER_NOTES = { 'groupleader-003': 'Alias: Bryan Stenburg' };
+export const SAMPLE_NOTE = 'Alias: Bryan Stenburg';
+const MEMBER_NOTES = { 'groupleader-003': SAMPLE_NOTE };
 export const useNotebookStore = create(
   persist(
     set => ({

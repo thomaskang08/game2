@@ -5,7 +5,10 @@ import { useEvidenceStore } from '../store/useEvidenceStore';
 import { track } from '../analytics';
 import MarkdownRenderer from './MarkdownRenderer';
 import { useTextScale } from '../utils/useTextScale';
+import { useLocaleStore } from '../store/useLocaleStore';
+import { localizeEvidence } from '../i18n/localize';
 import ink from '../assets/images/ink.png';
+import { useT } from '../i18n/strings';
 
 export const isImageOnly = content => {
   const trimmed = content.trim();
@@ -14,10 +17,12 @@ export const isImageOnly = content => {
 };
 
 export default function EvidenceList({ evidences, highlightTerms }) {
+  const t = useT();
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [expandedImage, setExpandedImage] = useState(null);
   const markAsRead = useEvidenceStore(state => state.markAsRead);
   const textScale = useTextScale();
+  const locale = useLocaleStore(state => state.locale);
 
   const toggleItem = (index, title) => {
     if (!evidences.find(evidence => evidence.title === title)?.isRead) {
@@ -37,9 +42,10 @@ export default function EvidenceList({ evidences, highlightTerms }) {
   };
 
   // Sort evidences by date
-  const sortedEvidences = [...evidences].sort((a, b) => {
-    return a.date.localeCompare(b.date);
-  });
+  // Shown in the player's language; evidence.title stays the id.
+  const sortedEvidences = [...evidences]
+    .map(evidence => localizeEvidence(evidence, locale))
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   return (
     <>
@@ -54,7 +60,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
           >
             <img
               src={expandedImage}
-              alt="Expanded view"
+              alt={t('archive.expanded')}
               className="max-w-[80%] max-h-full object-contain"
               onClick={e => e.stopPropagation()}
             />
@@ -77,7 +83,7 @@ export default function EvidenceList({ evidences, highlightTerms }) {
                   {!evidence.isRead && (
                     <img src={ink} alt="unread" className="w-6" />
                   )}
-                  <span>{evidence.title}</span>
+                  <span>{evidence.shownTitle}</span>
                 </div>
                 <span className="text-[1.25em]">{isExpanded ? '−' : '+'}</span>
               </div>

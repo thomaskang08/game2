@@ -12,6 +12,8 @@ import { FOUR } from '../constants/reports';
 import FullTimeline from '../components/FullTimeline';
 import { useFinalScreenStore } from '../store/useFinalScreenStore';
 import { resetGame } from '../utils/resetGame';
+import { useT } from '../i18n/strings';
+import { useLocaleStore } from '../store/useLocaleStore';
 
 // The ending. Once every join date is found the chart is marked and the
 // player accuses one of the four Ox members by clicking a stamp (see GamePlay
@@ -46,6 +48,7 @@ function Portrait({ person, className = '' }) {
 }
 
 function FourPeople({ persons, onDone, onTimeline, startAtEnd }) {
+  const t = useT();
   // Opened again from Settings, the sequence starts at its last screen.
   const [step, setStep] = useState(startAtEnd ? LAST_STEP : 0);
   // Start Over asks once before it erases the save.
@@ -84,7 +87,7 @@ function FourPeople({ persons, onDone, onTimeline, startAtEnd }) {
           transition={{ duration: 2.5 }}
           className="absolute inset-x-0 top-0 h-[165px] flex items-center justify-center text-6xl whitespace-nowrap"
         >
-          Eternal Joy House Church
+          {t('ending.title')}
         </motion.h1>
         {/* The four characters shrink and close up under the name. */}
         <motion.div
@@ -131,14 +134,14 @@ function FourPeople({ persons, onDone, onTimeline, startAtEnd }) {
         className={`mt-24 flex flex-col items-center gap-4 ${atEnd ? '' : 'pointer-events-none'}`}
       >
         <button type="button" onClick={onTimeline} className={choiceClass}>
-          Full Timeline
+          {t('ending.fullTimeline')}
         </button>
         <button type="button" onClick={onDone} className={choiceClass}>
-          Return to Archive
+          {t('ending.returnToArchive')}
         </button>
         {confirmingRestart ? (
           <p className="text-base">
-            Erase all progress?{' '}
+            {t('ending.erase')}{' '}
             <button
               type="button"
               onClick={() => {
@@ -147,14 +150,14 @@ function FourPeople({ persons, onDone, onTimeline, startAtEnd }) {
               }}
               className={linkClass}
             >
-              Yes
+              {t('ending.yes')}
             </button>
             <button
               type="button"
               onClick={() => setConfirmingRestart(false)}
               className={linkClass}
             >
-              No
+              {t('ending.no')}
             </button>
           </p>
         ) : (
@@ -163,7 +166,7 @@ function FourPeople({ persons, onDone, onTimeline, startAtEnd }) {
             onClick={() => setConfirmingRestart(true)}
             className={choiceClass}
           >
-            Start Over
+            {t('ending.startOver')}
           </button>
         )}
         <a
@@ -181,6 +184,8 @@ function FourPeople({ persons, onDone, onTimeline, startAtEnd }) {
 }
 
 function EndingScene() {
+  const t = useT();
+  const locale = useLocaleStore(state => state.locale);
   const persons = usePersonStore(state => state.persons);
   const allDatesGuessed = usePersonStore(state =>
     Object.values(state.persons).every(person => person.guessedDate)
@@ -246,9 +251,11 @@ function EndingScene() {
     track('game_finished', { documents_never_found: unfound });
     const fileLine =
       unread > 0
-        ? `The full file is now open to you: ${unread} ${unread === 1 ? 'document' : 'documents'} you have not read ${unread === 1 ? 'is' : 'are'} marked in your documents.`
-        : 'You have read every document in the file.';
-    openPopup('message', `Note from Beijing: The case is closed. ${fileLine}`);
+        ? t(unread === 1 ? 'ending.fileOpen.one' : 'ending.fileOpen.many', {
+            count: unread,
+          })
+        : t('ending.allRead');
+    openPopup('message', t('ending.closed', { fileLine }));
   };
 
   const isActive = isSidebarVisible && allDatesGuessed;
@@ -297,7 +304,7 @@ function EndingScene() {
                       setIsWrong(false);
                       pick(char);
                     }}
-                    aria-label={`Pick up ${char}`}
+                    aria-label={t('tray.pickUp', { char })}
                     className={`group relative w-12 h-12 font-chinese-handwritten text-4xl leading-none text-red-700 transition-all disabled:opacity-15 disabled:cursor-default ${
                       picked === char
                         ? 'bg-red-700 text-amber-100 scale-110'
@@ -305,18 +312,20 @@ function EndingScene() {
                     }`}
                   >
                     {char}
-                    <span className="absolute left-1/2 -top-9 -translate-x-1/2 px-2 py-1 rounded bg-black text-amber-100 font-newspaper text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                      {gloss}
-                    </span>
+                    {locale !== 'zh-TW' && (
+                      <span className="absolute left-1/2 -top-9 -translate-x-1/2 px-2 py-1 rounded bg-black text-amber-100 font-newspaper text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                        {gloss}
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>
               <p className="text-xs text-black">
                 {isWrong
-                  ? 'Not all four are right. The wrong ones have come back.'
+                  ? t('tray.wrong')
                   : picked
-                    ? 'Now click a person on the chart.'
-                    : 'Who are the true four? Pick a character, then a person.'}
+                    ? t('tray.clickPerson')
+                    : t('tray.prompt')}
               </p>
             </div>
           </motion.div>

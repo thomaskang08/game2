@@ -1,4 +1,7 @@
+import { useEffect } from 'react';
 import { AnimatePresence } from 'framer-motion';
+import { useLocaleStore } from './store/useLocaleStore';
+import { setLocaleProperty } from './analytics';
 import { useSceneStore } from './store/useSceneStore';
 import CutscenePlayer from './cutscene/CutscenePlayer';
 import GameOrchestrator from './gameplay/GameOrchestrator';
@@ -10,6 +13,12 @@ import { Tooltip } from 'react-tooltip';
 
 export default function App() {
   const stage = useSceneStore(s => s.stage);
+  const locale = useLocaleStore(s => s.locale);
+  // The page's language, for fonts and screen readers, and for analytics.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    setLocaleProperty(locale);
+  }, [locale]);
   // return <MissingPoster />;
   return (
     <div className="min-h-screen bg-amber-100">
