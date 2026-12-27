@@ -112,7 +112,7 @@ const TIMELINE_ZH_TW = [
   {
     year: 1997,
     when: 'Sep',
-    text: 'Bryan Stenburg 把吉他帶到英文角。他替崔宇（Kurt）取了藝名，並把自己的樂團命名為「分享你的控訴」。',
+    text: 'Bryan Stenburg 把吉他帶到英文角。他替崔宇（Kurt）取了藝名，並把自己的樂團命名為「控訴分享」。',
   },
   { year: 1998, when: 'Apr', text: '《鐵達尼號》在北京上映。' },
   {
