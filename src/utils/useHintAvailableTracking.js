@@ -47,9 +47,17 @@ export function useHintAvailableTracking(active) {
       }
     };
     check();
-    const unsubscribePersons = usePersonStore.subscribe(check);
-    const unsubscribeEvidences = useEvidenceStore.subscribe(check);
+    // After a change, the check waits for what caused it to finish, so the
+    // search (or date found) that made a member solvable is tracked first.
+    let timer;
+    const checkSoon = () => {
+      clearTimeout(timer);
+      timer = setTimeout(check, 0);
+    };
+    const unsubscribePersons = usePersonStore.subscribe(checkSoon);
+    const unsubscribeEvidences = useEvidenceStore.subscribe(checkSoon);
     return () => {
+      clearTimeout(timer);
       unsubscribePersons();
       unsubscribeEvidences();
     };

@@ -98,10 +98,10 @@ export default function DateFoundContent({ person }) {
             className="w-full h-auto"
           />
         </div>
-        <div className="p-4 pt-8 flex-1 min-h-0 overflow-y-auto overscroll-contain">
-          <p className="text-md text-gray-600 mb-4">
-            {joined}
-          </p>
+        {/* No scrolling of its own: the popup's body scrolls, and a second
+            scroll box here, never full, would keep the wheel from reaching it. */}
+        <div className="p-4 pt-8 flex-1 min-w-0">
+          <p className="text-md text-gray-600 mb-4">{joined}</p>
           {extraInfo && (
             <div className="text-md text-gray-800 mt-auto mb-4 font-chinese">
               <MarkdownRenderer content={extraInfo} />
